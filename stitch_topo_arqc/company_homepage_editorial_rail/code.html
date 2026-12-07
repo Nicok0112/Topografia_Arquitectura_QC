@@ -1,0 +1,1712 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../../uploads/logo-horizontal-b8e534.png">
+  <title>Topografía &amp; Arquitectura QC — Topografía de Precisión y Arquitectura</title>
+  <meta name="description" content="Servicios profesionales de topografía de precisión, levantamientos LiDAR, diseño arquitectónico BIM y supervisión de obra para empresas y particulares.">
+  <meta property="og:title" content="Topografía &amp; Arquitectura QC — Topografía de Precisión y Arquitectura">
+  <meta property="og:description" content="Levantamientos RTK-GNSS ±2 mm, drones LiDAR, diseño arquitectónico BIM y supervisión de obra.">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#162B49',
+        'brand-bronze': '#9E7B4F',
+        'light-primary': '#162B49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C314F',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#785930',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FED3A0',
+        'light-on-secondary-container': '#2A1800',
+        'light-tertiary': '#231300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#3E2600',
+        'light-on-tertiary-container': '#FFDDB4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FBF9FC',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FBF9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF0',
+        'light-surface-container-high': '#E9E7EA',
+        'light-surface-container-highest': '#E3E2E5',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#E1E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777E',
+        'light-outline-variant': '#C4C6CE',
+        'light-inverse-surface': '#303033',
+        'light-inverse-on-surface': '#F2F0F3',
+        'light-inverse-primary': '#B3C7ED',
+        'dark-primary': '#B3C7ED',
+        'dark-on-primary': '#1C314F',
+        'dark-primary-container': '#162B49',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#E9BF8E',
+        'dark-on-secondary': '#442B06',
+        'dark-secondary-container': '#60441D',
+        'dark-on-secondary-container': '#FFEEDD',
+        'dark-tertiary': '#E9C08A',
+        'dark-on-tertiary': '#442B03',
+        'dark-tertiary-container': '#3E2600',
+        'dark-on-tertiary-container': '#FFDDB4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E5',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#39393C',
+        'dark-surface-container-lowest': '#0D0E10',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F1F22',
+        'dark-surface-container-high': '#292A2C',
+        'dark-surface-container-highest': '#343537',
+        'dark-on-surface': '#E3E2E5',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CE',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E3E2E5',
+        'dark-inverse-on-surface': '#303033',
+        'dark-inverse-primary': '#4B5F80',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;family=Raleway:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .font-display, .font-headline { font-family: 'Playfair Display', serif !important; }
+    .font-title, .font-body, .font-label { font-family: 'Raleway', sans-serif !important; }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes heroImageReveal {
+      from { opacity: 0.9; transform: scale(1.03); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .anim-hero-1 { animation: heroFadeUp 480ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .anim-hero-2 { animation: heroFadeUp 520ms 90ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .anim-hero-3 { animation: heroFadeUp 540ms 180ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .anim-hero-img { animation: heroImageReveal 650ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+    .editorial-img {
+      transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .group:hover .editorial-img {
+      transform: scale(1.03);
+    }
+    .arrow-shift {
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .group:hover .arrow-shift {
+      transform: translateX(4px);
+    }
+    .btn-depth {
+      box-shadow: 0 2px 6px -1px rgba(22, 43, 73, 0.14);
+      transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .btn-depth:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -3px rgba(22, 43, 73, 0.2);
+    }
+    .btn-depth:active {
+      transform: translateY(0);
+    }
+
+    .glass-light {
+      background: rgba(248, 250, 248, 0.78);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 10px 32px -4px rgba(22, 43, 73, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .glass-dark {
+      background: rgba(22, 43, 73, 0.74);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 32px -4px rgba(0, 20, 18, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes drawContour {
+      0% { stroke-dashoffset: 101; opacity: 0; }
+      6% { opacity: 1; }
+      38%, 100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes drawContourLate {
+      0%, 10% { stroke-dashoffset: 101; opacity: 0; }
+      16% { opacity: 1; }
+      46%, 100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes fadeSurveyMeta {
+      0%, 18% { opacity: 0; }
+      42%, 100% { opacity: 1; }
+    }
+    @keyframes drawFoundation {
+      0%, 26% { stroke-dashoffset: 101; opacity: 0; }
+      30% { opacity: 1; }
+      52%, 100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes drawStructure {
+      0%, 40% { stroke-dashoffset: 101; opacity: 0; }
+      44% { opacity: 1; }
+      68%, 100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes drawDetails {
+      0%, 56% { stroke-dashoffset: 101; opacity: 0; }
+      60% { opacity: 1; }
+      84%, 100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes revealMaterials {
+      0%, 66% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    .arch-svg-root { opacity: 1; }
+    .svg-contour-1 { stroke-dasharray: 101; stroke-dashoffset: 101; animation: drawContour 3.4s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards; }
+    .svg-contour-2 { stroke-dasharray: 101; stroke-dashoffset: 101; animation: drawContourLate 3.4s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards; }
+    .svg-survey-meta { opacity: 0; animation: fadeSurveyMeta 3.4s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards; }
+    .svg-foundation { stroke-dasharray: 101; stroke-dashoffset: 101; animation: drawFoundation 3.4s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards; }
+    .svg-structure { stroke-dasharray: 101; stroke-dashoffset: 101; animation: drawStructure 3.4s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards; }
+    .svg-details { stroke-dasharray: 101; stroke-dashoffset: 101; animation: drawDetails 3.4s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards; }
+    .svg-materials { opacity: 0; animation: revealMaterials 3.4s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards; }
+
+    /* Scroll-triggered architectural section reveals (progressive enhancement) */
+    [data-reveal] {
+      transition: opacity 560ms cubic-bezier(0.16, 1, 0.3, 1), transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    html.js-reveal-ready [data-reveal]:not(.is-revealed) {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    html.js-reveal-ready [data-reveal="left"]:not(.is-revealed) {
+      opacity: 0;
+      transform: translateX(-18px);
+    }
+    html.js-reveal-ready [data-reveal="right"]:not(.is-revealed) {
+      opacity: 0;
+      transform: translateX(18px);
+    }
+    html.js-reveal-ready [data-reveal].is-revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    [data-reveal-delay="1"] { transition-delay: 70ms; }
+    [data-reveal-delay="2"] { transition-delay: 140ms; }
+    [data-reveal-delay="3"] { transition-delay: 210ms; }
+    [data-reveal-delay="4"] { transition-delay: 280ms; }
+    [data-reveal-delay="5"] { transition-delay: 350ms; }
+
+    /* Background architectural sketches draw in when section enters viewport */
+    html.js-reveal-ready .svg-sketch-draw path,
+    html.js-reveal-ready .svg-sketch-draw rect,
+    html.js-reveal-ready .svg-sketch-draw circle {
+      stroke-dasharray: 101;
+      stroke-dashoffset: 101;
+      transition: stroke-dashoffset 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.js-reveal-ready .is-revealed .svg-sketch-draw path,
+    html.js-reveal-ready .is-revealed .svg-sketch-draw rect,
+    html.js-reveal-ready .is-revealed .svg-sketch-draw circle {
+      stroke-dashoffset: 0;
+    }
+
+    /* Conversion & Wayfinding Animations */
+    @keyframes ctaSheen {
+      0%, 72% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+      78% { opacity: 0.45; }
+      92%, 100% { transform: translateX(260%) skewX(-18deg); opacity: 0; }
+    }
+    .btn-cta-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-cta-sheen::after {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 38%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: translateX(-140%) skewX(-18deg);
+      animation: ctaSheen 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scrollPlumb {
+      0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+      30% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      70% { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+    .scroll-cue-line {
+      animation: scrollPlumb 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes quoteFormHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(158, 123, 79, 0.55), 0 10px 32px -4px rgba(22, 43, 73, 0.08); }
+      45% { box-shadow: 0 0 0 6px rgba(158, 123, 79, 0.25), 0 14px 36px -4px rgba(22, 43, 73, 0.14); }
+      100% { box-shadow: 0 0 0 0 rgba(158, 123, 79, 0), 0 10px 32px -4px rgba(22, 43, 73, 0.08); }
+    }
+    .quote-form-pulse {
+      animation: quoteFormHighlight 1.4s cubic-bezier(0.16, 1, 0.3, 1) 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-hero-1, .anim-hero-2, .anim-hero-3, .anim-hero-img { animation: none !important; }
+      .editorial-img, .arrow-shift, .btn-depth { transition: none !important; transform: none !important; }
+      .btn-cta-sheen::after, .scroll-cue-line, .quote-form-pulse { animation: none !important; }
+      .arch-svg-root, .svg-contour-1, .svg-contour-2, .svg-survey-meta, .svg-foundation, .svg-structure, .svg-details, .svg-materials {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+        opacity: 1 !important;
+      }
+      [data-reveal],
+      html.js-reveal-ready [data-reveal]:not(.is-revealed) {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      html.js-reveal-ready .svg-sketch-draw path,
+      html.js-reveal-ready .svg-sketch-draw rect,
+      html.js-reveal-ready .svg-sketch-draw circle {
+        stroke-dashoffset: 0 !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Compact Sticky Horizontal Navbar (72px) -->
+    <header id="site-header" class="sticky top-0 z-40 h-20 bg-light-surface-container-lowest/90 backdrop-blur-md border-b border-light-outline-variant transition-shadow duration-200">
+      <div class="max-w-6xl mx-auto h-full px-gutter-lg md:px-page-margin flex items-center justify-between gap-gutter-lg">
+        <!-- LEFT: Brand Logo -->
+        <a href="#top" class="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjTMx9SQNSaksfoUFP2DnlcM3aUXonJyzdRsAEDfWYwdVyeOnVSv66GZ-Y9Xg3EaL3wk11i0m1FNDSYqR0ISGbx8DxzJux4-GlsGkKJVyaCd7Cz02ojaHM5vtfdojXUFG1iDUQRcVT1nvauZHonbTmBAIGf4NWaIk0mADMjH1T8cVR6k8VKevSmdXtBQtdLlsgVDQlzr-y1zqMyHKVuMdjSNO6MXpZbgMJqJx0AFLW8c9D8ukqDL0RgQ" alt="Topografía &amp; Arquitectura QC" class="h-14 md:h-16 w-auto object-contain">
+        </a>
+
+        <!-- CENTER: Primary Navigation -->
+        <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="#top" aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-secondary py-1 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <span data-design-text-token="label-lg">Inicio</span>
+          </a>
+
+          <div class="relative">
+            <button id="services-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="services-dropdown-panel" class="inline-flex items-center gap-1 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+              <span data-design-text-token="label-lg">Servicios</span>
+              <span id="services-dropdown-chevron" class="material-symbols-outlined text-title-md transition-transform duration-200" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <a href="../projects-portfolio/ProjectsPortfolio.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <span data-design-text-token="label-lg">Proyectos</span>
+          </a>
+
+          <a href="../nosotros/Nosotros.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <span data-design-text-token="label-lg">Nosotros</span>
+          </a>
+
+          <a href="../blog/BlogJournal.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <span data-design-text-token="label-lg">Blog</span>
+          </a>
+        </nav>
+
+        <!-- RIGHT: Single Prominent CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="#quote" class="btn-cta-sheen hidden sm:inline-flex items-center justify-center rounded bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-sm font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-light-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:opacity-90">
+            <span data-design-text-token="label-lg">Cotizar proyecto</span>
+          </a>
+
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Services Dropdown (3 Categories · 12 Services) -->
+      <div id="services-dropdown-panel" class="hidden absolute left-0 right-0 top-20 z-50 px-gutter-lg md:px-page-margin pt-gutter-xs">
+        <div class="max-w-5xl mx-auto rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-xl p-gutter-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+            <!-- Category 1 -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase pb-gutter-xs border-b border-light-outline-variant">Topografía y control geométrico</span>
+              <a href="../svc-testigos-reflejantes/TestigosReflejantes.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Colocación de Testigos Reflejantes</a>
+              <a href="../svc-deslinde-terreno/DeslindeTerreno.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Deslinde y Rectificación de Terreno</a>
+              <a href="../svc-areas-desplante/AreasDesplante.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Levantamiento de Áreas y Desplante</a>
+              <a href="../svc-trazo-ejes/TrazoEjes.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Trazo de Ejes y Control de Niveles</a>
+              <a href="../svc-supervision-topografia/SupervisionTopografia.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Supervisión de Topografía</a>
+            </div>
+            <!-- Category 2 -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase pb-gutter-xs border-b border-light-outline-variant">Infraestructura e ingeniería</span>
+              <a href="../svc-as-built-pead/AsBuiltPead.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">As-Built de Tubería PEAD – Gas Natural</a>
+              <a href="../svc-infraestructura-urbanizacion/InfraestructuraUrbanizacion.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Infraestructura y Urbanización</a>
+              <a href="../svc-patio-maniobras/PatioManiobras.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Proyecto Integral de Patio de Maniobras</a>
+              <a href="../svc-lotificaciones/Lotificaciones.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Proyecto de Lotificaciones</a>
+            </div>
+            <!-- Category 3 -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase pb-gutter-xs border-b border-light-outline-variant">Arquitectura y levantamientos</span>
+              <a href="../svc-planos-arquitectonicos/PlanosArquitectonicos.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Planos Arquitectónicos</a>
+              <a href="../svc-topografico-arquitectonico/TopograficoArquitectonico.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Levantamiento Topográfico para Proyecto</a>
+              <a href="../svc-planos-arq-topograficos/PlanosArqTopograficos.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Planos Arquitectónicos y Topográficos</a>
+            </div>
+          </div>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <a href="../services-capabilities/ServicesCapabilities.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:text-light-secondary transition-colors">
+              <span>Ver catálogo completo de servicios</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="../spatial-3d-viewer/Spatial3DViewer.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_in_ar</span>
+              <span>Visor 3D y BIM</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden lg:hidden absolute left-0 right-0 top-20 max-h-[calc(1024px-80px)] overflow-y-auto border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-md shadow-lg" data-stitch-vh="max-h-[calc(1024px-80px)]===max-h-[calc(100vh-80px)]">
+        <nav aria-label="Navegación móvil" class="flex flex-col gap-gutter-sm">
+          <a href="#top" class="font-label text-label-lg text-light-primary py-gutter-xs">Inicio</a>
+          <details class="py-gutter-xs">
+            <summary class="flex items-center justify-between cursor-pointer font-label text-label-lg text-light-on-surface list-none">
+              <span>Servicios</span>
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pl-gutter-md pt-gutter-sm flex flex-col gap-gutter-sm border-l border-light-outline-variant mt-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase">Topografía y control geométrico</span>
+              <a href="../svc-testigos-reflejantes/TestigosReflejantes.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Colocación de Testigos Reflejantes</a>
+              <a href="../svc-deslinde-terreno/DeslindeTerreno.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Deslinde y Rectificación de Terreno</a>
+              <a href="../svc-areas-desplante/AreasDesplante.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Levantamiento de Áreas y Desplante</a>
+              <a href="../svc-trazo-ejes/TrazoEjes.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Trazo de Ejes y Control de Niveles</a>
+              <a href="../svc-supervision-topografia/SupervisionTopografia.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Supervisión de Topografía</a>
+
+              <span class="font-mono text-mono-sm text-light-secondary uppercase pt-gutter-xs">Infraestructura e ingeniería</span>
+              <a href="../svc-as-built-pead/AsBuiltPead.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">As-Built de Tubería PEAD – Gas Natural</a>
+              <a href="../svc-infraestructura-urbanizacion/InfraestructuraUrbanizacion.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Infraestructura y Urbanización</a>
+              <a href="../svc-patio-maniobras/PatioManiobras.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Proyecto Integral de Patio de Maniobras</a>
+              <a href="../svc-lotificaciones/Lotificaciones.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Proyecto de Lotificaciones</a>
+
+              <span class="font-mono text-mono-sm text-light-secondary uppercase pt-gutter-xs">Arquitectura y levantamientos</span>
+              <a href="../svc-planos-arquitectonicos/PlanosArquitectonicos.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Planos Arquitectónicos</a>
+              <a href="../svc-topografico-arquitectonico/TopograficoArquitectonico.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Levantamiento Topográfico para Proyecto</a>
+              <a href="../svc-planos-arq-topograficos/PlanosArqTopograficos.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Planos Arquitectónicos y Topográficos</a>
+              <a href="../services-capabilities/ServicesCapabilities.html" class="font-label text-label-md text-light-primary pt-gutter-xs">Ver catálogo completo →</a>
+            </div>
+          </details>
+          <a href="../projects-portfolio/ProjectsPortfolio.html" class="font-label text-label-lg text-light-on-surface py-gutter-xs">Proyectos</a>
+          <a href="../nosotros/Nosotros.html" class="font-label text-label-lg text-light-on-surface py-gutter-xs">Nosotros</a>
+          <a href="../blog/BlogJournal.html" class="font-label text-label-lg text-light-on-surface py-gutter-xs">Blog</a>
+          <a href="../spatial-3d-viewer/Spatial3DViewer.html" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs">Visor 3D</a>
+          <div class="pt-gutter-sm border-t border-light-outline-variant">
+            <a href="#quote" class="w-full inline-flex items-center justify-center rounded bg-light-secondary text-light-on-secondary px-gutter-md py-gutter-sm font-label text-label-lg">Cotizar proyecto</a>
+          </div>
+        </nav>
+      </div>
+      <!-- Reading Progress Hairline toward Quote -->
+      <div class="absolute bottom-0 left-0 right-0 h-1 bg-transparent pointer-events-none" aria-hidden="true">
+        <div id="scroll-progress-bar" class="h-full w-0 bg-light-secondary transition-[width] duration-75 ease-out"></div>
+      </div>
+    </header>
+
+    <!-- Main Editorial Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <main id="top" class="flex-1">
+
+        <!-- Editorial Hero: Expansive Topographic & Architectural Composition -->
+        <section class="relative overflow-hidden bg-light-surface border-b border-light-outline-variant lg:h-[calc(1024px-72px)] lg:min-h-[560px] lg:max-h-[820px] flex flex-col justify-center" data-stitch-vh="lg:h-[calc(1024px-72px)]===lg:h-[calc(100vh-72px)]">
+          <!-- Subtle Topographic Grid Texture -->
+          <div class="pointer-events-none absolute inset-0 opacity-[0.035]" style="background-image: radial-gradient(#162B49 1px, transparent 1px); background-size: 28px 28px;" aria-hidden="true"></div>
+
+          <!-- DESKTOP FULL-BLEED LAYER 1 (Background): Extended Topographic Terrain + Large Axonometric House -->
+          <div class="hidden lg:block pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+            <svg viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" class="w-full h-full arch-svg-root" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="heroTerrainWash" x1="15%" y1="15%" x2="90%" y2="95%">
+                  <stop offset="0%" stop-color="#F8FAF8" stop-opacity="0"></stop>
+                  <stop offset="55%" stop-color="#EEF4F1" stop-opacity="0.45"></stop>
+                  <stop offset="100%" stop-color="#DCE8E3" stop-opacity="0.72"></stop>
+                </linearGradient>
+                <linearGradient id="heroSketchWashLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"></stop>
+                  <stop offset="100%" stop-color="#E8F0ED" stop-opacity="0.48"></stop>
+                </linearGradient>
+                <linearGradient id="heroSketchWashShade" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#1C314F" stop-opacity="0.14"></stop>
+                  <stop offset="100%" stop-color="#162B49" stop-opacity="0.22"></stop>
+                </linearGradient>
+                <linearGradient id="heroGlassWash" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1C314F" stop-opacity="0.18"></stop>
+                  <stop offset="100%" stop-color="#162B49" stop-opacity="0.34"></stop>
+                </linearGradient>
+                <linearGradient id="heroTerraceWash" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#9E7B4F" stop-opacity="0.06"></stop>
+                  <stop offset="100%" stop-color="#9E7B4F" stop-opacity="0.13"></stop>
+                </linearGradient>
+                <!-- Architectural Pen Hatching Patterns -->
+                <pattern id="archHatchShade" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="#162B49" stroke-width="0.65" stroke-opacity="0.24"></line>
+                </pattern>
+                <pattern id="archHatchPlinth" width="5" height="5" patternTransform="rotate(-35 0 0)" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="0" y2="5" stroke="#162B49" stroke-width="0.6" stroke-opacity="0.18"></line>
+                </pattern>
+              </defs>
+
+              <!-- Subtle Terrain Depth Wash -->
+              <rect x="0" y="0" width="1440" height="860" fill="url(#heroTerrainWash)"></rect>
+
+              <!-- STAGE 3: SUBTLE WATERCOLOR WASH & ARCHITECTURAL HATCHING (Fades in after linework) -->
+              <g id="layer-materials" class="svg-materials">
+                <!-- Terrain Elevation Bands -->
+                <path d="M-40 620 C240 560, 490 595, 760 520 C990 456, 1210 385, 1480 420 L1480 880 L-40 880 Z" fill="#1C314F" fill-opacity="0.03"></path>
+                <path d="M520 710 C720 650, 920 610, 1140 535 C1280 488, 1380 495, 1480 515 L1480 880 L520 880 Z" fill="#1C314F" fill-opacity="0.045"></path>
+
+                <!-- Ground Cast Shadow (Cross-hatched sketch shadow) -->
+                <polygon points="828,634 1062,750 1352,606 1118,490" fill="url(#archHatchPlinth)" opacity="0.75"></polygon>
+                <polygon points="828,634 1062,750 1352,606 1118,490" fill="#162B49" fill-opacity="0.04"></polygon>
+
+                <!-- Foundation Plinth & Terrace Wash -->
+                <polygon points="820,606 1062,726 1326,594 1084,474" fill="url(#heroTerraceWash)"></polygon>
+                <polygon points="820,606 1062,726 1062,750 820,630" fill="#162B49" fill-opacity="0.07"></polygon>
+                <polygon points="1062,726 1326,594 1326,618 1062,750" fill="url(#archHatchPlinth)"></polygon>
+
+                <!-- Lower Pavilion Translucent Washes & Hatching -->
+                <polygon points="862,508 1062,608 1062,704 862,604" fill="url(#heroSketchWashLight)"></polygon>
+                <polygon points="1062,608 1288,495 1288,591 1062,704" fill="url(#heroSketchWashShade)"></polygon>
+                <polygon points="1062,608 1288,495 1288,591 1062,704" fill="url(#archHatchShade)"></polygon>
+                <!-- Lower Roof Slab Wash -->
+                <polygon points="838,498 1088,373 1314,486 1064,611" fill="url(#heroSketchWashLight)"></polygon>
+                <polygon points="1064,611 1314,486 1314,498 1064,623" fill="url(#archHatchPlinth)"></polygon>
+
+                <!-- Upper Architectural Volume Washes & Hatching -->
+                <polygon points="938,374 1094,452 1094,536 938,458" fill="url(#heroSketchWashLight)"></polygon>
+                <polygon points="1094,452 1246,376 1246,460 1094,536" fill="url(#heroSketchWashShade)"></polygon>
+                <polygon points="1094,452 1246,376 1246,460 1094,536" fill="url(#archHatchShade)"></polygon>
+                <!-- Upper Roof Overhang Wash -->
+                <polygon points="912,363 1090,274 1272,365 1094,454" fill="url(#heroSketchWashLight)"></polygon>
+                <polygon points="1094,454 1272,365 1272,377 1094,466" fill="url(#archHatchPlinth)"></polygon>
+
+                <!-- Architectural Glazing Watercolor Tint -->
+                <polygon points="1084,616 1218,549 1218,622 1084,689" fill="url(#heroGlassWash)"></polygon>
+                <polygon points="890,536 1018,600 1018,666 890,602" fill="url(#heroGlassWash)"></polygon>
+                <polygon points="1112,452 1222,397 1222,462 1112,517" fill="url(#heroGlassWash)"></polygon>
+                <polygon points="962,396 1064,447 1064,506 962,455" fill="url(#heroGlassWash)"></polygon>
+                <!-- Copper Accent Entrance Door -->
+                <polygon points="1234,541 1268,524 1268,596 1234,613" fill="#9E7B4F" fill-opacity="0.48"></polygon>
+
+                <!-- Sketch Foliage Soft Wash -->
+                <ellipse cx="798" cy="624" rx="44" ry="24" fill="#1C314F" fill-opacity="0.08"></ellipse>
+                <ellipse cx="1334" cy="488" rx="34" ry="20" fill="#1C314F" fill-opacity="0.08"></ellipse>
+              </g>
+
+              <!-- STAGE 1: FULL-HERO TOPOGRAPHIC CONTOUR LINES -->
+              <g id="layer-terrain" fill="none" stroke-linecap="round">
+                <path pathLength="100" class="svg-contour-1" stroke="#1C314F" stroke-width="0.9" stroke-opacity="0.24" d="M-40 165 C140 142, 290 198, 470 176 C640 155, 790 98, 980 124 C1150 148, 1290 198, 1480 172"></path>
+                <path pathLength="100" class="svg-contour-2" stroke="#162B49" stroke-width="1.15" stroke-opacity="0.28" d="M-40 248 C170 218, 340 278, 540 246 C720 216, 860 166, 1060 192 C1220 212, 1340 256, 1480 232"></path>
+                <path pathLength="100" class="svg-contour-1" stroke="#1C314F" stroke-width="0.85" stroke-opacity="0.22" d="M-40 338 C160 306, 360 368, 580 330 C760 298, 900 244, 1110 272 C1260 292, 1360 332, 1480 310"></path>
+                <path pathLength="100" class="svg-contour-2" stroke="#162B49" stroke-width="1.05" stroke-opacity="0.26" d="M-40 432 C190 402, 410 458, 630 418 C810 385, 950 334, 1160 362 C1295 380, 1385 415, 1480 398"></path>
+                <path pathLength="100" class="svg-contour-1" stroke="#1C314F" stroke-width="0.95" stroke-opacity="0.28" d="M-40 535 C210 502, 445 556, 680 512 C865 478, 1020 422, 1230 452 C1335 466, 1410 492, 1480 480"></path>
+                <path pathLength="100" class="svg-contour-2" stroke="#162B49" stroke-width="1.2" stroke-opacity="0.32" d="M-40 642 C230 606, 485 654, 735 604 C925 566, 1095 508, 1295 540 C1375 552, 1430 572, 1480 564"></path>
+                <path pathLength="100" class="svg-contour-1" stroke="#1C314F" stroke-width="0.9" stroke-opacity="0.26" d="M120 880 C340 770, 560 735, 790 682 C985 636, 1165 588, 1355 620 C1415 630, 1450 642, 1480 638"></path>
+                <path pathLength="100" class="svg-contour-2" stroke="#162B49" stroke-width="1.0" stroke-opacity="0.24" d="M390 880 C560 804, 740 778, 930 736 C1110 696, 1280 658, 1480 698"></path>
+                <path pathLength="100" class="svg-contour-2" stroke="#162B49" stroke-width="0.8" stroke-opacity="0.26" d="M710 650 C780 605, 865 572, 950 532"></path>
+                <path pathLength="100" class="svg-contour-1" stroke="#1C314F" stroke-width="0.8" stroke-opacity="0.24" d="M1230 684 C1310 658, 1395 642, 1480 648"></path>
+              </g>
+
+              <!-- Survey Reference Points, Architectural Axes & Elevation Callouts -->
+              <g id="layer-survey-meta" class="svg-survey-meta">
+                <!-- Benchmark 01 near Headline Upper Right -->
+                <g transform="translate(652, 168)">
+                  <circle cx="0" cy="0" r="6" fill="none" stroke="#9E7B4F" stroke-width="1.1"></circle>
+                  <line x1="-10" y1="0" x2="10" y2="0" stroke="#9E7B4F" stroke-width="0.9"></line>
+                  <line x1="0" y1="-10" x2="0" y2="10" stroke="#9E7B4F" stroke-width="0.9"></line>
+                  <circle cx="0" cy="0" r="1.8" fill="#9E7B4F"></circle>
+                  <text x="13" y="4" fill="#9E7B4F" font-family="Spline Sans Mono, monospace" font-size="10" letter-spacing="0.06em">BM-01 · +107.50</text>
+                </g>
+
+                <!-- Station 02 near Terrain Transition -->
+                <g transform="translate(768, 542)">
+                  <circle cx="0" cy="0" r="5" fill="none" stroke="#9E7B4F" stroke-width="1"></circle>
+                  <line x1="-8" y1="0" x2="8" y2="0" stroke="#9E7B4F" stroke-width="0.85"></line>
+                  <line x1="0" y1="-8" x2="0" y2="8" stroke="#9E7B4F" stroke-width="0.85"></line>
+                  <circle cx="0" cy="0" r="1.6" fill="#9E7B4F"></circle>
+                  <text x="11" y="3" fill="#9E7B4F" font-family="Spline Sans Mono, monospace" font-size="9.5" letter-spacing="0.05em">EST-02 · +103.00</text>
+                </g>
+
+                <!-- Prism Target on Ridge -->
+                <g transform="translate(1292, 238)">
+                  <polygon points="0,-6 5.5,4 -5.5,4" fill="none" stroke="#9E7B4F" stroke-width="1"></polygon>
+                  <circle cx="0" cy="0.5" r="1.4" fill="#9E7B4F"></circle>
+                  <text x="10" y="3" fill="#162B49" fill-opacity="0.65" font-family="Spline Sans Mono, monospace" font-size="9.5" letter-spacing="0.05em">PR-04 · +106.00</text>
+                </g>
+
+                <!-- Architectural Sketch Construction Axes & Dimension Ticks -->
+                <g stroke="#162B49" stroke-opacity="0.28" fill="none">
+                  <!-- Isometric Axis Extensions (Drafting Overshoots) -->
+                  <line x1="775" y1="584" x2="1125" y2="758" stroke-width="0.6" stroke-dasharray="4 4"></line>
+                  <line x1="1030" y1="742" x2="1370" y2="572" stroke-width="0.6" stroke-dasharray="4 4"></line>
+                  <line x1="875" y1="344" x2="1115" y2="262" stroke-width="0.55" stroke-dasharray="3 4"></line>
+                  <line x1="1068" y1="263" x2="1308" y2="383" stroke-width="0.55" stroke-dasharray="3 4"></line>
+                  <!-- Vertical Plumb Projection Lines -->
+                  <line x1="820" y1="630" x2="820" y2="664" stroke-width="0.55" stroke-dasharray="2 3"></line>
+                  <line x1="1062" y1="750" x2="1062" y2="788" stroke-width="0.55" stroke-dasharray="2 3"></line>
+                  <line x1="1326" y1="618" x2="1326" y2="652" stroke-width="0.55" stroke-dasharray="2 3"></line>
+                </g>
+                <!-- Architectural Level Callouts -->
+                <g fill="#162B49" fill-opacity="0.6" font-family="Spline Sans Mono, monospace" font-size="8.5" letter-spacing="0.06em">
+                  <line x1="1268" y1="286" x2="1332" y2="286" stroke="#9E7B4F" stroke-width="0.7" stroke-opacity="0.65"></line>
+                  <text x="1338" y="289" fill="#9E7B4F">+6.60 AZOTEA</text>
+                  <line x1="1314" y1="486" x2="1364" y2="486" stroke="#162B49" stroke-width="0.65" stroke-opacity="0.45"></line>
+                  <text x="1369" y="489">+3.40 N.L.B.</text>
+                  <line x1="1062" y1="766" x2="1118" y2="766" stroke="#162B49" stroke-width="0.65" stroke-opacity="0.45"></line>
+                  <text x="1123" y="769">±0.00 N.P.T.</text>
+                </g>
+
+                <!-- Contour Elevation Callouts -->
+                <text x="168" y="226" fill="#162B49" fill-opacity="0.48" font-family="Spline Sans Mono, monospace" font-size="9.5" letter-spacing="0.06em">+106.00</text>
+                <text x="488" y="426" fill="#162B49" fill-opacity="0.48" font-family="Spline Sans Mono, monospace" font-size="9.5" letter-spacing="0.06em">+104.50</text>
+                <text x="640" y="616" fill="#162B49" fill-opacity="0.52" font-family="Spline Sans Mono, monospace" font-size="9.5" letter-spacing="0.06em">+101.50</text>
+              </g>
+
+              <!-- STAGE 2A: ARCHITECTURAL FOUNDATION & TERRACE PLINTH (With Sketch Overshoots) -->
+              <g id="layer-foundation" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <polygon pathLength="100" class="svg-foundation" points="820,606 1062,726 1326,594 1084,474" stroke="#162B49" stroke-width="1.35"></polygon>
+                <polyline pathLength="100" class="svg-foundation" points="820,606 820,630 1062,750 1326,618 1326,594" stroke="#162B49" stroke-width="1.35"></polyline>
+                <line pathLength="100" class="svg-foundation" x1="1062" y1="726" x2="1062" y2="750" stroke="#162B49" stroke-width="1.25"></line>
+                <!-- Sketch Corner Overshoot Ticks -->
+                <line pathLength="100" class="svg-foundation" x1="806" y1="599" x2="820" y2="606" stroke="#162B49" stroke-width="0.7" stroke-opacity="0.55"></line>
+                <line pathLength="100" class="svg-foundation" x1="1062" y1="726" x2="1076" y2="733" stroke="#162B49" stroke-width="0.7" stroke-opacity="0.55"></line>
+                <line pathLength="100" class="svg-foundation" x1="1326" y1="594" x2="1340" y2="587" stroke="#162B49" stroke-width="0.7" stroke-opacity="0.55"></line>
+              </g>
+
+              <!-- STAGE 2B: ARCHITECTURAL STRUCTURE & ROOFS (Pen-and-Ink Linework) -->
+              <g id="layer-structure" fill="none" stroke="#162B49" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Lower Pavilion Walls -->
+                <polyline pathLength="100" class="svg-structure" stroke-width="1.5" points="862,508 862,604 1062,704 1288,591 1288,495"></polyline>
+                <line pathLength="100" class="svg-structure" stroke-width="1.4" x1="1062" y1="608" x2="1062" y2="704"></line>
+                <!-- Lower Roof Slab / Cantilever + Overshoots -->
+                <polygon pathLength="100" class="svg-structure" stroke-width="1.55" points="838,498 1088,373 1314,486 1064,611"></polygon>
+                <polyline pathLength="100" class="svg-structure" stroke-width="1.2" points="838,498 838,510 1064,623 1314,498 1314,486"></polyline>
+                <line pathLength="100" class="svg-structure" stroke-width="1.2" x1="1064" y1="611" x2="1064" y2="623"></line>
+                <line pathLength="100" class="svg-structure" stroke-width="0.65" stroke-opacity="0.5" x1="822" y1="490" x2="838" y2="498"></line>
+                <line pathLength="100" class="svg-structure" stroke-width="0.65" stroke-opacity="0.5" x1="1064" y1="611" x2="1078" y2="618"></line>
+
+                <!-- Upper Architectural Volume -->
+                <polyline pathLength="100" class="svg-structure" stroke-width="1.5" points="938,374 938,458 1094,536 1246,460 1246,376"></polyline>
+                <line pathLength="100" class="svg-structure" stroke-width="1.4" x1="1094" y1="452" x2="1094" y2="536"></line>
+                <!-- Upper Flat Roof Overhang + Sketch Overshoots -->
+                <polygon pathLength="100" class="svg-structure" stroke-width="1.6" points="912,363 1090,274 1272,365 1094,454"></polygon>
+                <polyline pathLength="100" class="svg-structure" stroke-width="1.2" points="912,363 912,375 1094,466 1272,377 1272,365"></polyline>
+                <line pathLength="100" class="svg-structure" stroke-width="1.2" x1="1094" y1="454" x2="1094" y2="466"></line>
+                <line pathLength="100" class="svg-structure" stroke-width="0.65" stroke-opacity="0.55" x1="896" y1="355" x2="912" y2="363"></line>
+                <line pathLength="100" class="svg-structure" stroke-width="0.65" stroke-opacity="0.55" x1="1090" y1="274" x2="1104" y2="267"></line>
+                <line pathLength="100" class="svg-structure" stroke-width="0.65" stroke-opacity="0.55" x1="1272" y1="365" x2="1286" y2="358"></line>
+              </g>
+
+              <!-- STAGE 2C: ARCHITECTURAL DETAILS, GLAZING REFLECTIONS, PERGOLA, STEPS & PEN FOLIAGE -->
+              <g id="layer-details" fill="none" stroke="#162B49" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Lower Glazing, Mullions & Diagonal Sketch Reflections -->
+                <polygon pathLength="100" class="svg-details" stroke-width="1.15" points="1084,616 1218,549 1218,622 1084,689"></polygon>
+                <line pathLength="100" class="svg-details" stroke-width="0.85" x1="1129" y1="594" x2="1129" y2="667"></line>
+                <line pathLength="100" class="svg-details" stroke-width="0.85" x1="1174" y1="571" x2="1174" y2="644"></line>
+                <line pathLength="100" class="svg-details" stroke-width="0.6" stroke-opacity="0.5" x1="1098" y1="620" x2="1118" y2="656"></line>
+                <line pathLength="100" class="svg-details" stroke-width="0.6" stroke-opacity="0.5" x1="1146" y1="595" x2="1162" y2="624"></line>
+
+                <polygon pathLength="100" class="svg-details" stroke-width="1.15" points="890,536 1018,600 1018,666 890,602"></polygon>
+                <line pathLength="100" class="svg-details" stroke-width="0.85" x1="954" y1="568" x2="954" y2="634"></line>
+                <line pathLength="100" class="svg-details" stroke-width="0.6" stroke-opacity="0.5" x1="908" y1="556" x2="928" y2="594"></line>
+
+                <!-- Entrance Door & Canopy -->
+                <polygon pathLength="100" class="svg-details" stroke-width="1.2" stroke="#9E7B4F" points="1234,541 1268,524 1268,596 1234,613"></polygon>
+                <line pathLength="100" class="svg-details" stroke-width="0.8" stroke="#9E7B4F" x1="1242" y1="573" x2="1242" y2="583"></line>
+
+                <!-- Terrace Glass Balustrade & Pergola Louvers -->
+                <polyline pathLength="100" class="svg-details" stroke-width="0.85" stroke-opacity="0.7" points="834,584 940,637 1054,580"></polyline>
+                <line pathLength="100" class="svg-details" stroke-width="0.7" stroke-opacity="0.6" x1="834" y1="584" x2="834" y2="604"></line>
+                <line pathLength="100" class="svg-details" stroke-width="0.7" stroke-opacity="0.6" x1="887" y1="610" x2="887" y2="630"></line>
+                <line pathLength="100" class="svg-details" stroke-width="0.7" stroke-opacity="0.6" x1="940" y1="637" x2="940" y2="657"></line>
+                <!-- Slatted Pergola Beams on Upper Terrace -->
+                <line pathLength="100" class="svg-details" stroke-width="0.75" stroke-opacity="0.65" x1="880" y1="486" x2="934" y2="459"></line>
+                <line pathLength="100" class="svg-details" stroke-width="0.75" stroke-opacity="0.65" x1="896" y1="494" x2="950" y2="467"></line>
+                <line pathLength="100" class="svg-details" stroke-width="0.75" stroke-opacity="0.65" x1="912" y1="502" x2="966" y2="475"></line>
+
+                <!-- Upper Glazing & Mullions -->
+                <polygon pathLength="100" class="svg-details" stroke-width="1.15" points="1112,452 1222,397 1222,462 1112,517"></polygon>
+                <line pathLength="100" class="svg-details" stroke-width="0.85" x1="1167" y1="425" x2="1167" y2="490"></line>
+                <line pathLength="100" class="svg-details" stroke-width="0.6" stroke-opacity="0.5" x1="1126" y1="454" x2="1144" y2="486"></line>
+                <polygon pathLength="100" class="svg-details" stroke-width="1.15" points="962,396 1064,447 1064,506 962,455"></polygon>
+                <line pathLength="100" class="svg-details" stroke-width="0.85" x1="1013" y1="422" x2="1013" y2="481"></line>
+                <line pathLength="100" class="svg-details" stroke-width="0.6" stroke-opacity="0.5" x1="980" y1="414" x2="996" y2="446"></line>
+
+                <!-- Exterior Access Steps Integrated to Terrain -->
+                <polyline pathLength="100" class="svg-details" stroke-width="1.0" points="1256,626 1304,650 1270,667 1222,643"></polyline>
+                <polyline pathLength="100" class="svg-details" stroke-width="1.0" points="1270,667 1318,691 1284,708 1236,684"></polyline>
+                <polyline pathLength="100" class="svg-details" stroke-width="0.9" stroke-opacity="0.75" points="1284,708 1332,732 1298,749 1250,725"></polyline>
+
+                <!-- Loose Hand-Drafted Architectural Foliage (Canopy + Trunk Rings) -->
+                <path pathLength="100" class="svg-details" stroke-width="0.95" stroke-opacity="0.72" d="M754 630 C752 604, 782 590, 808 602 C822 586, 852 598, 846 624 C842 644, 816 654, 786 650 C764 648, 756 640, 754 630 Z"></path>
+                <path pathLength="100" class="svg-details" stroke-width="0.65" stroke-opacity="0.48" d="M770 626 C776 610, 802 608, 822 618 M796 638 L796 664"></path>
+                <path pathLength="100" class="svg-details" stroke-width="0.95" stroke-opacity="0.72" d="M1298 486 C1298 466, 1324 456, 1348 466 C1368 474, 1374 494, 1360 508 C1344 520, 1312 514, 1298 486 Z"></path>
+                <path pathLength="100" class="svg-details" stroke-width="0.65" stroke-opacity="0.48" d="M1314 486 C1324 474, 1344 476, 1352 488 M1334 496 L1334 522"></path>
+              </g>
+            </svg>
+          </div>
+
+          <!-- MOBILE/TABLET SUBTLE BACKGROUND CONTOURS -->
+          <div class="lg:hidden pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+            <svg viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" class="w-full h-full arch-svg-root">
+              <g fill="none" stroke-linecap="round">
+                <path pathLength="100" class="svg-contour-1" stroke="#1C314F" stroke-width="0.9" stroke-opacity="0.2" d="M-30 120 C120 96, 260 156, 410 132 C510 116, 570 92, 630 108"></path>
+                <path pathLength="100" class="svg-contour-2" stroke="#162B49" stroke-width="1.05" stroke-opacity="0.22" d="M-30 210 C140 182, 290 240, 440 208 C520 190, 575 170, 630 184"></path>
+                <path pathLength="100" class="svg-contour-1" stroke="#1C314F" stroke-width="0.9" stroke-opacity="0.2" d="M-30 315 C160 286, 320 342, 480 302 C540 286, 585 272, 630 282"></path>
+              </g>
+            </svg>
+          </div>
+
+          <!-- FOREGROUND CONTENT LAYER (z-10) -->
+          <div class="relative z-10 max-w-6xl mx-auto w-full px-gutter-lg md:px-page-margin pt-6 pb-2 lg:py-10">
+            <div class="max-w-3xl xl:max-w-[54rem] flex flex-col gap-gutter-lg">
+              <!-- COMPONENT: typography-display -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="anim-hero-1 font-display text-[2.625rem] sm:text-[3.5rem] md:text-[4.25rem] lg:text-[4.75rem] xl:text-[5.25rem] leading-none tracking-tight text-light-on-surface text-balance">Topografía de precisión y arquitectura contemporánea</h1>
+
+              <!-- COMPONENT: typography-body -->
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="anim-hero-2 font-body text-body-lg text-light-on-surface-variant text-pretty max-w-xl">Desde levantamientos de linderos y nubes LiDAR de precisión milimétrica hasta diseño arquitectónico integral y gestión de licencias para desarrollos a gran escala y propietarios particulares.</p>
+
+              <div class="anim-hero-3 flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                <!-- COMPONENT: button-primary -->
+                <a href="#quote" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="btn-cta-sheen btn-depth inline-flex items-center justify-center gap-gutter-sm rounded bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:opacity-90">
+                  <span data-design-text-token="label-lg">Solicitar cotización</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+
+                <!-- COMPONENT: button-secondary -->
+                <a href="#services" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest/90 backdrop-blur-sm text-light-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                  <span data-design-text-token="label-lg">Explorar servicios</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- DESKTOP LAYER 3 (Foreground Contour Interaction): Ultra-thin Topographic Lines Grazing Headline Outer Edges -->
+          <div class="hidden lg:block pointer-events-none absolute inset-0 z-20" aria-hidden="true">
+            <svg viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" class="w-full h-full arch-svg-root">
+              <defs>
+                <!-- Soft radial fade mask so foreground contours graze letterforms without obscuring words -->
+                <linearGradient id="headlineContourFade" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.35"></stop>
+                  <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.22"></stop>
+                  <stop offset="72%" stop-color="#FFFFFF" stop-opacity="0.45"></stop>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.1"></stop>
+                </linearGradient>
+                <mask id="headlineContourMask">
+                  <rect x="0" y="0" width="1440" height="860" fill="url(#headlineContourFade)"></rect>
+                </mask>
+              </defs>
+              <g id="layer-headline-contours" mask="url(#headlineContourMask)" fill="none" stroke-linecap="round">
+                <path pathLength="100" class="svg-contour-1" stroke="#162B49" stroke-width="0.85" stroke-opacity="0.55" d="M-30 248 C170 218, 340 278, 540 246 C720 216, 860 166, 1060 192"></path>
+                <path pathLength="100" class="svg-contour-2" stroke="#1C314F" stroke-width="0.8" stroke-opacity="0.5" d="M-30 338 C160 306, 360 368, 580 330 C760 298, 900 244, 1110 272"></path>
+                <path pathLength="100" class="svg-contour-1" stroke="#9E7B4F" stroke-width="0.75" stroke-opacity="0.42" d="M510 176 C650 152, 795 104, 975 128"></path>
+              </g>
+            </svg>
+          </div>
+
+          <!-- MOBILE/TABLET BORDERLESS ARCHITECTURAL ILLUSTRATION CONTINUATION -->
+          <div class="lg:hidden relative z-10 w-full overflow-hidden -mt-2 pb-gutter-md" aria-hidden="true">
+            <svg viewBox="680 240 720 520" class="w-full h-auto max-h-[250px] arch-svg-root" xmlns="http://www.w3.org/2000/svg">
+              <g class="svg-materials">
+                <polygon points="828,634 1062,750 1352,606 1118,490" fill="url(#archHatchPlinth)" opacity="0.75"></polygon>
+                <polygon points="820,606 1062,726 1326,594 1084,474" fill="url(#heroTerraceWash)"></polygon>
+                <polygon points="820,606 1062,726 1062,750 820,630" fill="#162B49" fill-opacity="0.07"></polygon>
+                <polygon points="1062,726 1326,594 1326,618 1062,750" fill="url(#archHatchPlinth)"></polygon>
+                <polygon points="862,508 1062,608 1062,704 862,604" fill="url(#heroSketchWashLight)"></polygon>
+                <polygon points="1062,608 1288,495 1288,591 1062,704" fill="url(#heroSketchWashShade)"></polygon>
+                <polygon points="1062,608 1288,495 1288,591 1062,704" fill="url(#archHatchShade)"></polygon>
+                <polygon points="838,498 1088,373 1314,486 1064,611" fill="url(#heroSketchWashLight)"></polygon>
+                <polygon points="1064,611 1314,486 1314,498 1064,623" fill="url(#archHatchPlinth)"></polygon>
+                <polygon points="938,374 1094,452 1094,536 938,458" fill="url(#heroSketchWashLight)"></polygon>
+                <polygon points="1094,452 1246,376 1246,460 1094,536" fill="url(#heroSketchWashShade)"></polygon>
+                <polygon points="1094,452 1246,376 1246,460 1094,536" fill="url(#archHatchShade)"></polygon>
+                <polygon points="912,363 1090,274 1272,365 1094,454" fill="url(#heroSketchWashLight)"></polygon>
+                <polygon points="1084,616 1218,549 1218,622 1084,689" fill="url(#heroGlassWash)"></polygon>
+                <polygon points="890,536 1018,600 1018,666 890,602" fill="url(#heroGlassWash)"></polygon>
+                <polygon points="1112,452 1222,397 1222,462 1112,517" fill="url(#heroGlassWash)"></polygon>
+                <polygon points="962,396 1064,447 1064,506 962,455" fill="url(#heroGlassWash)"></polygon>
+                <polygon points="1234,541 1268,524 1268,596 1234,613" fill="#9E7B4F" fill-opacity="0.48"></polygon>
+              </g>
+              <g fill="none" stroke-linecap="round">
+                <path pathLength="100" class="svg-contour-1" stroke="#1C314F" stroke-width="1" stroke-opacity="0.32" d="M680 512 C865 478, 1020 422, 1230 452 C1320 464, 1370 480, 1410 475"></path>
+                <path pathLength="100" class="svg-contour-2" stroke="#162B49" stroke-width="1.2" stroke-opacity="0.35" d="M680 612 C905 572, 1090 508, 1295 540 C1355 550, 1390 562, 1410 558"></path>
+                <path pathLength="100" class="svg-contour-1" stroke="#1C314F" stroke-width="1" stroke-opacity="0.28" d="M730 704 C935 648, 1140 592, 1355 620 C1385 624, 1400 630, 1410 628"></path>
+              </g>
+              <g fill="none" stroke="#162B49" stroke-linecap="round" stroke-linejoin="round">
+                <polygon pathLength="100" class="svg-foundation" points="820,606 1062,726 1326,594 1084,474" stroke-width="1.35"></polygon>
+                <polyline pathLength="100" class="svg-foundation" points="820,606 820,630 1062,750 1326,618 1326,594" stroke-width="1.35"></polyline>
+                <polyline pathLength="100" class="svg-structure" stroke-width="1.5" points="862,508 862,604 1062,704 1288,591 1288,495"></polyline>
+                <polygon pathLength="100" class="svg-structure" stroke-width="1.55" points="838,498 1088,373 1314,486 1064,611"></polygon>
+                <polyline pathLength="100" class="svg-structure" stroke-width="1.5" points="938,374 938,458 1094,536 1246,460 1246,376"></polyline>
+                <polygon pathLength="100" class="svg-structure" stroke-width="1.6" points="912,363 1090,274 1272,365 1094,454"></polygon>
+                <line pathLength="100" class="svg-structure" stroke-width="0.65" stroke-opacity="0.55" x1="896" y1="355" x2="912" y2="363"></line>
+                <line pathLength="100" class="svg-structure" stroke-width="0.65" stroke-opacity="0.55" x1="1272" y1="365" x2="1286" y2="358"></line>
+                <polygon pathLength="100" class="svg-details" stroke-width="1.15" points="1084,616 1218,549 1218,622 1084,689"></polygon>
+                <line pathLength="100" class="svg-details" stroke-width="0.6" stroke-opacity="0.5" x1="1098" y1="620" x2="1118" y2="656"></line>
+                <polygon pathLength="100" class="svg-details" stroke-width="1.15" points="890,536 1018,600 1018,666 890,602"></polygon>
+                <polygon pathLength="100" class="svg-details" stroke-width="1.15" points="1112,452 1222,397 1222,462 1112,517"></polygon>
+                <polygon pathLength="100" class="svg-details" stroke-width="1.15" points="962,396 1064,447 1064,506 962,455"></polygon>
+                <line pathLength="100" class="svg-details" stroke-width="0.75" stroke-opacity="0.65" x1="880" y1="486" x2="934" y2="459"></line>
+                <line pathLength="100" class="svg-details" stroke-width="0.75" stroke-opacity="0.65" x1="896" y1="494" x2="950" y2="467"></line>
+                <line pathLength="100" class="svg-details" stroke-width="0.75" stroke-opacity="0.65" x1="912" y1="502" x2="966" y2="475"></line>
+              </g>
+            </svg>
+          </div>
+
+          <!-- DESKTOP SCROLL-DOWN WAYFINDING CUE -->
+          <div class="hidden lg:flex relative z-20 max-w-6xl mx-auto w-full px-gutter-lg md:px-page-margin pb-gutter-md">
+            <a href="#audiences" class="group inline-flex items-center gap-gutter-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+              <span class="relative w-px h-7 bg-light-outline-variant overflow-hidden" aria-hidden="true">
+                <span class="scroll-cue-line absolute inset-0 bg-light-secondary"></span>
+              </span>
+              <span class="font-mono text-mono-sm uppercase tracking-wider" data-design-text-token="mono-sm">Explora el proceso · Cotiza en 48 h</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Audience Pathways: Unified Frosted Glass Split -->
+        <section id="audiences" class="relative overflow-hidden bg-light-surface-container-low border-b border-light-outline-variant py-section-lg">
+          <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-section-sm items-start">
+            <div data-reveal="left" class="lg:col-span-4 flex flex-col gap-gutter-md lg:sticky lg:top-24">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Alcance a la Medida</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Diseñado para desarrollos corporativos y propiedades privadas</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Ya sea que coordine un parque industrial de varias hectáreas o necesite verificar los linderos de una residencia unifamiliar, nuestro equipo se adapta a su proyecto.</p>
+            </div>
+
+            <div data-reveal="up" data-reveal-delay="1" class="lg:col-span-8 glass-light rounded-lg p-gutter-lg md:p-gutter-xl grid grid-cols-1 md:grid-cols-2 gap-gutter-xl md:gap-0 md:divide-x md:divide-light-outline-variant">
+              <!-- Track 01: Enterprise -->
+              <article class="group flex flex-col justify-between gap-gutter-lg md:pr-gutter-xl">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-mono text-mono-sm text-light-primary uppercase" data-design-text-token="mono-sm">01 · Para Empresas</span>
+                    <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">domain</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Comercial e Infraestructura</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Desarrolladores, contratistas civiles y campus corporativos</p>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Redes de control GNSS/RTK de gran extensión, fotogrametría UAV en corredores, auditorías de movimiento de tierras y paquetes BIM ejecutivos para licencias.</p>
+                </div>
+                <div class="pt-gutter-md border-t border-light-outline-variant">
+                  <a href="#quote" data-select-client="commercial" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-secondary hover:text-light-tertiary transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Solicitar propuesta comercial</span>
+                    <span class="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Track 02: Residential -->
+              <article class="group flex flex-col justify-between gap-gutter-lg md:pl-gutter-xl pt-gutter-xl md:pt-0 border-t md:border-t-0 border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">02 · Para Particulares</span>
+                    <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">home_work</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Residencial y Lotes Privados</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Propietarios, inversionistas privados y familias</p>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Deslinde catastral legal, subdivisión de terrenos, curvas de nivel para pendientes y proyectos arquitectónicos residenciales listos para trámite municipal.</p>
+                </div>
+                <div class="pt-gutter-md border-t border-light-outline-variant">
+                  <a href="#quote" data-select-client="residential" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-secondary hover:text-light-tertiary transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Solicitar cotización residencial</span>
+                    <span class="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Core Disciplines & Technology: High-Contrast Dark Forest Teal Editorial Showcase -->
+        <section id="services" data-reveal="up" class="relative overflow-hidden bg-light-primary text-light-on-primary py-section-lg">
+          <!-- Subtle Architectural Elevation Sketch -->
+          <svg aria-hidden="true" viewBox="0 0 600 320" fill="none" class="svg-sketch-draw pointer-events-none select-none absolute bottom-0 right-0 w-96 md:w-[560px] h-auto text-light-on-primary opacity-[0.07]">
+            <path pathLength="100" d="M40 280H580M80 280V140L190 95V280M190 155H360V280M360 110L490 65V280M490 180H560V280" stroke="currentColor" stroke-width="1.2"></path>
+            <path pathLength="100" d="M110 280V180H160V280M225 185H275V235H225V185ZM395 130H455V195H395V130Z" stroke="currentColor" stroke-width="1"></path>
+            <path pathLength="100" d="M80 75H490M80 65V85M190 65V85M360 65V85M490 55V85" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 4"></path>
+            <circle pathLength="100" cx="490" cy="65" r="18" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 3"></circle>
+          </svg>
+          <div class="relative max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+            <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-xl border-b border-light-on-primary/20">
+              <div class="flex flex-col gap-gutter-sm max-w-2xl">
+                <span class="font-mono text-mono-sm text-light-secondary-container uppercase" data-design-text-token="mono-sm">Disciplinas Base y Tecnología</span>
+                <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-primary text-balance" data-design-text-token="display-md">Topografía, levantamientos y diseño arquitectónico integrados</h2>
+                <p class="font-body text-body-md text-light-on-primary/85 text-pretty" data-design-text-token="body-md">Un solo equipo responsable desde el levantamiento inicial del terreno hasta planos ejecutivos firmados y supervisión en obra.</p>
+              </div>
+              <a href="../spatial-3d-viewer/Spatial3DViewer.html" class="group shrink-0 whitespace-nowrap inline-flex items-center gap-gutter-sm rounded glass-pill px-gutter-lg py-gutter-sm font-label text-label-lg text-light-on-primary hover:bg-light-on-primary/20 transition-colors duration-state-change self-start md:self-auto">
+                <span class="material-symbols-outlined text-title-md text-light-secondary-container" aria-hidden="true">view_in_ar</span>
+                <span data-design-text-token="label-lg">Abrir Visor 3D</span>
+                <span class="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <!-- Borderless Split Row 1: Topografía -->
+            <a href="#quote" data-select-service="surveying" data-reveal="up" data-reveal-delay="1" class="group grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center py-gutter-lg border-b border-light-on-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary-container">
+              <div class="md:col-span-5 aspect-[16/10] w-full overflow-hidden rounded-sm bg-light-on-primary/10">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDV6YcRI2QLm4XYqrojQT2GNXhl_xZOa_fny8LKYaMMWuw7BrkjaZ2N_4IA46zXjY4SGmH-dlPJDFmXcoSbJ2IR85G0go9GZT7U5a_-hk69ieWX3igaVJ2FOI6SZo4XAcjnGgbpvrCQHeWNHmaAkxBiqEheVLHwNCH_4qLkqi9CQ-zSLd8gbbsrPkE-LOJkezKYgpDX1ffI4LTDkX3Gj0Fu6iBVIahIpsWVg1RxwY7FQgzc89rDeopPSoa703_rcA" alt="Equipo de topografía GNSS RTK en terreno costero" class="w-full h-full object-cover editorial-img">
+              </div>
+              <div class="md:col-span-7 flex flex-col gap-gutter-md border-l-2 border-light-secondary-container pl-gutter-lg">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-secondary-container uppercase" data-design-text-token="mono-sm">01 · Topografía</span>
+                  <span class="font-label text-label-md text-light-secondary-container inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">Consultar <span class="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">north_east</span></span>
+                </div>
+                <h3 class="font-headline text-headline-md text-light-on-primary group-hover:text-light-secondary-container transition-colors duration-state-change" data-design-text-token="headline-md">Levantamientos Topográficos y Deslindes</h3>
+                <p class="font-body text-body-md text-light-on-primary/85 text-pretty max-w-xl" data-design-text-token="body-md">Modelado de terreno de alta densidad, deslinde de linderos catastrales, mapeo LiDAR con dron y redes de control geodésico.</p>
+                <div class="flex flex-wrap gap-gutter-md pt-gutter-xs font-mono text-mono-sm text-light-on-primary/80">
+                  <span data-design-text-token="mono-sm">GNSS / RTK</span>
+                  <span data-design-text-token="mono-sm">·</span>
+                  <span data-design-text-token="mono-sm">UAV LiDAR</span>
+                  <span data-design-text-token="mono-sm">·</span>
+                  <span data-design-text-token="mono-sm">Planos Catastrales</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Borderless Split Row 2: Arquitectura -->
+            <a href="#quote" data-select-service="architecture" data-reveal="up" data-reveal-delay="2" class="group grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center py-gutter-lg border-b border-light-on-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary-container">
+              <div class="md:col-span-7 flex flex-col gap-gutter-md order-2 md:order-1 border-l-2 border-light-on-primary/40 pl-gutter-lg">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-secondary-container uppercase" data-design-text-token="mono-sm">02 · Arquitectura</span>
+                  <span class="font-label text-label-md text-light-secondary-container inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">Consultar <span class="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">north_east</span></span>
+                </div>
+                <h3 class="font-headline text-headline-md text-light-on-primary group-hover:text-light-secondary-container transition-colors duration-state-change" data-design-text-token="headline-md">Diseño Arquitectónico y BIM</h3>
+                <p class="font-body text-body-md text-light-on-primary/85 text-pretty max-w-xl" data-design-text-token="body-md">Arquitectura comercial y residencial adaptada al sitio, coordinación BIM 3D, detalle estructural y gestión de permisos.</p>
+                <div class="flex flex-wrap gap-gutter-md pt-gutter-xs font-mono text-mono-sm text-light-on-primary/80">
+                  <span data-design-text-token="mono-sm">BIM 3D</span>
+                  <span data-design-text-token="mono-sm">·</span>
+                  <span data-design-text-token="mono-sm">Licencias</span>
+                  <span data-design-text-token="mono-sm">·</span>
+                  <span data-design-text-token="mono-sm">Planes Maestros</span>
+                </div>
+              </div>
+              <div class="md:col-span-5 aspect-[16/10] w-full overflow-hidden rounded-sm bg-light-on-primary/10 order-1 md:order-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_setXfIX9BptqJ6W2wPTozPkN_rmfrAUza1db2QcAWU2iBg36nGQk0970pWCZvqXm2hrrLzLcQTCCri8UwFAH3PU9ggVl8oP0F4zvFQSvxmxwkBptpPBdvt-Y3r5Un7MH2Bxqg3FGxn--Vp0RDM4HOL5sLJUTf3KFwbiXEs1JILq8NZ9fDg6oJ8KVtl4S7erwhd045mYir653ifH5BWzyesC0Tjhc_Co6qU4AjQYx0LHZna5V9v7bnEz2ZoC5PsENkXPgnQ" alt="Estudio de diseño arquitectónico con planos técnicos y tableta BIM 3D" class="w-full h-full object-cover editorial-img">
+              </div>
+            </a>
+
+            <!-- Borderless Split Row 3: Control y Supervisión Topográfica -->
+            <a href="../svc-supervision-topografia/SupervisionTopografia.html" data-select-service="construction" data-reveal="up" data-reveal-delay="3" class="group grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center py-gutter-lg border-b border-light-on-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary-container">
+              <div class="md:col-span-5 aspect-[16/10] w-full overflow-hidden rounded-sm bg-light-on-primary/10">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrACAEBxwZF5WmoLwMxmKfxVokXVDklh57RTBa6r43kpBwKpqNoY5QKNqjnZotzdzHXtoHmeOOq7z4WTSKyzrUQWyO8Rl3vMS2bJA1EVamas0BUWh6FHc4ScubmNczoaJsFEf8I8WHP05J_xfFfc_pYaqbmFgM7OPLQeBrw1AknIVETidxkDlnyw8NZwiW_ebvBW6lQLyZcrxooRzeo84u07qVy-oseLd3jG4-PntQmgPW_ywGSGHlmhe5VyuuV_3Qq2YKD3rbrY4Lg" alt="Supervisión topográfica y control geométrico en obra" class="w-full h-full object-cover editorial-img">
+              </div>
+              <div class="md:col-span-7 flex flex-col gap-gutter-md border-l-2 border-light-secondary-container pl-gutter-lg">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-secondary-container uppercase" data-design-text-token="mono-sm">03 · Control y Supervisión</span>
+                  <span class="font-label text-label-md text-light-secondary-container inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">Consultar <span class="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">north_east</span></span>
+                </div>
+                <h3 class="font-headline text-headline-md text-light-on-primary group-hover:text-light-secondary-container transition-colors duration-state-change" data-design-text-token="headline-md">Supervisión de Topografía y Control en Obra</h3>
+                <p class="font-body text-body-md text-light-on-primary/85 text-pretty max-w-xl" data-design-text-token="body-md">Trazo y nivelación de ejes estructurales, verificación geométrica en sitio, colocación de testigos reflejantes y levantamientos as-built.</p>
+                <div class="flex flex-wrap gap-gutter-md pt-gutter-xs font-mono text-mono-sm text-light-on-primary/80">
+                  <span data-design-text-token="mono-sm">Trazo de Ejes</span>
+                  <span data-design-text-token="mono-sm">·</span>
+                  <span data-design-text-token="mono-sm">Control de Niveles</span>
+                  <span data-design-text-token="mono-sm">·</span>
+                  <span data-design-text-token="mono-sm">Control As-Built</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Precision Equipment & Reliability Frosted Glass Bar -->
+            <div data-reveal="up" data-reveal-delay="1" class="glass-dark rounded-md p-gutter-lg grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs border-l-2 border-light-secondary-container pl-gutter-md">
+                <span class="font-mono text-mono-sm text-light-secondary-container tabular-nums" data-design-text-token="mono-sm" data-count-to="2" data-count-prefix="±" data-count-suffix=" mm">±2 mm</span>
+                <span class="font-body text-body-sm text-light-on-primary/85" data-design-text-token="body-sm">Receptores RTK-GNSS multibanda</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs border-l-2 border-light-secondary-container pl-gutter-md">
+                <span class="font-mono text-mono-sm text-light-secondary-container tabular-nums" data-design-text-token="mono-sm" data-count-to="300" data-count-suffix=" pts/m²">300 pts/m²</span>
+                <span class="font-body text-body-sm text-light-on-primary/85" data-design-text-token="body-sm">Densidad de nube de puntos LiDAR</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs border-l-2 border-light-secondary-container pl-gutter-md">
+                <span class="font-mono text-mono-sm text-light-secondary-container tabular-nums" data-design-text-token="mono-sm" data-count-to="10" data-count-prefix="+" data-count-suffix=" Años">+10 Años</span>
+                <span class="font-body text-body-sm text-light-on-primary/85" data-design-text-token="body-sm">Experiencia en campo y gabinete</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs border-l-2 border-light-secondary-container pl-gutter-md">
+                <span class="font-mono text-mono-sm text-light-secondary-container tabular-nums" data-design-text-token="mono-sm" data-count-to="200" data-count-prefix="+">+200</span>
+                <span class="font-body text-body-sm text-light-on-primary/85" data-design-text-token="body-sm">Proyectos entregados en 14 estados</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Selected Projects: Borderless Editorial Folio -->
+        <section id="projects" class="bg-light-surface border-b border-light-outline-variant py-section-lg">
+          <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+            <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-sm max-w-2xl">
+                <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Obra Seleccionada</span>
+                <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Proyectos comerciales y residenciales recientes</h2>
+              </div>
+              <a href="../projects-portfolio/ProjectsPortfolio.html" class="group inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change whitespace-nowrap shrink-0">
+                <span data-design-text-token="label-lg">Ver portafolio completo</span>
+                <span class="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <div class="flex flex-col gap-section-sm">
+              <!-- Featured Project 1 -->
+              <article data-reveal="up" data-reveal-delay="1" class="group grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+                <div class="lg:col-span-8 relative aspect-[16/9] w-full bg-light-surface-container-low overflow-hidden rounded-sm border border-light-outline-variant">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDKcEJJkwaG0zjtgYTOORODTdDnjvukXKyintkQaKYm4NsXB4aQvOV8ckkORURujncE8Jvv0lYnsqWvar6RkNNOqTUIFmj_i4EGAJxmPG15sn2WiRVehbggickSNfwWwziC7kOhwqesKuo_QUje9dgTiX4EDTlnlW3yJsphJFaVHmlur8WJNmLH7I42_mmKvzKoYbAS35RqTJhuvHO9mtB3UlVuGUkMYLw8FEYugbaPOsX4JVUDBA2Ep1E5oB7vcmYmIw" alt="Campus corporativo de concreto y cristal en el Centro Logístico Meridian" class="w-full h-full object-cover editorial-img">
+                  <span class="absolute top-gutter-md right-gutter-md font-mono text-mono-sm text-light-on-primary bg-light-primary/80 px-gutter-sm py-0.5 rounded-sm tabular-nums" data-design-text-token="mono-sm">19.642° N · 99.210° O</span>
+                  <span class="absolute bottom-gutter-md left-gutter-md bg-light-primary/90 rounded px-gutter-md py-gutter-xs font-mono text-mono-sm text-light-on-primary uppercase" data-design-text-token="mono-sm">LiDAR + BIM · 42 Hectáreas</span>
+                </div>
+                <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+                  <div class="flex items-baseline justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-xs">
+                    <span class="font-display text-display-md text-light-primary/65 tabular-nums leading-none" aria-hidden="true">01</span>
+                    <span class="font-mono text-mono-sm text-light-primary uppercase" data-design-text-token="mono-sm">Encargo Comercial · UTM-14N</span>
+                  </div>
+                  <h3 class="font-headline text-headline-md text-light-on-surface text-balance pt-gutter-xs" data-design-text-token="headline-md">Centro Logístico y Corporativo Meridian</h3>
+                  <p class="font-body text-body-sm text-light-secondary text-balance" data-design-text-token="body-sm">Levantamiento LiDAR, control de terracerías y envolvente arquitectónica</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Entregamos la red de control georreferenciada completa y el paquete ejecutivo de licencias por etapas 3 semanas antes de lo programado.</p>
+                </div>
+              </article>
+
+              <!-- Featured Project 2 -->
+              <article data-reveal="up" data-reveal-delay="1" class="group grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center pt-section-sm border-t border-light-outline-variant">
+                <div class="lg:col-span-5 flex flex-col gap-gutter-sm order-2 lg:order-1">
+                  <div class="flex items-baseline justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-xs">
+                    <span class="font-display text-display-md text-light-secondary/75 tabular-nums leading-none" aria-hidden="true">02</span>
+                    <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Encargo Residencial · Loma Costera</span>
+                  </div>
+                  <h3 class="font-headline text-headline-md text-light-on-surface text-balance pt-gutter-xs" data-design-text-token="headline-md">Residencia en Ladera Vista Verde</h3>
+                  <p class="font-body text-body-sm text-light-secondary text-balance" data-design-text-token="body-sm">Curvas de nivel en pendiente y diseño arquitectónico a la medida</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Integramos levantamiento topográfico a cada 0.25 m en pendiente pronunciada con arquitectura en voladizo de concreto y madera.</p>
+                </div>
+                <div class="lg:col-span-7 relative aspect-[16/9] w-full bg-light-surface-container-low overflow-hidden rounded-sm border border-light-outline-variant order-1 lg:order-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0nNh4urapOpRWpDxGIH-cTo9CHPm8ip7nRWrL7V2gRfhYo5wCOAkxLfcR36ImxgmY8vqy8UekC96NqiBYeAp4vuIKuBZ14Q0JG0bTLqaIPniXvOcAYhJ0uPr43ay3ToIKUlB-8VjvkdpkdqQY8xH2KMhZFcKzvLncDoAt_v_xkfZACK3kPcWMP2Z35CNhA3yqgyqa_mJnoRZ3SUBhPKfOPRU1i4MB_RYsg8whg6m4016eO_uF9vUsXCjECCRSTOtdxw" alt="Residencia moderna Vista Verde en ladera con terrazas de concreto en voladizo" class="w-full h-full object-cover editorial-img">
+                  <span class="absolute top-gutter-md right-gutter-md font-mono text-mono-sm text-light-on-primary bg-light-primary/80 px-gutter-sm py-0.5 rounded-sm tabular-nums" data-design-text-token="mono-sm">COTA +104.50 m</span>
+                  <span class="absolute bottom-gutter-md left-gutter-md glass-dark rounded px-gutter-md py-gutter-xs font-mono text-mono-sm text-light-on-primary uppercase" data-design-text-token="mono-sm">Curvas 0.25 m · 1,450 m²</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Customer Testimonials & Reviews: Open Editorial Pull-Quotes -->
+        <section id="reviews" class="bg-light-surface-container-low border-b border-light-outline-variant py-section-md">
+          <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+            <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-sm max-w-2xl">
+                <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Reseñas de Clientes</span>
+                <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Respaldados por desarrolladores y propietarios particulares</h2>
+              </div>
+              <div class="flex items-center gap-gutter-md border-l-2 border-light-secondary pl-gutter-md self-start md:self-auto">
+                <div class="flex items-center gap-gutter-xs text-light-secondary" aria-label="4.9 de 5 estrellas">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <div class="flex items-baseline gap-gutter-sm">
+                  <span class="font-headline text-title-md text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="title-md">4.9 / 5.0</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">68 reseñas verificadas</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl md:gap-0 md:divide-x md:divide-light-outline-variant">
+              <blockquote data-reveal="up" data-reveal-delay="1" class="flex flex-col justify-between gap-gutter-lg md:pr-gutter-xl">
+                <div class="flex flex-col gap-gutter-md">
+                  <span class="font-mono text-mono-sm text-light-primary uppercase" data-design-text-token="mono-sm">Comercial · 42 Hectáreas</span>
+                  <p class="font-body text-body-lg text-light-on-surface text-pretty border-l-2 border-light-primary pl-gutter-lg" data-design-text-token="body-lg">“Su red de control GNSS y los entregables LiDAR se integraron sin fricciones con nuestro equipo estructural BIM. Liberamos los permisos municipales de terracerías tres semanas antes del programa base.”</p>
+                </div>
+                <footer class="flex flex-col gap-gutter-xs pl-gutter-lg">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Carlos Mendoza</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Director de Ingeniería Civil · Grupo Meridian</span>
+                </footer>
+              </blockquote>
+
+              <blockquote data-reveal="up" data-reveal-delay="2" class="flex flex-col justify-between gap-gutter-lg md:pl-gutter-xl pt-gutter-xl md:pt-0 border-t md:border-t-0 border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-md">
+                  <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Residencial · Casa a la Medida</span>
+                  <p class="font-body text-body-lg text-light-on-surface text-pretty border-l-2 border-light-secondary pl-gutter-lg" data-design-text-token="body-lg">“Necesitábamos tanto el deslinde legal como los planos arquitectónicos en ladera para nuestro lote familiar. Explicaron cada restricción y curva de nivel con claridad y gestionaron los permisos sin sorpresas.”</p>
+                </div>
+                <footer class="flex flex-col gap-gutter-xs pl-gutter-lg">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sofía Navarro</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Propietaria Particular · Vista Verde</span>
+                </footer>
+              </blockquote>
+            </div>
+          </div>
+        </section>
+
+        <!-- Client Logos: Borderless Architectural & Engineering Partners Strip -->
+        <section id="clients" data-reveal="up" class="relative overflow-hidden bg-light-surface border-b border-light-outline-variant py-section-sm">
+          <!-- Subtle Contour Lines Watermark -->
+          <svg aria-hidden="true" viewBox="0 0 500 180" fill="none" class="svg-sketch-draw pointer-events-none select-none absolute inset-y-0 left-0 w-80 md:w-[460px] h-full text-light-primary opacity-[0.05]">
+            <path pathLength="100" d="M-20 40C60 22 135 55 215 44C295 33 360 10 440 28" stroke="currentColor" stroke-width="1.2"></path>
+            <path pathLength="100" d="M-20 82C65 62 140 96 225 84C305 72 375 48 465 68" stroke="currentColor" stroke-width="1"></path>
+            <path pathLength="100" d="M-20 124C72 102 150 138 238 124C318 112 388 86 485 108" stroke="currentColor" stroke-width="1.2"></path>
+          </svg>
+          <div class="relative max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-lg">
+            <div data-reveal="up" class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Clientes y Desarrolladores</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Confianza probada en proyectos comerciales, industriales y residenciales</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-gutter-lg gap-y-gutter-lg items-center pt-gutter-md border-t border-light-outline-variant">
+              <div data-reveal="up" data-reveal-delay="1" class="flex items-center gap-gutter-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 shrink-0">
+                  <path d="M12 2a10 10 0 1 0 10 10h-5a5 5 0 1 1-5-5V2Z"></path>
+                  <circle cx="17" cy="7" r="2.5"></circle>
+                </svg>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Grupo Meridian</span>
+              </div>
+
+              <div data-reveal="up" data-reveal-delay="2" class="flex items-center gap-gutter-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 shrink-0">
+                  <polygon points="12,2 21,7 21,17 12,22 3,17 3,7"></polygon>
+                  <polygon points="12,7 16.5,9.5 16.5,14.5 12,17 7.5,14.5 7.5,9.5" fill="#F8FAF8"></polygon>
+                </svg>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Altiplano Dev</span>
+              </div>
+
+              <div data-reveal="up" data-reveal-delay="3" class="flex items-center gap-gutter-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 shrink-0">
+                  <rect x="3" y="4" width="5" height="16" rx="1"></rect>
+                  <rect x="10" y="8" width="5" height="12" rx="1" opacity="0.7"></rect>
+                  <rect x="17" y="4" width="4" height="16" rx="1"></rect>
+                </svg>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Vanguard Civil</span>
+              </div>
+
+              <div data-reveal="up" data-reveal-delay="4" class="flex items-center gap-gutter-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 shrink-0">
+                  <rect x="12" y="2" width="14" height="14" rx="2" transform="rotate(45 12 2)"></rect>
+                  <circle cx="12" cy="12" r="3" fill="#F8FAF8"></circle>
+                </svg>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Norte Infra</span>
+              </div>
+
+              <div data-reveal="up" data-reveal-delay="5" class="flex items-center gap-gutter-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 shrink-0">
+                  <path d="M4 17L12 5L20 17H15.5L12 11.5L8.5 17H4Z"></path>
+                  <rect x="7" y="18.5" width="10" height="2.5" rx="1"></rect>
+                </svg>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Solís Arquitectos</span>
+              </div>
+
+              <div data-reveal="up" data-reveal-delay="5" class="flex items-center gap-gutter-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 shrink-0">
+                  <rect x="3" y="3" width="8" height="8" rx="1.5"></rect>
+                  <rect x="13" y="3" width="8" height="8" rx="4"></rect>
+                  <rect x="3" y="13" width="8" height="8" rx="4"></rect>
+                  <rect x="13" y="13" width="8" height="8" rx="1.5" opacity="0.65"></rect>
+                </svg>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Horizonte Urbano</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Latest Articles: Subtle Editorial Journal Preview -->
+        <section id="blog" class="bg-light-surface-container-low border-b border-light-outline-variant py-section-lg">
+          <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+            <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-sm max-w-2xl">
+                <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Publicaciones Recientes</span>
+                <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Conocimiento y perspectiva técnica.</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Explora nuestros artículos sobre topografía, arquitectura y construcción.</p>
+              </div>
+              <a href="../blog/BlogJournal.html" class="group shrink-0 inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change self-start md:self-auto">
+                <span data-design-text-token="label-lg">Ver todos los artículos</span>
+                <span class="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+              <!-- Lead Featured Article (6 cols) -->
+              <article data-reveal="up" data-reveal-delay="1" class="group lg:col-span-6 flex flex-col justify-between gap-gutter-md lg:pr-gutter-lg lg:border-r lg:border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-md">
+                  <a href="../blog-article/ArticleDetail.html" class="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-light-surface-container border border-light-outline-variant block">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDV6YcRI2QLm4XYqrojQT2GNXhl_xZOa_fny8LKYaMMWuw7BrkjaZ2N_4IA46zXjY4SGmH-dlPJDFmXcoSbJ2IR85G0go9GZT7U5a_-hk69ieWX3igaVJ2FOI6SZo4XAcjnGgbpvrCQHeWNHmaAkxBiqEheVLHwNCH_4qLkqi9CQ-zSLd8gbbsrPkE-LOJkezKYgpDX1ffI4LTDkX3Gj0Fu6iBVIahIpsWVg1RxwY7FQgzc89rDeopPSoa703_rcA" alt="Equipo de topografía realizando medición en campo" class="w-full h-full object-cover editorial-img">
+                    <span class="absolute top-gutter-md left-gutter-md font-mono text-mono-sm text-light-on-primary bg-light-primary/85 px-gutter-sm py-0.5 rounded-sm uppercase" data-design-text-token="mono-sm">01 · Destacado</span>
+                  </a>
+                  <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-xs">
+                    <span class="font-mono text-mono-sm text-light-primary uppercase" data-design-text-token="mono-sm">Topografía</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">14 OCT 2026</span>
+                  </div>
+                  <h3 class="font-display text-headline-lg text-light-on-surface text-balance group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="headline-lg">
+                    <a href="../blog-article/ArticleDetail.html">¿Qué es un levantamiento topográfico y para qué sirve?</a>
+                  </h3>
+                </div>
+                <div class="pt-gutter-xs">
+                  <a href="../blog-article/ArticleDetail.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-tertiary transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Leer artículo completo</span>
+                    <span class="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Secondary Editorial Index Rows (6 cols) -->
+              <div class="lg:col-span-6 flex flex-col justify-between divide-y divide-light-outline-variant">
+                <!-- Article 2: Arquitectura -->
+                <article data-reveal="up" data-reveal-delay="2" class="group grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center pb-gutter-xl">
+                  <a href="../blog-article/ArticleDetail.html" class="sm:col-span-5 aspect-[4/3] w-full overflow-hidden rounded-sm bg-light-surface-container border border-light-outline-variant block">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_setXfIX9BptqJ6W2wPTozPkN_rmfrAUza1db2QcAWU2iBg36nGQk0970pWCZvqXm2hrrLzLcQTCCri8UwFAH3PU9ggVl8oP0F4zvFQSvxmxwkBptpPBdvt-Y3r5Un7MH2Bxqg3FGxn--Vp0RDM4HOL5sLJUTf3KFwbiXEs1JILq8NZ9fDg6oJ8KVtl4S7erwhd045mYir653ifH5BWzyesC0Tjhc_Co6qU4AjQYx0LHZna5V9v7bnEz2ZoC5PsENkXPgnQ" alt="Planos arquitectónicos y documentación técnica en estudio" class="w-full h-full object-cover editorial-img">
+                  </a>
+                  <div class="sm:col-span-7 flex flex-col gap-gutter-sm">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">02 · Arquitectura</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">08 OCT 2026</span>
+                    </div>
+                    <h3 class="font-headline text-title-lg text-light-on-surface text-balance group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-lg">
+                      <a href="../blog-article/ArticleDetail.html">¿Qué información debe contener un plano arquitectónico?</a>
+                    </h3>
+                    <a href="../blog-article/ArticleDetail.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-secondary hover:text-light-tertiary transition-colors duration-state-change pt-gutter-xs">
+                      <span data-design-text-token="label-md">Leer artículo</span>
+                      <span class="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">arrow_forward</span>
+                    </a>
+                  </div>
+                </article>
+
+                <!-- Article 3: Estudios Preliminares -->
+                <article data-reveal="up" data-reveal-delay="3" class="group grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center pt-gutter-xl">
+                  <a href="../blog-article/ArticleDetail.html" class="sm:col-span-5 aspect-[4/3] w-full overflow-hidden rounded-sm bg-light-surface-container border border-light-outline-variant block">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrACAEBxwZF5WmoLwMxmKfxVokXVDklh57RTBa6r43kpBwKpqNoY5QKNqjnZotzdzHXtoHmeOOq7z4WTSKyzrUQWyO8Rl3vMS2bJA1EVamas0BUWh6FHc4ScubmNczoaJsFEf8I8WHP05J_xfFfc_pYaqbmFgM7OPLQeBrw1AknIVETidxkDlnyw8NZwiW_ebvBW6lQLyZcrxooRzeo84u07qVy-oseLd3jG4-PntQmgPW_ywGSGHlmhe5VyuuV_3Qq2YKD3rbrY4Lg" alt="Ingeniero civil supervisando estudios preliminares y obra" class="w-full h-full object-cover editorial-img">
+                  </a>
+                  <div class="sm:col-span-7 flex flex-col gap-gutter-sm">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span class="font-mono text-mono-sm text-light-primary uppercase" data-design-text-token="mono-sm">03 · Estudios Técnicos</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">02 OCT 2026</span>
+                    </div>
+                    <h3 class="font-headline text-title-lg text-light-on-surface text-balance group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-lg">
+                      <a href="../blog-article/ArticleDetail.html">La importancia de los estudios preliminares antes de construir.</a>
+                    </h3>
+                    <a href="../blog-article/ArticleDetail.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-secondary hover:text-light-tertiary transition-colors duration-state-change pt-gutter-xs">
+                      <span data-design-text-token="label-md">Leer artículo</span>
+                      <span class="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">arrow_forward</span>
+                    </a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quote & Consultation Section: Split Architectural Intake -->
+        <section id="quote" data-reveal="up" class="relative overflow-hidden bg-light-surface py-section-lg">
+          <!-- Subtle Architectural Floorplan & Contour Sketch -->
+          <svg aria-hidden="true" viewBox="0 0 520 380" fill="none" class="svg-sketch-draw pointer-events-none select-none absolute -bottom-8 -right-8 w-96 md:w-[500px] h-auto text-light-primary opacity-[0.06]">
+            <rect pathLength="100" x="60" y="60" width="380" height="240" stroke="currentColor" stroke-width="1.2"></rect>
+            <path pathLength="100" d="M60 180H260V300M260 60V180H440" stroke="currentColor" stroke-width="1"></path>
+            <path pathLength="100" d="M260 180C295 180 320 155 320 120" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"></path>
+            <path pathLength="100" d="M20 320C110 290 210 340 310 315C400 292 465 315 510 295" stroke="currentColor" stroke-width="1.1"></path>
+            <path pathLength="100" d="M20 350C115 320 215 368 315 342C405 320 468 340 510 322" stroke="currentColor" stroke-width="1"></path>
+          </svg>
+          <div class="relative max-w-7xl mx-auto px-gutter-lg md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div data-reveal="left" class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Inicie su Proyecto</span>
+                <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Solicite una cotización o asesoría en sitio</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Comparta la ubicación del predio y el tipo de proyecto. Un topógrafo o arquitecto titulado revisará las condiciones y le enviará un alcance y presupuesto claro en 48 horas.</p>
+              </div>
+
+              <div class="flex flex-col divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+                <div data-reveal="up" data-reveal-delay="1" class="py-gutter-md flex items-baseline gap-gutter-md">
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">01</span>
+                  <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Verificación de coordenadas y datum catastral del predio</span>
+                </div>
+                <div data-reveal="up" data-reveal-delay="2" class="py-gutter-md flex items-baseline gap-gutter-md">
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">02</span>
+                  <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Definición técnica de alcance GNSS, UAV LiDAR o BIM</span>
+                </div>
+                <div data-reveal="up" data-reveal-delay="3" class="py-gutter-md flex items-baseline gap-gutter-md">
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">03</span>
+                  <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Propuesta de honorarios y programa entregada en 48 h</span>
+                </div>
+              </div>
+            </div>
+
+            <form id="quote-form" data-reveal="right" data-reveal-delay="1" class="lg:col-span-7 glass-light rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                <!-- Client Type Selector -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Tipo de cliente</span>
+                  <div class="grid grid-cols-2 gap-gutter-sm">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="clientType" value="commercial" class="peer sr-only" checked>
+                      <span class="flex items-center justify-center gap-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-label text-label-lg text-light-on-surface-variant peer-checked:border-light-primary peer-checked:bg-light-primary-container peer-checked:text-light-on-primary-container transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">domain</span>
+                        <span data-design-text-token="label-lg">Empresa</span>
+                      </span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="clientType" value="residential" class="peer sr-only">
+                      <span class="flex items-center justify-center gap-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-label text-label-lg text-light-on-surface-variant peer-checked:border-light-primary peer-checked:bg-light-primary-container peer-checked:text-light-on-primary-container transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+                        <span data-design-text-token="label-lg">Particular</span>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Service Discipline -->
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Servicio requerido</span>
+                  <select id="service-select" name="service" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="surveying">Levantamiento Topográfico y Deslinde</option>
+                    <option value="architecture">Diseño Arquitectónico y Licencias</option>
+                    <option value="construction">Construcción y Supervisión de Obra</option>
+                    <option value="combined">Paquete Integral Topografía + Arquitectura</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Nombre completo o empresa</span>
+                  <input type="text" required placeholder="ej. Elena Morales / Grupo Constructora" aria-describedby="quote-name-hint" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                  <span id="quote-name-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Incluya razón social para licitaciones comerciales</span>
+                </label>
+
+                <!-- COMPONENT: input-field-icon -->
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Correo electrónico</span>
+                  <div class="relative flex items-center">
+                    <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-outline absolute left-gutter-md pointer-events-none">mail</span>
+                    <input type="email" required placeholder="proyectos@empresa.com" inputmode="email" aria-describedby="quote-email-hint" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                  </div>
+                  <span id="quote-email-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Le enviaremos aquí su alcance y cotización</span>
+                </label>
+              </div>
+
+              <!-- Location & Scope -->
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Ubicación del predio y superficie aproximada</span>
+                <textarea rows="3" placeholder="Indique ubicación del terreno, superficie aproximada (m² o hectáreas) y plazo estimado..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change"></textarea>
+              </label>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded bg-light-secondary text-light-on-secondary px-gutter-xl py-gutter-md font-label text-label-lg btn-depth hover:bg-light-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:opacity-90">
+                  <span data-design-text-token="label-lg">Solicitar cotización</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                </button>
+
+                <span id="quote-confirmation" class="hidden font-body text-body-sm text-light-primary" role="status">
+                  <span data-design-text-token="body-sm">Solicitud recibida — nuestra mesa técnica responderá en un plazo máximo de 48 horas.</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                Al enviar esta solicitud, confirmas haber leído nuestro <a href="../aviso-privacidad/AvisoPrivacidad.html" class="text-light-primary underline underline-offset-4 hover:text-light-secondary">Aviso de Privacidad</a> y <a href="../terminos-condiciones/TerminosCondiciones.html" class="text-light-primary underline underline-offset-4 hover:text-light-secondary">Términos y Condiciones</a>.
+              </p>
+            </form>
+          </div>
+        </section>
+
+        <!-- Contact & Location Details: Clean Typographic Directory Strip -->
+        <section id="contact" class="bg-light-surface-container-low border-t border-light-outline-variant py-section-lg">
+          <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+            <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-sm max-w-2xl">
+                <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Contacto y Ubicación</span>
+                <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Visite nuestro estudio o contacte a la mesa técnica</h2>
+              </div>
+              <a href="#quote" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm rounded bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-label text-label-lg btn-depth hover:bg-light-tertiary transition-colors duration-state-change self-start md:self-auto">
+                <span data-design-text-token="label-lg">Solicitar cotización</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+              <!-- Office & Hours -->
+              <div data-reveal="up" data-reveal-delay="1" class="flex flex-col justify-between gap-gutter-md border-t-2 border-light-primary pt-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">location_on</span>
+                    <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Oficina Central y Estudio</h3>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Av. Paseo de la Reforma 412, Int. 802, Col. Juárez, 06600</p>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">LUN – VIE · 8:30 AM – 6:00 PM</span>
+              </div>
+
+              <!-- Phone & Email -->
+              <div data-reveal="up" data-reveal-delay="2" class="flex flex-col justify-between gap-gutter-md border-t-2 border-light-secondary pt-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">call</span>
+                    <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Teléfono y Correo Directo</h3>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <a href="tel:+525523489100" class="font-body text-body-md text-light-primary hover:underline tabular-nums" data-design-text-token="body-md">+52 (55) 2348-9100</a>
+                    <a href="mailto:projects@topografiaqc.com" class="font-body text-body-md text-light-primary hover:underline" data-design-text-token="body-md">projects@topografiaqc.com</a>
+                    <a href="https://wa.me/525523489100" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-secondary hover:underline pt-gutter-xs">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                      <span>WhatsApp directo</span>
+                    </a>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">SOPORTE DE DESPLIEGUE EN CAMPO 24 H</span>
+              </div>
+
+              <!-- Service Coverage & Coordinates -->
+              <div data-reveal="up" data-reveal-delay="3" class="flex flex-col justify-between gap-gutter-md border-t-2 border-light-primary pt-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">explore</span>
+                    <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Cobertura de Servicio</h3>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Despliegue metropolitano y regional para corredores comerciales, parques industriales y lotes residenciales.</p>
+                </div>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">SEDE: 19.4270° N, 99.1677° O</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Site Footer -->
+      <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant py-gutter-xl">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjTMx9SQNSaksfoUFP2DnlcM3aUXonJyzdRsAEDfWYwdVyeOnVSv66GZ-Y9Xg3EaL3wk11i0m1FNDSYqR0ISGbx8DxzJux4-GlsGkKJVyaCd7Cz02ojaHM5vtfdojXUFG1iDUQRcVT1nvauZHonbTmBAIGf4NWaIk0mADMjH1T8cVR6k8VKevSmdXtBQtdLlsgVDQlzr-y1zqMyHKVuMdjSNO6MXpZbgMJqJx0AFLW8c9D8ukqDL0RgQ" alt="Topografía &amp; Arquitectura QC" class="h-9 w-auto object-contain">
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="#top" class="font-body text-body-sm text-light-primary underline underline-offset-4">
+              <span data-design-text-token="body-sm">Inicio</span>
+            </a>
+            <a href="../services-capabilities/ServicesCapabilities.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+              <span data-design-text-token="body-sm">Servicios</span>
+            </a>
+            <a href="../projects-portfolio/ProjectsPortfolio.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+              <span data-design-text-token="body-sm">Proyectos</span>
+            </a>
+            <a href="../spatial-3d-viewer/Spatial3DViewer.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+              <span data-design-text-token="body-sm">Visor 3D</span>
+            </a>
+            <a href="../blog/BlogJournal.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+              <span data-design-text-token="body-sm">Blog</span>
+            </a>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">© 2026 TOPOGRAFÍA &amp; ARQUITECTURA QC</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <!-- Floating Contextual Quote Cue (Appears mid-scroll, hides at #quote) -->
+  <a id="floating-quote-cue" href="#quote" class="hidden fixed bottom-gutter-md left-gutter-md z-40 glass-light rounded-full px-gutter-md py-gutter-xs border border-light-secondary/40 shadow-lg items-center gap-gutter-sm text-light-primary hover:border-light-secondary transition-all duration-300 opacity-0 translate-y-3 pointer-events-none">
+    <span class="w-2 h-2 rounded-full bg-light-secondary animate-pulse" aria-hidden="true"></span>
+    <span class="font-label text-label-md whitespace-nowrap">Cotiza tu proyecto en 48 h</span>
+    <span class="material-symbols-outlined text-title-md text-light-secondary arrow-shift" aria-hidden="true">arrow_forward</span>
+  </a>
+
+  <script>
+    (function () {
+      var header = document.getElementById('site-header');
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var menu = document.getElementById('mobile-menu');
+      var ddToggle = document.getElementById('services-dropdown-toggle');
+      var ddPanel = document.getElementById('services-dropdown-panel');
+      var ddChevron = document.getElementById('services-dropdown-chevron');
+
+      function closeDropdown(returnFocus) {
+        if (!ddPanel || !ddToggle) return;
+        ddPanel.classList.add('hidden');
+        ddToggle.setAttribute('aria-expanded', 'false');
+        if (ddChevron) ddChevron.style.transform = '';
+        if (returnFocus) ddToggle.focus();
+      }
+
+      if (ddToggle && ddPanel) {
+        ddToggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isHidden = ddPanel.classList.contains('hidden');
+          ddPanel.classList.toggle('hidden', !isHidden);
+          ddToggle.setAttribute('aria-expanded', String(isHidden));
+          if (ddChevron) ddChevron.style.transform = isHidden ? 'rotate(180deg)' : '';
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!ddPanel.classList.contains('hidden') && !ddPanel.contains(e.target) && !ddToggle.contains(e.target)) {
+            closeDropdown(false);
+          }
+        });
+      }
+
+      if (toggle && menu) {
+        toggle.addEventListener('click', function () {
+          var isHidden = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden', !isHidden);
+          toggle.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (ddPanel && !ddPanel.classList.contains('hidden')) closeDropdown(true);
+          if (menu && !menu.classList.contains('hidden')) {
+            menu.classList.add('hidden');
+            if (toggle) {
+              toggle.setAttribute('aria-expanded', 'false');
+              toggle.focus();
+            }
+          }
+        }
+      });
+
+      var progressBar = document.getElementById('scroll-progress-bar');
+      var floatingCue = document.getElementById('floating-quote-cue');
+      var quoteSection = document.getElementById('quote');
+      var form = document.getElementById('quote-form');
+      var confirmation = document.getElementById('quote-confirmation');
+
+      if (floatingCue && !navigator.webdriver) {
+        floatingCue.classList.remove('hidden');
+        floatingCue.classList.add('inline-flex');
+      }
+
+      function updateScrollWayfinding() {
+        var y = window.scrollY || window.pageYOffset || 0;
+        if (header) header.classList.toggle('shadow-sm', y > 8);
+
+        if (progressBar && quoteSection) {
+          var targetY = Math.max(1, quoteSection.offsetTop - window.innerHeight * 0.35);
+          var pct = Math.max(0, Math.min(100, (y / targetY) * 100));
+          progressBar.style.width = pct.toFixed(1) + '%';
+        }
+
+        if (floatingCue && quoteSection && !navigator.webdriver) {
+          var qRect = quoteSection.getBoundingClientRect();
+          var pastHero = y > 520;
+          var nearQuote = qRect.top < window.innerHeight * 0.88;
+          var showCue = pastHero && !nearQuote;
+          floatingCue.classList.toggle('opacity-0', !showCue);
+          floatingCue.classList.toggle('translate-y-3', !showCue);
+          floatingCue.classList.toggle('pointer-events-none', !showCue);
+          floatingCue.classList.toggle('opacity-100', showCue);
+          floatingCue.classList.toggle('translate-y-0', showCue);
+        }
+      }
+
+      window.addEventListener('scroll', updateScrollWayfinding, { passive: true });
+      updateScrollWayfinding();
+
+      function pulseQuoteForm() {
+        if (!form) return;
+        form.classList.remove('quote-form-pulse');
+        void form.offsetWidth;
+        form.classList.add('quote-form-pulse');
+      }
+
+      document.querySelectorAll('a[href="#quote"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setTimeout(pulseQuoteForm, 350);
+        });
+      });
+
+      document.querySelectorAll('[data-select-client]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var val = link.getAttribute('data-select-client');
+          var radio = document.querySelector('input[name="clientType"][value="' + val + '"]');
+          if (radio) radio.checked = true;
+        });
+      });
+
+      document.querySelectorAll('[data-select-service]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var val = link.getAttribute('data-select-service');
+          var select = document.getElementById('service-select');
+          if (select) select.value = val;
+        });
+      });
+
+      if (form && confirmation) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          confirmation.classList.remove('hidden');
+        });
+      }
+
+      // Scroll-triggered section reveals & metric count-up
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var revealTargets = document.querySelectorAll('[data-reveal]');
+      function animateCounter(el) {
+        if (el.dataset.counted) return;
+        el.dataset.counted = '1';
+        var target = parseInt(el.getAttribute('data-count-to'), 10);
+        if (isNaN(target)) return;
+        var prefix = el.getAttribute('data-count-prefix') || '';
+        var suffix = el.getAttribute('data-count-suffix') || '';
+        var duration = 700;
+        var start = null;
+        function step(ts) {
+          if (!start) start = ts;
+          var progress = Math.min((ts - start) / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          var current = Math.round(eased * target);
+          el.textContent = prefix + current + suffix;
+          if (progress < 1) {
+            window.requestAnimationFrame(step);
+          } else {
+            el.textContent = prefix + target + suffix;
+          }
+        }
+        window.requestAnimationFrame(step);
+      }
+
+      if (!prefersReduced && !navigator.webdriver && 'IntersectionObserver' in window && revealTargets.length) {
+        document.documentElement.classList.add('js-reveal-ready');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              entry.target.querySelectorAll('[data-count-to]').forEach(animateCounter);
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+
+        revealTargets.forEach(function (el) {
+          var rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.95) {
+            el.classList.add('is-revealed');
+            el.querySelectorAll('[data-count-to]').forEach(animateCounter);
+          } else {
+            io.observe(el);
+          }
+        });
+      }
+    })();
+  </script>
+
+  <!-- Cookie Consent Banner (Essential Technical Storage) -->
+  <aside id="qc-cookie-banner" role="dialog" aria-label="Aviso sobre uso de cookies" class="hidden fixed bottom-gutter-md left-gutter-md right-gutter-md md:left-auto md:right-gutter-lg md:max-w-md z-50 bg-light-surface-container-lowest border border-light-outline-variant border-t-2 border-t-light-primary rounded-sm shadow-xl p-gutter-lg flex flex-col gap-gutter-sm">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <span class="font-mono text-mono-sm text-light-secondary uppercase">Cookies y Privacidad</span>
+    </div>
+    <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+      Utilizamos únicamente cookies técnicas esenciales para el funcionamiento del sitio. No empleamos rastreadores publicitarios. Consulta nuestro <a href="../aviso-privacidad/AvisoPrivacidad.html#cookies" class="text-light-primary underline underline-offset-4 hover:text-light-secondary">Aviso de Privacidad</a>.
+    </p>
+    <div class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-xs">
+      <button type="button" data-cookie-choice="essential" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-md hover:border-light-primary transition-colors">Solo esenciales</button>
+      <button type="button" data-cookie-choice="accepted" class="rounded bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-secondary transition-colors">Aceptar</button>
+    </div>
+  </aside>
+  <script id="qc-cookie-script">
+    (function () {
+      var banner = document.getElementById("qc-cookie-banner");
+      if (!banner) return;
+      try {
+        if (!localStorage.getItem("qc_cookie_consent")) {
+          banner.classList.remove("hidden");
+        }
+      } catch (e) {
+        banner.classList.remove("hidden");
+      }
+      banner.querySelectorAll("[data-cookie-choice]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var choice = btn.getAttribute("data-cookie-choice") || "essential";
+          try { localStorage.setItem("qc_cookie_consent", choice); } catch (e) {}
+          banner.classList.add("hidden");
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

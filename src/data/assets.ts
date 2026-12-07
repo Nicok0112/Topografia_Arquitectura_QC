@@ -1,0 +1,36 @@
+// Local brand logo copied from stitch_topo_arqc/logo_horizontal_b8e534.png/screen.png
+export const LOGO_URL = '/images/logo-horizontal.png';
+
+// Stitch reference photography (hosted on Googleusercontent; swap to local /images/* if offline assets are added)
+export const STITCH_IMAGES = {
+  // Coastal / hillside GNSS RTK surveying crew
+  surveyingField:
+    'https://lh3.googleusercontent.com/aida/ALJJyrDV6YcRI2QLm4XYqrojQT2GNXhl_xZOa_fny8LKYaMMWuw7BrkjaZ2N_4IA46zXjY4SGmH-dlPJDFmXcoSbJ2IR85G0go9GZT7U5a_-hk69ieWX3igaVJ2FOI6SZo4XAcjnGgbpvrCQHeWNHmaAkxBiqEheVLHwNCH_4qLkqi9CQ-zSLd8gbbsrPkE-LOJkezKYgpDX1ffI4LTDkX3Gj0Fu6iBVIahIpsWVg1RxwY7FQgzc89rDeopPSoa703_rcA',
+  // Architecture studio with plans & 3D BIM tablet
+  architectureStudio:
+    'https://lh3.googleusercontent.com/aida/ALJJyrC_setXfIX9BptqJ6W2wPTozPkN_rmfrAUza1db2QcAWU2iBg36nGQk0970pWCZvqXm2hrrLzLcQTCCri8UwFAH3PU9ggVl8oP0F4zvFQSvxmxwkBptpPBdvt-Y3r5Un7MH2Bxqg3FGxn--Vp0RDM4HOL5sLJUTf3KFwbiXEs1JILq8NZ9fDg6oJ8KVtl4S7erwhd045mYir653ifH5BWzyesC0Tjhc_Co6qU4AjQYx0LHZna5V9v7bnEz2ZoC5PsENkXPgnQ',
+  // Civil construction & topographic supervision on site
+  constructionSupervision:
+    'https://lh3.googleusercontent.com/aida/ALJJyrACAEBxwZF5WmoLwMxmKfxVokXVDklh57RTBa6r43kpBwKpqNoY5QKNqjnZotzdzHXtoHmeOOq7z4WTSKyzrUQWyO8Rl3vMS2bJA1EVamas0BUWh6FHc4ScubmNczoaJsFEf8I8WHP05J_xfFfc_pYaqbmFgM7OPLQeBrw1AknIVETidxkDlnyw8NZwiW_ebvBW6lQLyZcrxooRzeo84u07qVy-oseLd3jG4-PntQmgPW_ywGSGHlmhe5VyuuV_3Qq2YKD3rbrY4Lg',
+  // Meridian Logistics & Corporate Center
+  meridianCampus:
+    'https://lh3.googleusercontent.com/aida/ALJJyrDKcEJJkwaG0zjtgYTOORODTdDnjvukXKyintkQaKYm4NsXB4aQvOV8ckkORURujncE8Jvv0lYnsqWvar6RkNNOqTUIFmj_i4EGAJxmPG15sn2WiRVehbggickSNfwWwziC7kOhwqesKuo_QUje9dgTiX4EDTlnlW3yJsphJFaVHmlur8WJNmLH7I42_mmKvzKoYbAS35RqTJhuvHO9mtB3UlVuGUkMYLw8FEYugbaPOsX4JVUDBA2Ep1E5oB7vcmYmIw',
+  // Vista Verde Hillside Residence
+  vistaVerde:
+    'https://lh3.googleusercontent.com/aida/ALJJyrA0nNh4urapOpRWpDxGIH-cTo9CHPm8ip7nRWrL7V2gRfhYo5wCOAkxLfcR36ImxgmY8vqy8UekC96NqiBYeAp4vuIKuBZ14Q0JG0bTLqaIPniXvOcAYhJ0uPr43ay3ToIKUlB-8VjvkdpkdqQY8xH2KMhZFcKzvLncDoAt_v_xkfZACK3kPcWMP2Z35CNhA3yqgyqa_mJnoRZ3SUBhPKfOPRU1i4MB_RYsg8whg6m4016eO_uF9vUsXCjECCRSTOtdxw',
+  // Total station robotic setup in commercial construction
+  totalStationField:
+    'https://lh3.googleusercontent.com/aida/ALJJyrBQ8nZ8eT6KEL63tAIU_kbh44mk-QmMGzRhvBAHKaCe4E6SgQPYFVYM_x48uAQk5eihfo5U5xRfr6w_zcLWqDv3fKL7jxAJ08dg9DsS1f_hjSfH7ydnuxoYgvCgbzXybSp734QUEmZFCJwMNf8HUEaxTb1vlEgjbRk_pdu5cFbL7whSsg7OXzM2l_B80TDfXGiDdEtWfVpV5IUnliOayAKFTSa2WVKLyxn2GRCR1pHUHRWZrlpJs5ti3UGsgNAhT47KCRo',
+  // Drafting desk with topographic and architectural plans
+  draftingDesk:
+    'https://lh3.googleusercontent.com/aida/ALJJyrDhuaJt7ervVYAjkKN_HxhLQUbiyrX392mzmmWzVD_-moBK4oVba3ikGIEXMD6V972wGysAwH3a7D9MLPzeGTCvGo93jwStSMD74QAX7QLK02O0ah2sh8_J_1RoBgbtewDC-yDVqm3N9tGjx2AUE35J-etl7unKaSAdd6ornFta7WjRLFxDGdgEIt_HP0hTKf_OlJ2ZVkeQeUwloeUkQtlupHpLpzBOKzQiUQLqNIwuGr98tCr8yzrCeXD0Vi6jyzC8-Kc',
+  // Irregular corner architectural pavilion
+  irregularPavilion:
+    'https://lh3.googleusercontent.com/aida/ALJJyrAhcDssCQ0gTNRsWDE5XeW25jGdfg9_PyCq9-bDMSoP-s2VmnrSz-o90PCHt4yDQZM1881MZKI1f4sBjSP2Fv0Dv6VYwOmkgQRQhQO0bbbZnIus83_R085n2ID7hCZc4KQ2zsDsLWVsmh1KdAPkMxFZEDPedK5WH1yur43QzUVwdHXXbwd_G4f9bTZ1_pGWekgdYlNgUkI2M_zE15wUGD-213U93SvOoYU9Etz1zRAopyHhn1iaz1KEocw6N8oBbEv6KZ2B',
+  // Courtyard house on flat urban lot
+  courtyardHouse:
+    'https://lh3.googleusercontent.com/aida/ALJJyrA5aHN5zVk5uyRW_Z1xqOHpXzjTfzGAuu8LHDyZep0PN8bvdLWCUO-o_QRehQKRaqVx0nIylZFpaXfwBiURZZzRBHp1VjXeA4RFU4wnBWac3HkCnwHRymFhsYj4Vni1U29q3IiEWd1eEdEyFhugTk1bRcfaHcvgz3wc_VySSwoPIzw0gNEayR0FwEpJqcptOggd04snVMR5lH95A5e2UstAhllWZGXgnG_xi39qzneNBraQqlasuwAM1kpr0zSx7F_V',
+  // Total station high-precision optical survey
+  totalStationOptical:
+    'https://lh3.googleusercontent.com/aida/ALJJyrAg5yZnKfswwK-4jH3d9ffPPdnqxyt4ujvhLgPwFrxfbwiNvrJrJ5DoPP3o-_94Ee0bMDLazaQ_4Dw_MIyLjl5v3eeZHAmIEIWEeOVYihhaN30kn_tkIeMpRdVEXv2dfKvZNqVT6hdl2JYalPeyHR6ALvNL5YGHIy_2mQmSKzPfLx47ASNh2smcPhR0raTSDiFWIcZWlqdPXCthZ9qgUSBkuwwbeD3wgwcf63XkDvGxlup2h4RwfQ1SXotgTTiJ',
+} as const;

@@ -1,0 +1,965 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../../uploads/logo-horizontal-b8e534.png">
+  <title>Nosotros — Topografía &amp; Arquitectura QC</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#162B49',
+        'brand-bronze': '#9E7B4F',
+        'light-primary': '#162B49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C314F',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#785930',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FED3A0',
+        'light-on-secondary-container': '#2A1800',
+        'light-tertiary': '#231300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#3E2600',
+        'light-on-tertiary-container': '#FFDDB4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FBF9FC',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FBF9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF0',
+        'light-surface-container-high': '#E9E7EA',
+        'light-surface-container-highest': '#E3E2E5',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#E1E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777E',
+        'light-outline-variant': '#C4C6CE',
+        'light-inverse-surface': '#303033',
+        'light-inverse-on-surface': '#F2F0F3',
+        'light-inverse-primary': '#B3C7ED',
+        'dark-primary': '#B3C7ED',
+        'dark-on-primary': '#1C314F',
+        'dark-primary-container': '#162B49',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#E9BF8E',
+        'dark-on-secondary': '#442B06',
+        'dark-secondary-container': '#60441D',
+        'dark-on-secondary-container': '#FFEEDD',
+        'dark-tertiary': '#E9C08A',
+        'dark-on-tertiary': '#442B03',
+        'dark-tertiary-container': '#3E2600',
+        'dark-on-tertiary-container': '#FFDDB4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E5',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#39393C',
+        'dark-surface-container-lowest': '#0D0E10',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F1F22',
+        'dark-surface-container-high': '#292A2C',
+        'dark-surface-container-highest': '#343537',
+        'dark-on-surface': '#E3E2E5',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CE',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E3E2E5',
+        'dark-inverse-on-surface': '#303033',
+        'dark-inverse-primary': '#4B5F80',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;family=Raleway:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html { scroll-behavior: smooth; }
+    .editorial-img { transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    .group:hover .editorial-img { transform: scale(1.03); }
+    .arrow-shift { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .group:hover .arrow-shift { transform: translateX(4px); }
+    .glass-dark {
+      background: rgba(22, 43, 73, 0.78);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .editorial-img, .arrow-shift { transition: none !important; transform: none !important; }
+    }
+
+    html.js-reveal-ready [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1), transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    html.js-reveal-ready [data-reveal].is-revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @keyframes ctaSheen {
+      0%, 72% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+      78% { opacity: 0.45; }
+      92%, 100% { transform: translateX(260%) skewX(-18deg); opacity: 0; }
+    }
+    .btn-cta-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-cta-sheen::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 38%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: translateX(-140%) skewX(-18deg);
+      animation: ctaSheen 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-cta-sheen::after { animation: none !important; }
+      [data-reveal],
+      html.js-reveal-ready [data-reveal]:not(.is-revealed) {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Compact Sticky Horizontal Navbar (72px) -->
+    <header id="site-header" class="sticky top-0 z-40 h-20 bg-light-surface-container-lowest/90 backdrop-blur-md border-b border-light-outline-variant transition-shadow duration-200">
+      <div class="max-w-6xl mx-auto h-full px-gutter-lg md:px-page-margin flex items-center justify-between gap-gutter-lg">
+        <!-- LEFT: Brand Logo -->
+        <a href="../company-homepage-editorial-rail/CompanyHomepageEditorialRail.html" class="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjTMx9SQNSaksfoUFP2DnlcM3aUXonJyzdRsAEDfWYwdVyeOnVSv66GZ-Y9Xg3EaL3wk11i0m1FNDSYqR0ISGbx8DxzJux4-GlsGkKJVyaCd7Cz02ojaHM5vtfdojXUFG1iDUQRcVT1nvauZHonbTmBAIGf4NWaIk0mADMjH1T8cVR6k8VKevSmdXtBQtdLlsgVDQlzr-y1zqMyHKVuMdjSNO6MXpZbgMJqJx0AFLW8c9D8ukqDL0RgQ" alt="Topografía &amp; Arquitectura QC" class="h-14 md:h-16 w-auto object-contain">
+        </a>
+
+        <!-- CENTER: Primary Navigation -->
+        <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="../company-homepage-editorial-rail/CompanyHomepageEditorialRail.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <span data-design-text-token="label-lg">Inicio</span>
+          </a>
+
+          <div class="relative">
+            <button id="services-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="services-dropdown-panel" class="inline-flex items-center gap-1 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+              <span data-design-text-token="label-lg">Servicios</span>
+              <span id="services-dropdown-chevron" class="material-symbols-outlined text-title-md transition-transform duration-200" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <a href="../projects-portfolio/ProjectsPortfolio.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <span data-design-text-token="label-lg">Proyectos</span>
+          </a>
+
+          <a href="Nosotros.html" aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-secondary py-1 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <span data-design-text-token="label-lg">Nosotros</span>
+          </a>
+
+          <a href="../blog/BlogJournal.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <span data-design-text-token="label-lg">Blog</span>
+          </a>
+        </nav>
+
+        <!-- RIGHT: Single Prominent CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="../company-homepage-editorial-rail/CompanyHomepageEditorialRail.html#quote" class="btn-cta-sheen hidden sm:inline-flex items-center justify-center rounded bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-sm font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-light-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:opacity-90">
+            <span data-design-text-token="label-lg">Cotizar proyecto</span>
+          </a>
+
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Services Dropdown (3 Categories · 12 Services) -->
+      <div id="services-dropdown-panel" class="hidden absolute left-0 right-0 top-20 z-50 px-gutter-lg md:px-page-margin pt-gutter-xs">
+        <div class="max-w-5xl mx-auto rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-xl p-gutter-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase pb-gutter-xs border-b border-light-outline-variant">Topografía y control geométrico</span>
+              <a href="../svc-testigos-reflejantes/TestigosReflejantes.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Colocación de Testigos Reflejantes</a>
+              <a href="../svc-deslinde-terreno/DeslindeTerreno.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Deslinde y Rectificación de Terreno</a>
+              <a href="../svc-areas-desplante/AreasDesplante.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Levantamiento de Áreas y Desplante</a>
+              <a href="../svc-trazo-ejes/TrazoEjes.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Trazo de Ejes y Control de Niveles</a>
+              <a href="../svc-supervision-topografia/SupervisionTopografia.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Supervisión de Topografía</a>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase pb-gutter-xs border-b border-light-outline-variant">Infraestructura e ingeniería</span>
+              <a href="../svc-as-built-pead/AsBuiltPead.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">As-Built de Tubería PEAD – Gas Natural</a>
+              <a href="../svc-infraestructura-urbanizacion/InfraestructuraUrbanizacion.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Infraestructura y Urbanización</a>
+              <a href="../svc-patio-maniobras/PatioManiobras.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Proyecto Integral de Patio de Maniobras</a>
+              <a href="../svc-lotificaciones/Lotificaciones.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Proyecto de Lotificaciones</a>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase pb-gutter-xs border-b border-light-outline-variant">Arquitectura y levantamientos</span>
+              <a href="../svc-planos-arquitectonicos/PlanosArquitectonicos.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Planos Arquitectónicos</a>
+              <a href="../svc-topografico-arquitectonico/TopograficoArquitectonico.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Levantamiento Topográfico para Proyecto</a>
+              <a href="../svc-planos-arq-topograficos/PlanosArqTopograficos.html" class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-1 transition-colors">Planos Arquitectónicos y Topográficos</a>
+            </div>
+          </div>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <a href="../services-capabilities/ServicesCapabilities.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:text-light-secondary transition-colors">
+              <span>Ver catálogo completo de servicios</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="../spatial-3d-viewer/Spatial3DViewer.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_in_ar</span>
+              <span>Visor 3D y BIM</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden lg:hidden absolute left-0 right-0 top-20 max-h-[calc(1024px-80px)] overflow-y-auto border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-md shadow-lg" data-stitch-vh="max-h-[calc(1024px-80px)]===max-h-[calc(100vh-80px)]">
+        <nav aria-label="Navegación móvil" class="flex flex-col gap-gutter-sm">
+          <a href="../company-homepage-editorial-rail/CompanyHomepageEditorialRail.html" class="font-label text-label-lg text-light-on-surface py-gutter-xs">Inicio</a>
+          <details class="py-gutter-xs">
+            <summary class="flex items-center justify-between cursor-pointer font-label text-label-lg text-light-on-surface list-none">
+              <span>Servicios</span>
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pl-gutter-md pt-gutter-sm flex flex-col gap-gutter-sm border-l border-light-outline-variant mt-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase">Topografía y control geométrico</span>
+              <a href="../svc-testigos-reflejantes/TestigosReflejantes.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Colocación de Testigos Reflejantes</a>
+              <a href="../svc-deslinde-terreno/DeslindeTerreno.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Deslinde y Rectificación de Terreno</a>
+              <a href="../svc-areas-desplante/AreasDesplante.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Levantamiento de Áreas y Desplante</a>
+              <a href="../svc-trazo-ejes/TrazoEjes.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Trazo de Ejes y Control de Niveles</a>
+              <a href="../svc-supervision-topografia/SupervisionTopografia.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Supervisión de Topografía</a>
+              <span class="font-mono text-mono-sm text-light-secondary uppercase pt-gutter-xs">Infraestructura e ingeniería</span>
+              <a href="../svc-as-built-pead/AsBuiltPead.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">As-Built de Tubería PEAD – Gas Natural</a>
+              <a href="../svc-infraestructura-urbanizacion/InfraestructuraUrbanizacion.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Infraestructura y Urbanización</a>
+              <a href="../svc-patio-maniobras/PatioManiobras.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Proyecto Integral de Patio de Maniobras</a>
+              <a href="../svc-lotificaciones/Lotificaciones.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Proyecto de Lotificaciones</a>
+              <span class="font-mono text-mono-sm text-light-secondary uppercase pt-gutter-xs">Arquitectura y levantamientos</span>
+              <a href="../svc-planos-arquitectonicos/PlanosArquitectonicos.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Planos Arquitectónicos</a>
+              <a href="../svc-topografico-arquitectonico/TopograficoArquitectonico.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Levantamiento Topográfico para Proyecto</a>
+              <a href="../svc-planos-arq-topograficos/PlanosArqTopograficos.html" class="font-body text-body-sm text-light-on-surface-variant py-0.5">Planos Arquitectónicos y Topográficos</a>
+              <a href="../services-capabilities/ServicesCapabilities.html" class="font-label text-label-md text-light-primary pt-gutter-xs">Ver catálogo completo →</a>
+            </div>
+          </details>
+          <a href="../projects-portfolio/ProjectsPortfolio.html" class="font-label text-label-lg text-light-on-surface py-gutter-xs">Proyectos</a>
+          <a href="Nosotros.html" aria-current="page" class="font-label text-label-lg text-light-primary py-gutter-xs">Nosotros</a>
+          <a href="../blog/BlogJournal.html" class="font-label text-label-lg text-light-on-surface py-gutter-xs">Blog</a>
+          <a href="../spatial-3d-viewer/Spatial3DViewer.html" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs">Visor 3D</a>
+          <div class="pt-gutter-sm border-t border-light-outline-variant">
+            <a href="../company-homepage-editorial-rail/CompanyHomepageEditorialRail.html#quote" class="w-full inline-flex items-center justify-center rounded bg-light-secondary text-light-on-secondary px-gutter-md py-gutter-sm font-label text-label-lg">Cotizar proyecto</a>
+          </div>
+        </nav>
+      </div>
+      <!-- Reading Progress Hairline toward Quote -->
+      <div class="absolute bottom-0 left-0 right-0 h-1 bg-transparent pointer-events-none" aria-hidden="true">
+        <div id="scroll-progress-bar" class="h-full w-0 bg-light-secondary transition-[width] duration-75 ease-out"></div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. HERO — COMPANY IDENTITY -->
+      <section class="relative overflow-hidden bg-light-surface border-b border-light-outline-variant py-section-md lg:py-section-lg">
+        <div class="pointer-events-none absolute inset-0 opacity-[0.035]" style="background-image: radial-gradient(#162B49 1px, transparent 1px); background-size: 28px 28px;" aria-hidden="true"></div>
+        <div class="relative max-w-7xl mx-auto px-gutter-lg md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-section-sm items-center">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">TOPOGRAFÍA · ARQUITECTURA · INGENIERÍA</span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">Precisión técnica. Visión arquitectónica.</h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">Transformamos la información del terreno y los espacios construidos en soluciones técnicas para proyectos de arquitectura, ingeniería y desarrollo.</p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="../company-homepage-editorial-rail/CompanyHomepageEditorialRail.html#quote" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg">Solicitar cotización</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#quienes-somos" class="inline-flex items-center justify-center gap-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change hover:border-light-primary hover:bg-light-surface-container-low">
+                <span data-design-text-token="label-lg">Conocer la firma</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-light-surface-container border border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDV6YcRI2QLm4XYqrojQT2GNXhl_xZOa_fny8LKYaMMWuw7BrkjaZ2N_4IA46zXjY4SGmH-dlPJDFmXcoSbJ2IR85G0go9GZT7U5a_-hk69ieWX3igaVJ2FOI6SZo4XAcjnGgbpvrCQHeWNHmaAkxBiqEheVLHwNCH_4qLkqi9CQ-zSLd8gbbsrPkE-LOJkezKYgpDX1ffI4LTDkX3Gj0Fu6iBVIahIpsWVg1RxwY7FQgzc89rDeopPSoa703_rcA" alt="Topógrafo operando estación total en campo con perspectiva de terreno abierto" class="w-full h-full object-cover">
+              <div class="absolute bottom-gutter-md left-gutter-md glass-dark rounded px-gutter-md py-gutter-xs inline-flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-on-primary uppercase tabular-nums" data-design-text-token="mono-sm">Medición en Campo · Documentación Técnica</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. WHO WE ARE — QUIÉNES SOMOS -->
+      <section data-reveal id="quienes-somos" class="bg-light-surface-container-low border-b border-light-outline-variant py-section-lg">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-section-sm items-center">
+          <div class="lg:col-span-6 order-2 lg:order-1">
+            <div class="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-light-surface-container border border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhuaJt7ervVYAjkKN_HxhLQUbiyrX392mzmmWzVD_-moBK4oVba3ikGIEXMD6V972wGysAwH3a7D9MLPzeGTCvGo93jwStSMD74QAX7QLK02O0ah2sh8_J_1RoBgbtewDC-yDVqm3N9tGjx2AUE35J-etl7unKaSAdd6ornFta7WjRLFxDGdgEIt_HP0hTKf_OlJ2ZVkeQeUwloeUkQtlupHpLpzBOKzQiUQLqNIwuGr98tCr8yzrCeXD0Vi6jyzC8-Kc" alt="Mesa de trabajo técnico con planos topográficos, levantamientos arquitectónicos y documentación" class="w-full h-full object-cover">
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 order-1 lg:order-2 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Quiénes Somos</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Del dato medido en sitio al plano técnico ejecutable</h2>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md max-w-prose">
+              <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg">Topografía &amp; Arquitectura QC integra levantamiento topográfico, levantamiento arquitectónico, dibujo técnico especializado y diseño arquitectónico bajo un mismo criterio de precisión.</p>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Colaboramos tanto con propietarios particulares como con empresas, desarrolladores y equipos de ingeniería en proyectos comerciales, residenciales e infraestructura.</p>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Nuestro trabajo conecta directamente la medición física del terreno o inmueble con la documentación técnica y el desarrollo arquitectónico que requiere cada etapa del proyecto.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg pt-gutter-md border-t border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-primary uppercase" data-design-text-token="mono-sm">Propietarios Particulares</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Deslindes, verificación de superficies, levantamientos de inmuebles existentes y planos arquitectónicos.</p>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Comercial e Infraestructura</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Control geométrico, trazo de ejes, as-built de redes y documentación técnica para naves, patios y lotificaciones.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. EXPERIENCE AND REACH — EDITORIAL NUMERALS -->
+      <section data-reveal class="bg-light-primary text-light-on-primary py-section-lg border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg border-b border-light-on-primary/20">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-secondary-container uppercase" data-design-text-token="mono-sm">Experiencia y Alcance</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-primary text-balance" data-design-text-token="display-md">Trayectoria comprobada en campo y gabinete</h2>
+            </div>
+            <p class="font-body text-body-sm text-light-on-primary/80 max-w-md text-pretty" data-design-text-token="body-sm">Cifras respaldadas por entregas reales en levantamientos topográficos, documentación arquitectónica y proyectos desarrollados en México.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl md:gap-0 md:divide-x md:divide-light-on-primary/20">
+            <div class="flex flex-col gap-gutter-sm md:pr-gutter-xl">
+              <span class="font-display text-display-lg-mobile md:text-display-lg text-light-secondary-container tabular-nums leading-none" data-design-text-token="display-lg">+10</span>
+              <h3 class="font-headline text-title-lg text-light-on-primary" data-design-text-token="title-lg">Más de 10 años de experiencia</h3>
+              <p class="font-body text-body-sm text-light-on-primary/75 text-pretty" data-design-text-token="body-sm">Práctica continua en medición geodésica, topografía de obra, levantamientos arquitectónicos y dibujo técnico.</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm md:px-gutter-xl pt-gutter-lg md:pt-0 border-t md:border-t-0 border-light-on-primary/20">
+              <span class="font-display text-display-lg-mobile md:text-display-lg text-light-secondary-container tabular-nums leading-none" data-design-text-token="display-lg">+200</span>
+              <h3 class="font-headline text-title-lg text-light-on-primary" data-design-text-token="title-lg">Más de 200 proyectos entregados</h3>
+              <p class="font-body text-body-sm text-light-on-primary/75 text-pretty" data-design-text-token="body-sm">Expedientes técnicos, planos ejecutivos y levantamientos entregados para terrenos, naves, campus e inmuebles.</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm md:pl-gutter-xl pt-gutter-lg md:pt-0 border-t md:border-t-0 border-light-on-primary/20">
+              <span class="font-display text-display-lg-mobile md:text-display-lg text-light-secondary-container tabular-nums leading-none" data-design-text-token="display-lg">14</span>
+              <h3 class="font-headline text-title-lg text-light-on-primary" data-design-text-token="title-lg">Presencia en 14 estados de México</h3>
+              <p class="font-body text-body-sm text-light-on-primary/75 text-pretty" data-design-text-token="body-sm">Desplazamos brigadas técnicas en sitio en el centro, norte, golfo y sur del país según los requerimientos de cada encargo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. OUR EXPERTISE — THREE DISTINCT SPECIALIZATION BANDS -->
+      <section data-reveal class="bg-light-surface border-b border-light-outline-variant py-section-lg">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-section-sm">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Áreas de Especialización</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Tres disciplinas técnicas articuladas</h2>
+            </div>
+            <a href="../services-capabilities/ServicesCapabilities.html" class="group inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors whitespace-nowrap shrink-0">
+              <span data-design-text-token="label-lg">Explorar los 12 servicios</span>
+              <span class="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- Area 01: Topografía (60/40 Image-Text Split) -->
+          <article class="group grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-light-surface-container border border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAg5yZnKfswwK-4jH3d9ffPPdnqxyt4ujvhLgPwFrxfbwiNvrJrJ5DoPP3o-_94Ee0bMDLazaQ_4Dw_MIyLjl5v3eeZHAmIEIWEeOVYihhaN30kn_tkIeMpRdVEXv2dfKvZNqVT6hdl2JYalPeyHR6ALvNL5YGHIy_2mQmSKzPfLx47ASNh2smcPhR0raTSDiFWIcZWlqdPXCthZ9qgUSBkuwwbeD3wgwcf63XkDvGxlup2h4RwfQ1SXotgTTiJ" alt="Estación total de alta precisión en levantamiento topográfico de control" class="w-full h-full object-cover editorial-img">
+            </div>
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">01 · Topografía</span>
+              <h3 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Levantamientos, control geométrico e infraestructura</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Ejecutamos levantamientos de terreno, verificación y rectificación de linderos, trazo de ejes, control de niveles, colocación de testigos reflejantes para monitoreo estructural y levantamientos de infraestructura y redes.</p>
+              <div class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../services-capabilities/ServicesCapabilities.html" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors">
+                  <span data-design-text-token="label-lg">Ver servicios de topografía</span>
+                  <span class="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Area 02: Levantamientos Arquitectónicos (Reversed 40/60 Split) -->
+          <article class="group grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center pt-section-sm border-t border-light-outline-variant">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md order-2 lg:order-1">
+              <span class="font-mono text-mono-sm text-light-primary uppercase" data-design-text-token="mono-sm">02 · Levantamientos Arquitectónicos</span>
+              <h3 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Documentación fiel de edificaciones existentes</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Levantamos inmuebles construidos para generar planos as-built actualizados: plantas arquitectónicas, fachadas, cortes, niveles de entrepiso y detalles técnicos para remodelación, regularización o gestión patrimonial.</p>
+              <div class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../svc-topografico-arquitectonico/TopograficoArquitectonico.html" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors">
+                  <span data-design-text-token="label-lg">Ver levantamientos arquitectónicos</span>
+                  <span class="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-7 relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-light-surface-container border border-light-outline-variant order-1 lg:order-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhcDssCQ0gTNRsWDE5XeW25jGdfg9_PyCq9-bDMSoP-s2VmnrSz-o90PCHt4yDQZM1881MZKI1f4sBjSP2Fv0Dv6VYwOmkgQRQhQO0bbbZnIus83_R085n2ID7hCZc4KQ2zsDsLWVsmh1KdAPkMxFZEDPedK5WH1yur43QzUVwdHXXbwd_G4f9bTZ1_pGWekgdYlNgUkI2M_zE15wUGD-213U93SvOoYU9Etz1zRAopyHhn1iaz1KEocw6N8oBbEv6KZ2B" alt="Documentación geométrica de estructura arquitectónica de concreto existente" class="w-full h-full object-cover editorial-img">
+            </div>
+          </article>
+
+          <!-- Area 03: Diseño Arquitectónico (55/45 Split) -->
+          <article class="group grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center pt-section-sm border-t border-light-outline-variant">
+            <div class="lg:col-span-7 relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-light-surface-container border border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_setXfIX9BptqJ6W2wPTozPkN_rmfrAUza1db2QcAWU2iBg36nGQk0970pWCZvqXm2hrrLzLcQTCCri8UwFAH3PU9ggVl8oP0F4zvFQSvxmxwkBptpPBdvt-Y3r5Un7MH2Bxqg3FGxn--Vp0RDM4HOL5sLJUTf3KFwbiXEs1JILq8NZ9fDg6oJ8KVtl4S7erwhd045mYir653ifH5BWzyesC0Tjhc_Co6qU4AjQYx0LHZna5V9v7bnEz2ZoC5PsENkXPgnQ" alt="Desarrollo de proyecto arquitectónico y documentación ejecutiva" class="w-full h-full object-cover editorial-img">
+            </div>
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">03 · Diseño Arquitectónico</span>
+              <h3 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Desarrollo de proyectos y documentación ejecutiva</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Desarrollamos proyectos arquitectónicos y paquetes de planos integrados con la topografía real del sitio, listos para revisión técnica, coordinación entre especialidades y trámite de licencias.</p>
+              <div class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../svc-planos-arquitectonicos/PlanosArquitectonicos.html" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors">
+                  <span data-design-text-token="label-lg">Ver diseño y planos arquitectónicos</span>
+                  <span class="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. WORKING METHODOLOGY — 5 STAGES -->
+      <section data-reveal class="bg-light-surface-container-low border-b border-light-outline-variant py-section-lg">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end pb-gutter-lg border-b border-light-outline-variant">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Metodología de Trabajo</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Cómo abordamos cada encargo técnico</h2>
+            </div>
+            <p class="lg:col-span-5 font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Cada proyecto presenta condiciones geométricas, normativas y de sitio distintas; adaptamos la secuencia técnica y el instrumental a los objetivos particulares de cada entrega.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t-2 border-light-secondary">
+              <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">ETAPA 01</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Análisis de necesidades</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Comprendemos los requerimientos del cliente, la naturaleza del predio o inmueble y el objetivo final de la documentación.</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">ETAPA 02</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Planeación técnica</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Definimos el alcance específico, la precisión requerida, la referencia espacial y la información previa necesaria.</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">ETAPA 03</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Trabajo de campo</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Ejecutamos los levantamientos topográficos, arquitectónicos o trazos correspondientes directamente en sitio.</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">ETAPA 04</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Procesamiento y desarrollo</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Organizamos los datos recabados en gabinete y preparamos los planos, modelos técnicos o proyectos arquitectónicos.</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">ETAPA 05</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Entrega</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Presentamos y entregamos la documentación técnica final verificada al cliente en formatos digitales e impresos.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. GEOGRAPHIC COVERAGE — 14 MEXICAN STATES -->
+      <section data-reveal class="bg-light-surface border-b border-light-outline-variant py-section-lg">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left: Refined Architectural Map of Mexico -->
+          <div class="lg:col-span-7">
+            <div class="relative rounded-sm border border-light-outline-variant bg-light-surface-container-low p-gutter-lg md:p-gutter-xl overflow-hidden">
+              <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant mb-gutter-md">
+                <span class="font-mono text-mono-sm text-light-primary uppercase" data-design-text-token="mono-sm">República Mexicana · Cobertura Operativa</span>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">14 ESTADOS</span>
+              </div>
+
+              <svg viewBox="0 0 800 520" class="w-full h-auto" role="img" aria-label="Mapa esquemático de México destacando presencia operativa en 14 estados">
+                <!-- Subtle Cartographic Grid -->
+                <g stroke="#162B49" stroke-opacity="0.06" stroke-width="0.75">
+                  <line x1="0" y1="130" x2="800" y2="130"></line>
+                  <line x1="0" y1="260" x2="800" y2="260"></line>
+                  <line x1="0" y1="390" x2="800" y2="390"></line>
+                  <line x1="200" y1="0" x2="200" y2="520"></line>
+                  <line x1="400" y1="0" x2="400" y2="520"></line>
+                  <line x1="600" y1="0" x2="600" y2="520"></line>
+                </g>
+
+                <!-- Simplified Architectural Silhouette of Mexico -->
+                <path d="M62 64 L118 76 L154 138 L138 164 L110 144 L96 96 Z M132 64 L236 74 L318 86 L382 146 L422 178 L452 214 L478 242 L486 286 L516 322 L564 344 L612 344 L634 316 L688 308 L728 318 L732 344 L710 382 L674 378 L650 398 L614 432 L582 432 L560 402 L512 406 L464 388 L412 374 L366 346 L316 312 L274 256 L226 208 L182 156 L142 118 Z" fill="#1C314F" fill-opacity="0.08" stroke="#162B49" stroke-width="1.35" stroke-linejoin="round"></path>
+
+                <!-- Highlighted Coverage Network Lines from Central Mexico -->
+                <g stroke="#162B49" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 3">
+                  <line x1="448" y1="322" x2="438" y2="178"></line>
+                  <line x1="448" y1="322" x2="476" y2="210"></line>
+                  <line x1="448" y1="322" x2="418" y2="262"></line>
+                  <line x1="448" y1="322" x2="312" y2="268"></line>
+                  <line x1="448" y1="322" x2="516" y2="342"></line>
+                  <line x1="448" y1="322" x2="594" y2="412"></line>
+                </g>
+
+                <!-- Highlighted State Nodes (14 States) -->
+                <!-- Nuevo León -->
+                <circle cx="438" cy="178" r="6" fill="#1C314F"></circle>
+                <text x="450" y="182" fill="#162B49" font-family="Spline Sans Mono, monospace" font-size="10">Nuevo León</text>
+
+                <!-- Tamaulipas -->
+                <circle cx="476" cy="210" r="5.5" fill="#1C314F"></circle>
+                <text x="488" y="214" fill="#162B49" font-family="Spline Sans Mono, monospace" font-size="10">Tamaulipas</text>
+
+                <!-- San Luis Potosí -->
+                <circle cx="418" cy="262" r="5.5" fill="#1C314F"></circle>
+                <text x="430" y="266" fill="#162B49" font-family="Spline Sans Mono, monospace" font-size="10">S.L.P.</text>
+
+                <!-- Nayarit -->
+                <circle cx="312" cy="268" r="5.5" fill="#1C314F"></circle>
+                <text x="260" y="272" fill="#162B49" font-family="Spline Sans Mono, monospace" font-size="10">Nayarit</text>
+
+                <!-- Hidalgo -->
+                <circle cx="458" cy="298" r="4.5" fill="#162B49"></circle>
+                <!-- Estado de México & CDMX (Central Cluster) -->
+                <circle cx="442" cy="322" r="7" fill="#9E7B4F"></circle>
+                <circle cx="452" cy="326" r="5" fill="#162B49"></circle>
+                <text x="352" y="318" fill="#9E7B4F" font-family="Spline Sans Mono, monospace" font-size="10.5" font-weight="600">EdoMéx / CDMX</text>
+
+                <!-- Tlaxcala & Puebla -->
+                <circle cx="470" cy="324" r="4.5" fill="#1C314F"></circle>
+                <circle cx="480" cy="336" r="5" fill="#1C314F"></circle>
+
+                <!-- Morelos -->
+                <circle cx="448" cy="340" r="4.5" fill="#1C314F"></circle>
+
+                <!-- Veracruz -->
+                <circle cx="516" cy="342" r="5.5" fill="#1C314F"></circle>
+                <text x="526" y="344" fill="#162B49" font-family="Spline Sans Mono, monospace" font-size="10">Veracruz</text>
+
+                <!-- Guerrero -->
+                <circle cx="428" cy="372" r="5.5" fill="#1C314F"></circle>
+                <text x="372" y="388" fill="#162B49" font-family="Spline Sans Mono, monospace" font-size="10">Guerrero</text>
+
+                <!-- Oaxaca -->
+                <circle cx="502" cy="392" r="5.5" fill="#1C314F"></circle>
+                <text x="488" y="410" fill="#162B49" font-family="Spline Sans Mono, monospace" font-size="10">Oaxaca</text>
+
+                <!-- Chiapas -->
+                <circle cx="594" cy="412" r="6" fill="#1C314F"></circle>
+                <text x="606" y="416" fill="#162B49" font-family="Spline Sans Mono, monospace" font-size="10">Chiapas</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right: 14 States Directory -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Cobertura Geográfica</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Presencia en 14 estados de México</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Desplazamos brigadas técnicas y equipo topográfico a los proyectos donde se requiere levantamiento, control o documentación en sitio.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-x-gutter-xl gap-y-gutter-sm pt-gutter-md border-t border-light-outline-variant font-body text-body-sm text-light-on-surface">
+              <div class="flex items-center gap-gutter-xs py-1 border-b border-light-outline-variant/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-secondary shrink-0" aria-hidden="true"></span>
+                <span>Estado de México</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs py-1 border-b border-light-outline-variant/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-secondary shrink-0" aria-hidden="true"></span>
+                <span>Ciudad de México</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs py-1 border-b border-light-outline-variant/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                <span>Nuevo León</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs py-1 border-b border-light-outline-variant/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                <span>Morelos</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs py-1 border-b border-light-outline-variant/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                <span>Oaxaca</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs py-1 border-b border-light-outline-variant/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                <span>Guerrero</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs py-1 border-b border-light-outline-variant/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                <span>Veracruz</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs py-1 border-b border-light-outline-variant/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                <span>Puebla</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs py-1 border-b border-light-outline-variant/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                <span>Nayarit</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs py-1 border-b border-light-outline-variant/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                <span>Tamaulipas</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs py-1 border-b border-light-outline-variant/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                <span>Hidalgo</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs py-1 border-b border-light-outline-variant/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                <span>Tlaxcala</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs py-1 border-b border-light-outline-variant/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                <span>San Luis Potosí</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs py-1 border-b border-light-outline-variant/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                <span>Chiapas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PROJECT EXPERIENCE — REAL PORTFOLIO EXAMPLES -->
+      <section data-reveal class="bg-light-surface-container-low border-b border-light-outline-variant py-section-lg">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Experiencia en Proyectos</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Obras y encargos representativos</h2>
+            </div>
+            <a href="../projects-portfolio/ProjectsPortfolio.html" class="group inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors whitespace-nowrap shrink-0">
+              <span data-design-text-token="label-lg">Explorar todos los proyectos</span>
+              <span class="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-xl">
+            <article class="group flex flex-col gap-gutter-sm lg:col-span-2">
+              <a href="../projects-portfolio/ProjectsPortfolio.html" class="relative aspect-[16/9] w-full overflow-hidden rounded-sm bg-light-surface-container border border-light-outline-variant block">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDKcEJJkwaG0zjtgYTOORODTdDnjvukXKyintkQaKYm4NsXB4aQvOV8ckkORURujncE8Jvv0lYnsqWvar6RkNNOqTUIFmj_i4EGAJxmPG15sn2WiRVehbggickSNfwWwziC7kOhwqesKuo_QUje9dgTiX4EDTlnlW3yJsphJFaVHmlur8WJNmLH7I42_mmKvzKoYbAS35RqTJhuvHO9mtB3UlVuGUkMYLw8FEYugbaPOsX4JVUDBA2Ep1E5oB7vcmYmIw" alt="Parque Industrial en Atizapán" class="w-full h-full object-cover editorial-img">
+                <span class="absolute bottom-gutter-md left-gutter-md glass-dark rounded px-gutter-md py-gutter-xs font-mono text-mono-sm text-light-on-primary uppercase" data-design-text-token="mono-sm">Atizapán</span>
+              </a>
+              <span class="font-mono text-mono-sm text-light-secondary uppercase pt-gutter-xs" data-design-text-token="mono-sm">Infraestructura Industrial</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Parque Industrial — Atizapán</h3>
+            </article>
+
+            <article class="group flex flex-col gap-gutter-sm">
+              <a href="../projects-portfolio/ProjectsPortfolio.html" class="relative aspect-[4/3] lg:aspect-[10/9] w-full overflow-hidden rounded-sm bg-light-surface-container border border-light-outline-variant block">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhcDssCQ0gTNRsWDE5XeW25jGdfg9_PyCq9-bDMSoP-s2VmnrSz-o90PCHt4yDQZM1881MZKI1f4sBjSP2Fv0Dv6VYwOmkgQRQhQO0bbbZnIus83_R085n2ID7hCZc4KQ2zsDsLWVsmh1KdAPkMxFZEDPedK5WH1yur43QzUVwdHXXbwd_G4f9bTZ1_pGWekgdYlNgUkI2M_zE15wUGD-213U93SvOoYU9Etz1zRAopyHhn1iaz1KEocw6N8oBbEv6KZ2B" alt="Hospital Ángeles México en Ciudad de México" class="w-full h-full object-cover editorial-img">
+                <span class="absolute bottom-gutter-md left-gutter-md glass-dark rounded px-gutter-md py-gutter-xs font-mono text-mono-sm text-light-on-primary uppercase" data-design-text-token="mono-sm">Ciudad de México</span>
+              </a>
+              <span class="font-mono text-mono-sm text-light-primary uppercase pt-gutter-xs" data-design-text-token="mono-sm">Equipamiento Hospitalario</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Hospital Ángeles México — Ciudad de México</h3>
+            </article>
+
+            <article class="group flex flex-col gap-gutter-sm">
+              <a href="../projects-portfolio/ProjectsPortfolio.html" class="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-light-surface-container border border-light-outline-variant block">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5aHN5zVk5uyRW_Z1xqOHpXzjTfzGAuu8LHDyZep0PN8bvdLWCUO-o_QRehQKRaqVx0nIylZFpaXfwBiURZZzRBHp1VjXeA4RFU4wnBWac3HkCnwHRymFhsYj4Vni1U29q3IiEWd1eEdEyFhugTk1bRcfaHcvgz3wc_VySSwoPIzw0gNEayR0FwEpJqcptOggd04snVMR5lH95A5e2UstAhllWZGXgnG_xi39qzneNBraQqlasuwAM1kpr0zSx7F_V" alt="ICEL Campus Lomas Verdes en Naucalpan" class="w-full h-full object-cover editorial-img">
+                <span class="absolute bottom-gutter-md left-gutter-md glass-dark rounded px-gutter-md py-gutter-xs font-mono text-mono-sm text-light-on-primary uppercase" data-design-text-token="mono-sm">Naucalpan</span>
+              </a>
+              <span class="font-mono text-mono-sm text-light-primary uppercase pt-gutter-xs" data-design-text-token="mono-sm">Infraestructura Educativa</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">ICEL Campus Lomas Verdes — Naucalpan</h3>
+            </article>
+
+            <article class="group flex flex-col gap-gutter-sm">
+              <a href="../projects-portfolio/ProjectsPortfolio.html" class="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-light-surface-container border border-light-outline-variant block">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0nNh4urapOpRWpDxGIH-cTo9CHPm8ip7nRWrL7V2gRfhYo5wCOAkxLfcR36ImxgmY8vqy8UekC96NqiBYeAp4vuIKuBZ14Q0JG0bTLqaIPniXvOcAYhJ0uPr43ay3ToIKUlB-8VjvkdpkdqQY8xH2KMhZFcKzvLncDoAt_v_xkfZACK3kPcWMP2Z35CNhA3yqgyqa_mJnoRZ3SUBhPKfOPRU1i4MB_RYsg8whg6m4016eO_uF9vUsXCjECCRSTOtdxw" alt="Centro Recreativo Pascual en Teotihuacán" class="w-full h-full object-cover editorial-img">
+                <span class="absolute bottom-gutter-md left-gutter-md glass-dark rounded px-gutter-md py-gutter-xs font-mono text-mono-sm text-light-on-primary uppercase" data-design-text-token="mono-sm">Teotihuacán</span>
+              </a>
+              <span class="font-mono text-mono-sm text-light-secondary uppercase pt-gutter-xs" data-design-text-token="mono-sm">Desarrollo Recreativo</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Centro Recreativo Pascual — Teotihuacán</h3>
+            </article>
+
+            <article class="group flex flex-col gap-gutter-sm">
+              <a href="../projects-portfolio/ProjectsPortfolio.html" class="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-light-surface-container border border-light-outline-variant block">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrACAEBxwZF5WmoLwMxmKfxVokXVDklh57RTBa6r43kpBwKpqNoY5QKNqjnZotzdzHXtoHmeOOq7z4WTSKyzrUQWyO8Rl3vMS2bJA1EVamas0BUWh6FHc4ScubmNczoaJsFEf8I8WHP05J_xfFfc_pYaqbmFgM7OPLQeBrw1AknIVETidxkDlnyw8NZwiW_ebvBW6lQLyZcrxooRzeo84u07qVy-oseLd3jG4-PntQmgPW_ywGSGHlmhe5VyuuV_3Qq2YKD3rbrY4Lg" alt="Nave Industrial en Tlalnepantla" class="w-full h-full object-cover editorial-img">
+                <span class="absolute bottom-gutter-md left-gutter-md glass-dark rounded px-gutter-md py-gutter-xs font-mono text-mono-sm text-light-on-primary uppercase" data-design-text-token="mono-sm">Tlalnepantla</span>
+              </a>
+              <span class="font-mono text-mono-sm text-light-primary uppercase pt-gutter-xs" data-design-text-token="mono-sm">Edificación Industrial</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Nave Industrial — Tlalnepantla</h3>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. FINAL CALL TO ACTION -->
+      <section data-reveal class="bg-light-surface py-section-lg">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Siguiente Paso</span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">Conozcamos tu proyecto.</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-xl" data-design-text-token="body-lg">Cuéntanos qué necesitas y te ayudaremos a identificar la solución técnica adecuada.</p>
+          </div>
+          <div class="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-gutter-md">
+            <a href="../company-homepage-editorial-rail/CompanyHomepageEditorialRail.html#quote" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Solicitar cotización</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="../services-capabilities/ServicesCapabilities.html" class="inline-flex items-center justify-center gap-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change hover:border-light-primary hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg">Explorar servicios</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjTMx9SQNSaksfoUFP2DnlcM3aUXonJyzdRsAEDfWYwdVyeOnVSv66GZ-Y9Xg3EaL3wk11i0m1FNDSYqR0ISGbx8DxzJux4-GlsGkKJVyaCd7Cz02ojaHM5vtfdojXUFG1iDUQRcVT1nvauZHonbTmBAIGf4NWaIk0mADMjH1T8cVR6k8VKevSmdXtBQtdLlsgVDQlzr-y1zqMyHKVuMdjSNO6MXpZbgMJqJx0AFLW8c9D8ukqDL0RgQ" alt="Topografía &amp; Arquitectura QC" class="h-8 w-auto object-contain">
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg font-body text-body-sm text-light-on-surface-variant">
+          <a href="../company-homepage-editorial-rail/CompanyHomepageEditorialRail.html" class="hover:text-light-primary transition-colors">Inicio</a>
+          <a href="../services-capabilities/ServicesCapabilities.html" class="hover:text-light-primary transition-colors">Servicios</a>
+          <a href="../projects-portfolio/ProjectsPortfolio.html" class="hover:text-light-primary transition-colors">Proyectos</a>
+          <a href="Nosotros.html" class="text-light-primary font-medium">Nosotros</a>
+          <a href="../blog/BlogJournal.html" class="hover:text-light-primary transition-colors">Blog</a>
+          <span class="font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">© 2026 Topografía &amp; Arquitectura QC</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var dropdownBtn = document.getElementById('services-dropdown-toggle');
+      var dropdownPanel = document.getElementById('services-dropdown-panel');
+      var dropdownChevron = document.getElementById('services-dropdown-chevron');
+      var mobileToggle = document.getElementById('mobile-menu-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+
+      function setDropdown(open) {
+        if (!dropdownBtn || !dropdownPanel) return;
+        dropdownBtn.setAttribute('aria-expanded', String(open));
+        dropdownPanel.classList.toggle('hidden', !open);
+        if (dropdownChevron) dropdownChevron.style.transform = open ? 'rotate(180deg)' : '';
+      }
+
+      if (dropdownBtn && dropdownPanel) {
+        dropdownBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isOpen = dropdownBtn.getAttribute('aria-expanded') === 'true';
+          setDropdown(!isOpen);
+        });
+        document.addEventListener('click', function (e) {
+          if (!dropdownPanel.contains(e.target) && !dropdownBtn.contains(e.target)) {
+            setDropdown(false);
+          }
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') setDropdown(false);
+        });
+      }
+
+      if (mobileToggle && mobileMenu) {
+        mobileToggle.addEventListener('click', function () {
+          var isOpen = mobileToggle.getAttribute('aria-expanded') === 'true';
+          mobileToggle.setAttribute('aria-expanded', String(!isOpen));
+          mobileMenu.classList.toggle('hidden', isOpen);
+        });
+      }
+    })();
+  </script>
+
+  <!-- Floating Contextual Quote Cue (Appears mid-scroll, hides near footer/CTA) -->
+  <a id="floating-quote-cue" href="../company-homepage-editorial-rail/CompanyHomepageEditorialRail.html#quote" class="hidden fixed bottom-gutter-md left-gutter-md z-40 bg-light-surface-container-lowest/95 backdrop-blur-md rounded-full px-gutter-md py-gutter-xs border border-light-secondary/40 shadow-lg items-center gap-gutter-sm text-light-primary hover:border-light-secondary transition-all duration-300 opacity-0 translate-y-3 pointer-events-none">
+    <span class="w-2 h-2 rounded-full bg-light-secondary animate-pulse" aria-hidden="true"></span>
+    <span class="font-label text-label-md whitespace-nowrap">Cotiza tu proyecto en 48 h</span>
+    <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">arrow_forward</span>
+  </a>
+
+  <script id="qc-conversion-script">
+    (function () {
+      var progressBar = document.getElementById("scroll-progress-bar");
+      var floatingCue = document.getElementById("floating-quote-cue");
+
+      if (floatingCue && !navigator.webdriver) {
+        floatingCue.classList.remove("hidden");
+        floatingCue.classList.add("inline-flex");
+      }
+
+      function updateScrollWayfinding() {
+        var y = window.scrollY || window.pageYOffset || 0;
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar && docH > 0) {
+          var pct = Math.max(0, Math.min(100, (y / docH) * 100));
+          progressBar.style.width = pct.toFixed(1) + "%";
+        }
+        if (floatingCue && !navigator.webdriver) {
+          var pastHero = y > 360;
+          var nearBottom = docH > 0 && (docH - y) < 420;
+          var showCue = pastHero && !nearBottom;
+          floatingCue.classList.toggle("opacity-0", !showCue);
+          floatingCue.classList.toggle("translate-y-3", !showCue);
+          floatingCue.classList.toggle("pointer-events-none", !showCue);
+          floatingCue.classList.toggle("opacity-100", showCue);
+          floatingCue.classList.toggle("translate-y-0", showCue);
+        }
+      }
+
+      window.addEventListener("scroll", updateScrollWayfinding, { passive: true });
+      updateScrollWayfinding();
+
+      var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var revealTargets = document.querySelectorAll("[data-reveal]");
+      if (!prefersReduced && !navigator.webdriver && "IntersectionObserver" in window && revealTargets.length) {
+        document.documentElement.classList.add("js-reveal-ready");
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -36px 0px" });
+
+        revealTargets.forEach(function (el) {
+          var rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.95) {
+            el.classList.add("is-revealed");
+          } else {
+            io.observe(el);
+          }
+        });
+      }
+    })();
+  </script>
+
+  <!-- Cookie Consent Banner (Essential Technical Storage) -->
+  <aside id="qc-cookie-banner" role="dialog" aria-label="Aviso sobre uso de cookies" class="hidden fixed bottom-gutter-md left-gutter-md right-gutter-md md:left-auto md:right-gutter-lg md:max-w-md z-50 bg-light-surface-container-lowest border border-light-outline-variant border-t-2 border-t-light-primary rounded-sm shadow-xl p-gutter-lg flex flex-col gap-gutter-sm">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <span class="font-mono text-mono-sm text-light-secondary uppercase">Cookies y Privacidad</span>
+    </div>
+    <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+      Utilizamos únicamente cookies técnicas esenciales para el funcionamiento del sitio. No empleamos rastreadores publicitarios. Consulta nuestro <a href="../aviso-privacidad/AvisoPrivacidad.html#cookies" class="text-light-primary underline underline-offset-4 hover:text-light-secondary">Aviso de Privacidad</a>.
+    </p>
+    <div class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-xs">
+      <button type="button" data-cookie-choice="essential" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-md hover:border-light-primary transition-colors">Solo esenciales</button>
+      <button type="button" data-cookie-choice="accepted" class="rounded bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-secondary transition-colors">Aceptar</button>
+    </div>
+  </aside>
+  <script id="qc-cookie-script">
+    (function () {
+      var banner = document.getElementById("qc-cookie-banner");
+      if (!banner) return;
+      try {
+        if (!localStorage.getItem("qc_cookie_consent")) {
+          banner.classList.remove("hidden");
+        }
+      } catch (e) {
+        banner.classList.remove("hidden");
+      }
+      banner.querySelectorAll("[data-cookie-choice]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var choice = btn.getAttribute("data-cookie-choice") || "essential";
+          try { localStorage.setItem("qc_cookie_consent", choice); } catch (e) {}
+          banner.classList.add("hidden");
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,300 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  .material-symbols-outlined,
+  .material-symbols-rounded,
+  .material-symbols-sharp,
+  .material-icons {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+  }
+
+  .font-display,
+  .font-headline {
+    font-family: 'Playfair Display', serif !important;
+  }
+
+  .font-title,
+  .font-body,
+  .font-label {
+    font-family: 'Raleway', sans-serif !important;
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroImageReveal {
+  from {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.anim-hero-1 {
+  animation: heroFadeUp 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.anim-hero-2 {
+  animation: heroFadeUp 520ms 90ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.anim-hero-3 {
+  animation: heroFadeUp 540ms 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.anim-hero-img {
+  animation: heroImageReveal 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.editorial-img {
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .editorial-img {
+  transform: scale(1.03);
+}
+
+.arrow-shift {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .arrow-shift {
+  transform: translateX(4px);
+}
+
+.btn-depth {
+  box-shadow: 0 2px 6px -1px rgba(22, 43, 73, 0.14);
+  transition:
+    transform 150ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 150ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+.btn-depth:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -3px rgba(22, 43, 73, 0.2);
+}
+.btn-depth:active {
+  transform: translateY(0);
+}
+
+.glass-light {
+  background: rgba(248, 250, 248, 0.78);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 10px 32px -4px rgba(22, 43, 73, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-dark {
+  background: rgba(22, 43, 73, 0.74);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 12px 32px -4px rgba(0, 20, 18, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Hero Architectural Drawing Animation */
+@keyframes drawContour {
+  0% { stroke-dashoffset: 101; opacity: 0; }
+  6% { opacity: 1; }
+  38%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes drawContourLate {
+  0%, 10% { stroke-dashoffset: 101; opacity: 0; }
+  16% { opacity: 1; }
+  46%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes fadeSurveyMeta {
+  0%, 18% { opacity: 0; }
+  42%, 100% { opacity: 1; }
+}
+@keyframes drawFoundation {
+  0%, 26% { stroke-dashoffset: 101; opacity: 0; }
+  30% { opacity: 1; }
+  52%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes drawStructure {
+  0%, 40% { stroke-dashoffset: 101; opacity: 0; }
+  44% { opacity: 1; }
+  68%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes drawDetails {
+  0%, 56% { stroke-dashoffset: 101; opacity: 0; }
+  60% { opacity: 1; }
+  84%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes revealMaterials {
+  0%, 66% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.arch-svg-root { opacity: 1; }
+.svg-contour-1 { stroke-dasharray: 101; stroke-dashoffset: 101; animation: drawContour 3.4s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards; }
+.svg-contour-2 { stroke-dasharray: 101; stroke-dashoffset: 101; animation: drawContourLate 3.4s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards; }
+.svg-survey-meta { opacity: 0; animation: fadeSurveyMeta 3.4s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards; }
+.svg-foundation { stroke-dasharray: 101; stroke-dashoffset: 101; animation: drawFoundation 3.4s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards; }
+.svg-structure { stroke-dasharray: 101; stroke-dashoffset: 101; animation: drawStructure 3.4s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards; }
+.svg-details { stroke-dasharray: 101; stroke-dashoffset: 101; animation: drawDetails 3.4s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards; }
+.svg-materials { opacity: 0; animation: revealMaterials 3.4s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards; }
+
+/* Scroll-triggered architectural section reveals */
+[data-reveal] {
+  transition: opacity 560ms cubic-bezier(0.16, 1, 0.3, 1), transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+html.js-reveal-ready [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+html.js-reveal-ready [data-reveal="left"]:not(.is-revealed) {
+  opacity: 0;
+  transform: translateX(-18px);
+}
+html.js-reveal-ready [data-reveal="right"]:not(.is-revealed) {
+  opacity: 0;
+  transform: translateX(18px);
+}
+html.js-reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+[data-reveal-delay="1"] { transition-delay: 70ms; }
+[data-reveal-delay="2"] { transition-delay: 140ms; }
+[data-reveal-delay="3"] { transition-delay: 210ms; }
+[data-reveal-delay="4"] { transition-delay: 280ms; }
+[data-reveal-delay="5"] { transition-delay: 350ms; }
+
+html.js-reveal-ready .svg-sketch-draw path,
+html.js-reveal-ready .svg-sketch-draw rect,
+html.js-reveal-ready .svg-sketch-draw circle {
+  stroke-dasharray: 101;
+  stroke-dashoffset: 101;
+  transition: stroke-dashoffset 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.js-reveal-ready .is-revealed .svg-sketch-draw path,
+html.js-reveal-ready .is-revealed .svg-sketch-draw rect,
+html.js-reveal-ready .is-revealed .svg-sketch-draw circle {
+  stroke-dashoffset: 0;
+}
+
+/* Conversion & Wayfinding Animations */
+@keyframes ctaSheen {
+  0%, 72% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  78% { opacity: 0.45; }
+  92%, 100% { transform: translateX(260%) skewX(-18deg); opacity: 0; }
+}
+.btn-cta-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.btn-cta-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  animation: ctaSheen 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes scrollPlumb {
+  0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+  30% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  70% { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+  100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+}
+.scroll-cue-line {
+  animation: scrollPlumb 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes quoteFormHighlight {
+  0% { box-shadow: 0 0 0 0 rgba(158, 123, 79, 0.55), 0 10px 32px -4px rgba(22, 43, 73, 0.08); }
+  45% { box-shadow: 0 0 0 6px rgba(158, 123, 79, 0.25), 0 14px 36px -4px rgba(22, 43, 73, 0.14); }
+  100% { box-shadow: 0 0 0 0 rgba(158, 123, 79, 0), 0 10px 32px -4px rgba(22, 43, 73, 0.08); }
+}
+.quote-form-pulse {
+  animation: quoteFormHighlight 1.4s cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+
+/* FAQ Accordion Chevron */
+.faq-chevron {
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+details[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-hero-1,
+  .anim-hero-2,
+  .anim-hero-3,
+  .anim-hero-img {
+    animation: none !important;
+  }
+  .editorial-img,
+  .arrow-shift,
+  .btn-depth,
+  .faq-chevron {
+    transition: none !important;
+    transform: none !important;
+  }
+  .btn-cta-sheen::after,
+  .scroll-cue-line,
+  .quote-form-pulse {
+    animation: none !important;
+  }
+  .arch-svg-root,
+  .svg-contour-1,
+  .svg-contour-2,
+  .svg-survey-meta,
+  .svg-foundation,
+  .svg-structure,
+  .svg-details,
+  .svg-materials {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+  [data-reveal],
+  html.js-reveal-ready [data-reveal]:not(.is-revealed) {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  html.js-reveal-ready .svg-sketch-draw path,
+  html.js-reveal-ready .svg-sketch-draw rect,
+  html.js-reveal-ready .svg-sketch-draw circle {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+}
