@@ -1,18 +1,348 @@
-import { useState } from 'react';
+import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Layout } from '../components/Layout';
 import { STITCH_IMAGES } from '../data/assets';
-import { BLOG_ARTICLES } from '../data/blog';
 import { ROUTES } from '../data/navigation';
+import { sanityClient, urlFor } from '../lib/sanity';
+import type { SanitySeoData } from '../hooks/useSeo';
+
+type BlogTopic = 'topografia' | 'arquitectura' | 'construccion' | 'tecnologia';
+
+interface PortableTextMarkDef {
+  _key: string;
+  _type: string;
+  href?: string;
+}
+
+interface PortableTextSpan {
+  _key?: string;
+  _type?: string;
+  text?: string;
+  marks?: string[];
+}
+
+interface PortableTextBlock {
+  _key?: string;
+  _type: string;
+  style?: string;
+  listItem?: string;
+  children?: PortableTextSpan[];
+  markDefs?: PortableTextMarkDef[];
+  asset?: any;
+  alt?: string;
+  caption?: string;
+}
+
+interface ArticuloDetalleCMS {
+  title: string;
+  slug: { current: string };
+  topic?: BlogTopic;
+  fechaPublicacion?: string;
+  readTime?: string;
+  autor?: string;
+  image?: any;
+  imageAlt?: string;
+  excerpt?: string;
+  contenido?: PortableTextBlock[];
+  seo?: SanitySeoData;
+}
+
+interface RelatedArticuloCMS {
+  _id: string;
+  title: string;
+  slug: string;
+  topic?: BlogTopic;
+  image?: any;
+  imageAlt?: string;
+  readTime?: string;
+}
+
+interface ArticuloDetalleQueryResult {
+  articulo: ArticuloDetalleCMS | null;
+  relacionados: RelatedArticuloCMS[];
+}
+
+type ContentNode =
+  | { kind: 'block'; block: PortableTextBlock; idx: number }
+  | {
+      kind: 'list';
+      listType: 'bullet' | 'number';
+      items: { block: PortableTextBlock; idx: number }[];
+    };
+
+const TOPIC_LABELS: Record<BlogTopic, string> = {
+  topografia: 'Topografía',
+  arquitectura: 'Arquitectura',
+  construccion: 'Construcción',
+  tecnologia: 'Tecnología',
+};
+
+const ARTICULO_DETALLE_QUERY = `{
+  "articulo": *[_type == "articulo" && slug.current == $slug][0],
+  "relacionados": *[_type == "articulo" && defined(slug.current) && slug.current != $slug]
+    | order(destacado desc, fechaPublicacion desc)[0...6]{
+      _id,
+      title,
+      "slug": slug.current,
+      topic,
+      image,
+      imageAlt,
+      readTime
+    }
+}`;
+
+function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function renderSpans(block: PortableTextBlock, keyPrefix: string) {
+  const markDefs = block.markDefs ?? [];
+
+  return (block.children ?? []).map((span, spanIdx) => {
+    let node: ReactNode = span.text ?? '';
+    const spanKey = span._key ?? `${keyPrefix}-span-${spanIdx}`;
+    const marks = span.marks ?? [];
+
+    marks.forEach((mark) => {
+      if (mark === 'strong') {
+        node = <strong className="font-semibold text-light-on-surface">{node}</strong>;
+      } else if (mark === 'em') {
+        node = <em>{node}</em>;
+      } else if (mark === 'code') {
+        node = (
+          <code className="font-mono text-mono-sm bg-light-surface-container-low px-1 py-0.5 rounded text-light-primary">
+            {node}
+          </code>
+        );
+      } else {
+        const def = markDefs.find((m) => m._key === mark);
+        if (def?._type === 'link' && def.href) {
+          const href = def.href.trim();
+          const isSafe =
+            href.startsWith('https://') ||
+            href.startsWith('http://') ||
+            href.startsWith('mailto:') ||
+            href.startsWith('tel:') ||
+            href.startsWith('/');
+          if (isSafe) {
+            const isExternal = href.startsWith('http://') || href.startsWith('https://');
+            node = (
+              <a
+                href={href}
+                target={isExternal ? '_blank' : undefined}
+                rel={isExternal ? 'noopener noreferrer' : undefined}
+                className="text-light-primary underline decoration-light-secondary/60 underline-offset-2 hover:text-light-secondary transition-colors"
+              >
+                {node}
+              </a>
+            );
+          }
+        }
+      }
+    });
+
+    return <Fragment key={spanKey}>{node}</Fragment>;
+  });
+}
 
 export function BlogArticleDetailPage() {
   const { slug } = useParams<{ slug: string }>();
+  const [cmsArticle, setCmsArticle] = useState<ArticuloDetalleCMS | null>(null);
+  const [relatedArticles, setRelatedArticles] = useState<RelatedArticuloCMS[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const currentArticle =
-    BLOG_ARTICLES.find((a) => a.slug === slug) || BLOG_ARTICLES[0];
+  useEffect(() => {
+    if (!slug) {
+      setCmsArticle(null);
+      setRelatedArticles([]);
+      setFetchError(false);
+      setLoading(false);
+      return;
+    }
 
-  const related = BLOG_ARTICLES.filter((a) => a.slug !== currentArticle.slug).slice(0, 2);
+    let cancelled = false;
+    setLoading(true);
+    setFetchError(false);
+    setCmsArticle(null);
+    setRelatedArticles([]);
+
+    sanityClient
+      .fetch<ArticuloDetalleQueryResult>(ARTICULO_DETALLE_QUERY, { slug })
+      .then((data) => {
+        if (cancelled) return;
+        setCmsArticle(data?.articulo ?? null);
+        setRelatedArticles(Array.isArray(data?.relacionados) ? data.relacionados : []);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.error('Error cargando detalle del artículo:', err);
+        if (!cancelled) {
+          setFetchError(true);
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [slug]);
+
+  if (loading) {
+    return (
+      <Layout>
+        <section className="bg-light-surface pt-section-sm pb-section-lg animate-pulse">
+          <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+            <div className="flex flex-col gap-gutter-md">
+              <div className="h-4 w-48 rounded bg-light-surface-container-low" />
+              <div className="h-12 w-4/5 max-w-3xl rounded bg-light-surface-container-low" />
+              <div className="h-5 w-2/3 max-w-2xl rounded bg-light-surface-container-low" />
+            </div>
+            <div className="aspect-[16/9] w-full rounded-sm bg-light-surface-container-low" />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+              <div className="lg:col-span-4 h-40 rounded bg-light-surface-container-low" />
+              <div className="lg:col-span-8 flex flex-col gap-gutter-md">
+                <div className="h-4 w-full rounded bg-light-surface-container-low" />
+                <div className="h-4 w-11/12 rounded bg-light-surface-container-low" />
+                <div className="h-4 w-5/6 rounded bg-light-surface-container-low" />
+              </div>
+            </div>
+          </div>
+        </section>
+      </Layout>
+    );
+  }
+
+  if (fetchError) {
+    return (
+      <Layout>
+        <section className="bg-light-surface py-section-lg">
+          <div className="max-w-3xl mx-auto px-gutter-lg text-center flex flex-col items-center gap-gutter-md">
+            <span
+              className="material-symbols-outlined text-display-md text-light-secondary"
+              aria-hidden="true"
+            >
+              cloud_off
+            </span>
+            <h1 className="font-display text-display-md text-light-on-surface">
+              No pudimos cargar el artículo
+            </h1>
+            <p className="font-body text-body-md text-light-on-surface-variant max-w-md">
+              Revisa la consola del navegador (F12) para ver el detalle de la consulta a Sanity.
+            </p>
+            <Link
+              to={ROUTES.blog}
+              className="mt-gutter-sm inline-flex items-center gap-gutter-sm rounded bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg"
+            >
+              <span>Volver al blog técnico</span>
+            </Link>
+          </div>
+        </section>
+      </Layout>
+    );
+  }
+
+  if (!cmsArticle) {
+    return (
+      <Layout>
+        <section className="bg-light-surface py-section-lg">
+          <div className="max-w-3xl mx-auto px-gutter-lg text-center flex flex-col items-center gap-gutter-md">
+            <span className="font-mono text-mono-sm text-light-secondary uppercase">
+              404 · Artículo no encontrado
+            </span>
+            <h1 className="font-display text-display-md text-light-on-surface">
+              No encontramos el artículo solicitado
+            </h1>
+            <Link
+              to={ROUTES.blog}
+              className="mt-gutter-sm inline-flex items-center gap-gutter-sm rounded bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg"
+            >
+              <span>Volver al blog técnico</span>
+            </Link>
+          </div>
+        </section>
+      </Layout>
+    );
+  }
+
+  const title = cmsArticle.title;
+  const excerpt = cmsArticle.excerpt ?? '';
+  const topic: BlogTopic =
+    cmsArticle.topic && cmsArticle.topic in TOPIC_LABELS ? cmsArticle.topic : 'topografia';
+  const topicLabel = TOPIC_LABELS[topic];
+  const readTime = (cmsArticle.readTime ?? '5 MIN DE LECTURA').toUpperCase();
+  const autor = cmsArticle.autor ?? 'Equipo Editorial · Topografía & Arquitectura QC';
+  const dateLabel = cmsArticle.fechaPublicacion ?? 'EDICIÓN 2026';
+  const mainImage = cmsArticle.image
+    ? urlFor.image(cmsArticle.image).width(1600).url()
+    : STITCH_IMAGES.surveyingField;
+  const imageAlt = cmsArticle.image?.alt ?? cmsArticle.imageAlt ?? title;
+
+  const contentBlocks = cmsArticle.contenido ?? [];
+  const hasCmsContent = contentBlocks.length > 0;
+
+  // Genera IDs únicos para encabezados H2 y construye la tabla de contenido
+  const headingCounts = new Map<string, number>();
+  const blockHeadingIds = new Map<number, string>();
+  const tocItems: { id: string; text: string }[] = [];
+
+  contentBlocks.forEach((block, idx) => {
+    if (block._type === 'block' && block.style === 'h2') {
+      const text = (block.children ?? []).map((c) => c.text ?? '').join('').trim();
+      if (!text) return;
+      const baseId = slugifyHeading(text) || `seccion-${idx + 1}`;
+      const count = headingCounts.get(baseId) ?? 0;
+      headingCounts.set(baseId, count + 1);
+      const uniqueId = count === 0 ? baseId : `${baseId}-${count + 1}`;
+      blockHeadingIds.set(idx, uniqueId);
+      tocItems.push({ id: uniqueId, text });
+    }
+  });
+
+  // Agrupa elementos de lista consecutivos en <ul> / <ol>
+  const groupedBlocks: ContentNode[] = [];
+  contentBlocks.forEach((block, idx) => {
+    if (block._type === 'block' && (block.listItem === 'bullet' || block.listItem === 'number')) {
+      const text = (block.children ?? []).map((c) => c.text ?? '').join('').trim();
+      if (!text) return;
+      const prev = groupedBlocks[groupedBlocks.length - 1];
+      if (prev && prev.kind === 'list' && prev.listType === block.listItem) {
+        prev.items.push({ block, idx });
+      } else {
+        groupedBlocks.push({
+          kind: 'list',
+          listType: block.listItem,
+          items: [{ block, idx }],
+        });
+      }
+      return;
+    }
+    groupedBlocks.push({ kind: 'block', block, idx });
+  });
+
+  // Prioriza artículos relacionados de la misma categoría
+  const related = [...relatedArticles]
+    .sort((a, b) => Number(b.topic === topic) - Number(a.topic === topic))
+    .slice(0, 2)
+    .map((item) => {
+      const itemTopic: BlogTopic =
+        item.topic && item.topic in TOPIC_LABELS ? item.topic : 'topografia';
+      return {
+        slug: item.slug,
+        title: item.title,
+        topicLabel: TOPIC_LABELS[itemTopic],
+        image: item.image
+          ? urlFor.image(item.image).width(800).url()
+          : STITCH_IMAGES.surveyingField,
+        imageAlt: item.image?.alt ?? item.imageAlt ?? item.title,
+      };
+    });
 
   const handleCopyLink = () => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -23,54 +353,62 @@ export function BlogArticleDetailPage() {
   };
 
   return (
-    <Layout>
-      {/* 1. Navegación Breadcrumb + 2. Cabecera del Artículo */}
+    <Layout
+      seo={cmsArticle.seo}
+      seoTitle={`${title} — Blog Técnico QC`}
+      seoDescription={excerpt}
+      seoImage={mainImage}
+    >
+      {/* 1. Navegación Breadcrumb + Cabecera del Artículo */}
       <header className="bg-light-surface pt-section-sm pb-gutter-xl border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-lg">
           <nav
             aria-label="Ruta de navegación"
             className="flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant"
           >
-            <Link to={ROUTES.home} className="hover:text-light-primary transition-colors duration-state-change">
+            <Link
+              to={ROUTES.home}
+              className="hover:text-light-primary transition-colors duration-state-change"
+            >
               Inicio
             </Link>
             <span aria-hidden="true">/</span>
-            <Link to={ROUTES.blog} className="hover:text-light-primary transition-colors duration-state-change">
+            <Link
+              to={ROUTES.blog}
+              className="hover:text-light-primary transition-colors duration-state-change"
+            >
               Blog
             </Link>
             <span aria-hidden="true">/</span>
-            <span className="text-light-secondary uppercase">{currentArticle.topicLabel}</span>
+            <span className="text-light-secondary uppercase">{topicLabel}</span>
           </nav>
 
           <div className="flex flex-col gap-gutter-md">
             <div className="flex flex-wrap items-center gap-gutter-md">
               <span className="font-mono text-mono-sm text-light-secondary uppercase">
-                {currentArticle.topicLabel}
+                {topicLabel}
               </span>
               <span className="font-mono text-mono-sm text-light-on-surface-variant uppercase">
-                · Artículo de muestra editorial
+                · {dateLabel}
               </span>
             </div>
 
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance max-w-4xl">
-              {currentArticle.title}
+              {title}
             </h1>
 
-            <p className="font-body text-body-lg text-light-on-surface-variant max-w-3xl text-pretty">
-              {currentArticle.excerpt}
-            </p>
+            {excerpt && (
+              <p className="font-body text-body-lg text-light-on-surface-variant max-w-3xl text-pretty">
+                {excerpt}
+              </p>
+            )}
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
             <div className="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs">
-              <span className="font-title text-title-md text-light-on-surface">
-                Equipo Editorial · Topografía &amp; Arquitectura QC
-              </span>
-              <span className="font-mono text-mono-sm text-light-on-surface-variant uppercase">
-                Contenido de muestra
-              </span>
+              <span className="font-title text-title-md text-light-on-surface">{autor}</span>
               <span className="font-mono text-mono-sm text-light-primary tabular-nums">
-                {currentArticle.readTime}
+                {readTime}
               </span>
             </div>
 
@@ -86,7 +424,7 @@ export function BlogArticleDetailPage() {
                 <span>{copied ? 'Enlace copiado' : 'Copiar enlace'}</span>
               </button>
               <a
-                href={`mailto:?subject=${encodeURIComponent(currentArticle.title)}`}
+                href={`mailto:?subject=${encodeURIComponent(title)}`}
                 aria-label="Compartir por correo"
                 className="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors duration-state-change"
               >
@@ -99,261 +437,178 @@ export function BlogArticleDetailPage() {
         </div>
       </header>
 
-      {/* 3. Fotografía Principal de Portada */}
+      {/* 2. Fotografía Principal de Portada */}
       <section className="bg-light-surface pt-gutter-xl pb-section-sm">
         <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
           <figure className="flex flex-col gap-gutter-sm">
             <div className="aspect-[16/9] w-full overflow-hidden rounded-sm bg-light-surface-container-low border border-light-outline-variant">
-              <img
-                src={currentArticle.image}
-                alt={currentArticle.imageAlt}
-                className="w-full h-full object-cover"
-              />
+              <img src={mainImage} alt={imageAlt} className="w-full h-full object-cover" />
             </div>
             <figcaption className="flex flex-wrap items-center justify-between gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant border-b border-light-outline-variant pb-gutter-sm">
-              <span>FIG. 01 — RECONOCIMIENTO Y MEDICIÓN EN CAMPO PREVIO AL DISEÑO</span>
-              <span>CATEGORÍA: {currentArticle.topicLabel.toUpperCase()}</span>
+              <span>FIG. 01 — {imageAlt.toUpperCase()}</span>
+              <span>CATEGORÍA: {topicLabel.toUpperCase()}</span>
             </figcaption>
           </figure>
         </div>
       </section>
 
-      {/* 4. Contenido del Artículo + 5. Tabla de Contenido */}
-      <section data-reveal className="bg-light-surface pb-section-lg">
+      {/* 3. Contenido del Artículo + Barra Lateral */}
+      <section className="bg-light-surface pb-section-lg">
         <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
           <aside className="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-gutter-lg border-t-2 lg:border-t-0 lg:border-r border-light-outline-variant pt-gutter-lg lg:pt-0 lg:pr-gutter-xl">
-            <nav aria-label="Tabla de contenido" className="flex flex-col gap-gutter-sm">
-              <span className="font-mono text-mono-sm text-light-secondary uppercase">
-                Contenido del artículo
-              </span>
-              <ol className="flex flex-col gap-gutter-sm border-l border-light-outline-variant pl-gutter-md">
-                <li>
-                  <a
-                    href="#que-es"
-                    className="font-body text-body-sm text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
-                  >
-                    01. Qué es un levantamiento topográfico
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#informacion-campo"
-                    className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  >
-                    02. Qué información reúne en campo
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#para-que-sirve"
-                    className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  >
-                    03. Para qué sirve antes de construir
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#entregables"
-                    className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  >
-                    04. Entregables habituales
-                  </a>
-                </li>
-              </ol>
-            </nav>
+            {tocItems.length > 0 && (
+              <nav aria-label="Tabla de contenido" className="flex flex-col gap-gutter-sm">
+                <span className="font-mono text-mono-sm text-light-secondary uppercase">
+                  Contenido del artículo
+                </span>
+                <ol className="flex flex-col gap-gutter-sm border-l border-light-outline-variant pl-gutter-md">
+                  {tocItems.map((item, idx) => (
+                    <li key={item.id}>
+                      <a
+                        href={`#${item.id}`}
+                        className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+                      >
+                        {String(idx + 1).padStart(2, '0')}. {item.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
 
-            <div className="flex flex-col gap-gutter-xs pt-gutter-md border-t border-light-outline-variant">
+            <div
+              className={`flex flex-col gap-gutter-xs ${
+                tocItems.length > 0 ? 'pt-gutter-md border-t border-light-outline-variant' : ''
+              }`}
+            >
               <span className="font-mono text-mono-sm text-light-primary uppercase">
                 Resumen de referencia
               </span>
               <div className="flex justify-between font-mono text-mono-sm text-light-on-surface-variant py-gutter-xs border-b border-light-outline-variant/60">
-                <span>DISCIPLINA</span>
-                <span className="text-light-on-surface uppercase">
-                  {currentArticle.topicLabel}
-                </span>
+                <span>CATEGORÍA</span>
+                <span className="text-light-on-surface uppercase">{topicLabel}</span>
               </div>
               <div className="flex justify-between font-mono text-mono-sm text-light-on-surface-variant py-gutter-xs border-b border-light-outline-variant/60">
                 <span>ALCANCE</span>
-                <span className="text-light-on-surface">PLANIMETRÍA Y ALTIMETRÍA</span>
+                <span className="text-light-on-surface">CAMPO Y GABINETE</span>
               </div>
               <div className="flex justify-between font-mono text-mono-sm text-light-on-surface-variant py-gutter-xs">
-                <span>USO PRINCIPAL</span>
-                <span className="text-light-on-surface">PROYECTO Y OBRA</span>
+                <span>LECTURA</span>
+                <span className="text-light-on-surface">{readTime}</span>
               </div>
             </div>
           </aside>
 
           <article className="lg:col-span-8 max-w-prose flex flex-col gap-gutter-xl">
-            <section data-reveal id="que-es" className="flex flex-col gap-gutter-md scroll-mt-24">
-              <p className="font-body text-body-lg text-light-on-surface leading-relaxed text-pretty">
-                Un levantamiento topográfico es el estudio técnico que permite conocer con claridad la
-                forma real de un terreno, sus límites físicos y las variaciones de altura que
-                presenta su superficie.
-              </p>
-              <p className="font-body text-body-md text-light-on-surface-variant leading-relaxed text-pretty">
-                Antes de dibujar una propuesta arquitectónica o iniciar excavaciones en obra, este
-                estudio traduce las condiciones reales del predio a planos y modelos digitales que
-                sirven como base común para propietarios, proyectistas y constructores.
-              </p>
-            </section>
+            {hasCmsContent ? (
+              <div className="flex flex-col gap-gutter-md">
+                {groupedBlocks.map((entry, groupIdx) => {
+                  if (entry.kind === 'list') {
+                    const ListTag = entry.listType === 'number' ? 'ol' : 'ul';
+                    const listClass =
+                      entry.listType === 'number'
+                        ? 'list-decimal pl-6 flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant leading-relaxed'
+                        : 'list-disc pl-6 flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant leading-relaxed';
 
-            <section
-              data-reveal
-              id="informacion-campo"
-              className="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant scroll-mt-24"
-            >
-              <span className="font-mono text-mono-sm text-light-secondary uppercase">
-                02 · Componentes del estudio
-              </span>
-              <h2 className="font-display text-headline-lg text-light-on-surface text-balance">
-                Qué información reúne en campo
-              </h2>
+                    return (
+                      <ListTag key={`list-${groupIdx}`} className={listClass}>
+                        {entry.items.map(({ block, idx }) => {
+                          const itemKey = block._key ?? `li-${idx}`;
+                          return (
+                            <li key={itemKey} className="text-pretty">
+                              {renderSpans(block, itemKey)}
+                            </li>
+                          );
+                        })}
+                      </ListTag>
+                    );
+                  }
 
-              <p className="font-body text-body-md text-light-on-surface-variant leading-relaxed text-pretty">
-                Durante el trabajo de campo se registran tanto la ubicación horizontal de los
-                elementos existentes como sus niveles de elevación. De esta manera se documentan
-                colindancias, vialidades de acceso, construcciones vecinas, árboles, postes,
-                registros y accidentes naturales del terreno.
-              </p>
+                  const { block, idx } = entry;
+                  const key = block._key ?? `block-${idx}`;
 
-              <h3 className="font-headline text-headline-md text-light-on-surface pt-gutter-xs">
-                Planimetría y altimetría en un mismo plano
-              </h3>
-              <p className="font-body text-body-md text-light-on-surface-variant leading-relaxed text-pretty">
-                Mientras la planimetría representa el predio visto desde arriba con sus linderos y
-                geometría en planta, la altimetría incorpora curvas de nivel y elevaciones para
-                entender hacia dónde escurre el agua y qué desniveles deberá resolver el proyecto.
-              </p>
+                  if (block._type === 'image' && block.asset) {
+                    const blockAlt = block.alt ?? block.caption ?? title;
+                    return (
+                      <figure key={key} className="my-gutter-md flex flex-col gap-gutter-sm">
+                        <div className="aspect-[16/10] w-full overflow-hidden rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+                          <img
+                            src={urlFor.image(block.asset).width(1200).url()}
+                            alt={blockAlt}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        {block.caption && (
+                          <figcaption className="font-mono text-mono-sm text-light-on-surface-variant">
+                            {block.caption}
+                          </figcaption>
+                        )}
+                      </figure>
+                    );
+                  }
 
-              <figure className="my-gutter-md flex flex-col gap-gutter-sm">
-                <div className="rounded-sm border border-light-outline-variant bg-light-surface-container-low p-gutter-lg">
-                  <svg
-                    viewBox="0 0 680 220"
-                    className="w-full h-auto"
-                    role="img"
-                    aria-label="Esquema conceptual que relaciona la vista en planta planimétrica y el perfil altimétrico del terreno"
-                  >
-                    <line x1="40" y1="50" x2="640" y2="50" stroke="#BFC8C6" strokeWidth="0.75" strokeDasharray="4 4" />
-                    <line x1="40" y1="110" x2="640" y2="110" stroke="#BFC8C6" strokeWidth="0.75" strokeDasharray="4 4" />
-                    <line x1="40" y1="170" x2="640" y2="170" stroke="#BFC8C6" strokeWidth="0.75" strokeDasharray="4 4" />
-                    <rect x="60" y="45" width="210" height="120" fill="#FFFFFF" stroke="#162B49" strokeWidth="2" />
-                    <line x1="60" y1="85" x2="270" y2="85" stroke="#BFC8C6" strokeWidth="1" />
-                    <line x1="165" y1="45" x2="165" y2="165" stroke="#BFC8C6" strokeWidth="1" />
-                    <circle cx="60" cy="45" r="4" fill="#785930" />
-                    <circle cx="270" cy="45" r="4" fill="#785930" />
-                    <circle cx="270" cy="165" r="4" fill="#785930" />
-                    <circle cx="60" cy="165" r="4" fill="#785930" />
-                    <path d="M 350 165 Q 430 155 495 115 T 625 65" fill="none" stroke="#162B49" strokeWidth="2.5" />
-                    <line x1="350" y1="165" x2="625" y2="165" stroke="#707977" strokeWidth="1" strokeDasharray="3 3" />
-                    <circle cx="495" cy="115" r="4" fill="#785930" />
-                    <text x="60" y="32" fill="#162B49" fontFamily="Spline Sans Mono, monospace" fontSize="10">
-                      PLANIMETRÍA · LINDEROS Y EJES
-                    </text>
-                    <text x="350" y="32" fill="#162B49" fontFamily="Spline Sans Mono, monospace" fontSize="10">
-                      ALTIMETRÍA · CURVAS Y NIVELES
-                    </text>
-                    <text x="60" y="190" fill="#404947" fontFamily="Spline Sans Mono, monospace" fontSize="10">
-                      VÉRTICES DE COLINDANCIA
-                    </text>
-                    <text x="350" y="190" fill="#404947" fontFamily="Spline Sans Mono, monospace" fontSize="10">
-                      PENDIENTE NATURAL DEL TERRENO
-                    </text>
-                  </svg>
-                </div>
-                <figcaption className="font-mono text-mono-sm text-light-on-surface-variant">
-                  FIG. 02 — RELACIÓN CONCEPTUAL ENTRE PLANIMETRÍA (PLANTA) Y ALTIMETRÍA (ELEVACIONES)
-                </figcaption>
-              </figure>
-            </section>
+                  if (block._type !== 'block') return null;
 
-            <section
-              data-reveal
-              id="para-que-sirve"
-              className="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant scroll-mt-24"
-            >
-              <span className="font-mono text-mono-sm text-light-secondary uppercase">
-                03 · Utilidad en proyecto y obra
-              </span>
-              <h2 className="font-display text-headline-lg text-light-on-surface text-balance">
-                Para qué sirve antes de proyectar y construir
-              </h2>
+                  const plainText = (block.children ?? []).map((c) => c.text ?? '').join('');
+                  if (!plainText.trim()) return null;
 
-              <p className="font-body text-body-md text-light-on-surface-variant leading-relaxed text-pretty">
-                Contar con un levantamiento topográfico al inicio evita diseñar sobre suposiciones.
-                Permite definir niveles de desplante, ubicar accesos vehiculares y peatonales,
-                calcular plataformas de corte o relleno y verificar que el proyecto respete los
-                límites reales del predio.
-              </p>
+                  if (block.style === 'h2') {
+                    return (
+                      <h2
+                        key={key}
+                        id={blockHeadingIds.get(idx)}
+                        className="font-display text-headline-lg text-light-on-surface text-balance pt-gutter-md border-t border-light-outline-variant scroll-mt-24"
+                      >
+                        {renderSpans(block, key)}
+                      </h2>
+                    );
+                  }
 
-              <figure className="my-gutter-sm flex flex-col gap-gutter-sm">
-                <div className="aspect-[16/10] w-full overflow-hidden rounded-sm bg-light-surface-container-low border border-light-outline-variant">
-                  <img
-                    src={STITCH_IMAGES.architectureStudio}
-                    alt="Planos topográficos integrados en la etapa de diseño arquitectónico"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <figcaption className="font-mono text-mono-sm text-light-on-surface-variant">
-                  FIG. 03 — USO DEL PLANO TOPOGRÁFICO COMO BASE PARA EL DISEÑO ARQUITECTÓNICO
-                </figcaption>
-              </figure>
-            </section>
+                  if (block.style === 'h3') {
+                    return (
+                      <h3
+                        key={key}
+                        className="font-headline text-headline-md text-light-on-surface pt-gutter-xs"
+                      >
+                        {renderSpans(block, key)}
+                      </h3>
+                    );
+                  }
 
-            <section
-              data-reveal
-              id="entregables"
-              className="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant scroll-mt-24"
-            >
-              <span className="font-mono text-mono-sm text-light-secondary uppercase">
-                04 · Documentación de salida
-              </span>
-              <h2 className="font-display text-headline-lg text-light-on-surface text-balance">
-                Entregables habituales de referencia
-              </h2>
+                  if (block.style === 'blockquote') {
+                    return (
+                      <blockquote
+                        key={key}
+                        className="border-l-2 border-light-secondary pl-gutter-lg font-body text-body-lg text-light-on-surface italic"
+                      >
+                        {renderSpans(block, key)}
+                      </blockquote>
+                    );
+                  }
 
-              <div className="overflow-x-auto border border-light-outline-variant rounded-sm">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="bg-light-surface-container-low border-b border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant uppercase">
-                      <th className="py-gutter-sm px-gutter-md">Elemento</th>
-                      <th className="py-gutter-sm px-gutter-md">Qué aporta al proyecto</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-light-outline-variant font-body text-body-sm text-light-on-surface">
-                    <tr>
-                      <td className="py-gutter-sm px-gutter-md font-medium">Plano topográfico</td>
-                      <td className="py-gutter-sm px-gutter-md text-light-on-surface-variant">
-                        Representación gráfica de linderos, colindancias, infraestructura existente y
-                        curvas de nivel.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="py-gutter-sm px-gutter-md font-medium">
-                        Cuadro de construcción y coordenadas
-                      </td>
-                      <td className="py-gutter-sm px-gutter-md text-light-on-surface-variant">
-                        Referencia ordenada de vértices, rumbos y distancias para trámites y
-                        replanteo en sitio.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="py-gutter-sm px-gutter-md font-medium">
-                        Modelo digital de terreno
-                      </td>
-                      <td className="py-gutter-sm px-gutter-md text-light-on-surface-variant">
-                        Superficie tridimensional útil para diseño arquitectónico, plataformas y
-                        análisis de pendientes.
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+                  return (
+                    <p
+                      key={key}
+                      className="font-body text-body-md text-light-on-surface-variant leading-relaxed text-pretty"
+                    >
+                      {renderSpans(block, key)}
+                    </p>
+                  );
+                })}
               </div>
-            </section>
+            ) : (
+              <div className="rounded-sm border border-light-outline-variant bg-light-surface-container-low p-gutter-xl flex flex-col gap-gutter-sm">
+                <span className="font-mono text-mono-sm text-light-secondary uppercase">
+                  Contenido en edición
+                </span>
+                <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Este artículo ya está publicado en Sanity, pero todavía no tiene bloques en el
+                  campo <code>contenido</code>.
+                </p>
+              </div>
+            )}
 
-            <section
-              data-reveal
-              className="mt-gutter-md pt-gutter-xl border-t-2 border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg"
-            >
+            <section className="mt-gutter-md pt-gutter-xl border-t-2 border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
               <div className="flex flex-col gap-gutter-xs">
                 <span className="font-mono text-mono-sm text-light-secondary uppercase">
                   Sobre esta publicación
@@ -362,8 +617,8 @@ export function BlogArticleDetailPage() {
                   Topografía &amp; Arquitectura QC
                 </h3>
                 <p className="font-body text-body-sm text-light-on-surface-variant max-w-lg text-pretty">
-                  Contenido editorial de muestra orientado a explicar criterios técnicos de
-                  topografía, arquitectura y construcción para proyectos en México.
+                  Criterios técnicos de topografía, arquitectura y construcción para proyectos en
+                  México.
                 </p>
               </div>
               <Link
@@ -377,51 +632,53 @@ export function BlogArticleDetailPage() {
         </div>
       </section>
 
-      {/* 6. Artículos Relacionados */}
-      <section data-reveal className="bg-light-surface-container-low border-t border-light-outline-variant py-section-md">
-        <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
-          <div className="flex flex-wrap items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
-            <h2 className="font-display text-headline-lg text-light-on-surface">
-              Artículos relacionados
-            </h2>
-            <Link
-              to={ROUTES.blog}
-              className="shrink-0 whitespace-nowrap font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change"
-            >
-              <span>Ver todo el blog →</span>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
-            {related.map((item) => (
+      {/* 4. Artículos Relacionados */}
+      {related.length > 0 && (
+        <section className="bg-light-surface-container-low border-t border-light-outline-variant py-section-md">
+          <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+            <div className="flex flex-wrap items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+              <h2 className="font-display text-headline-lg text-light-on-surface">
+                Artículos relacionados
+              </h2>
               <Link
-                key={item.slug}
-                to={ROUTES.blogArticle(item.slug)}
-                className="group flex flex-col gap-gutter-md"
+                to={ROUTES.blog}
+                className="shrink-0 whitespace-nowrap font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change"
               >
-                <div className="aspect-[16/10] w-full overflow-hidden rounded-sm bg-light-surface-container-lowest">
-                  <img
-                    src={item.image}
-                    alt={item.imageAlt}
-                    className="w-full h-full object-cover editorial-img"
-                  />
-                </div>
-                <div className="flex flex-col gap-gutter-xs">
-                  <span className="font-mono text-mono-sm text-light-primary uppercase">
-                    {item.topicLabel} · Muestra
-                  </span>
-                  <h3 className="font-headline text-headline-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change text-balance">
-                    {item.title}
-                  </h3>
-                </div>
+                <span>Ver todo el blog →</span>
               </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+            </div>
 
-      {/* 9. CTA de Contacto */}
-      <section data-reveal className="bg-light-primary text-light-on-primary py-section-md">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+              {related.map((item) => (
+                <Link
+                  key={item.slug}
+                  to={ROUTES.blogArticle(item.slug)}
+                  className="group flex flex-col gap-gutter-md"
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded-sm bg-light-surface-container-lowest">
+                    <img
+                      src={item.image}
+                      alt={item.imageAlt}
+                      className="w-full h-full object-cover editorial-img"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-gutter-xs">
+                    <span className="font-mono text-mono-sm text-light-primary uppercase">
+                      {item.topicLabel}
+                    </span>
+                    <h3 className="font-headline text-headline-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change text-balance">
+                      {item.title}
+                    </h3>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 5. CTA de Contacto */}
+      <section className="bg-light-primary text-light-on-primary py-section-md">
         <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
           <div className="flex flex-col gap-gutter-xs max-w-2xl">
             <span className="font-mono text-mono-sm text-light-secondary-container uppercase">
@@ -449,3 +706,5 @@ export function BlogArticleDetailPage() {
     </Layout>
   );
 }
+
+export default BlogArticleDetailPage;

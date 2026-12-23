@@ -1,10 +1,41 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
+import { STITCH_IMAGES } from '../data/assets';
 import { ROUTES } from '../data/navigation';
-import { PORTFOLIO_PROJECTS, ProjectCategory } from '../data/projects';
+import { sanityClient, urlFor } from '../lib/sanity';
+import type { SanitySeoData } from '../hooks/useSeo';
+
+export type ProjectCategory = 'commercial' | 'residential' | 'surveying';
 
 type FilterValue = 'all' | ProjectCategory;
+
+interface ProyectosPageCMS {
+  headerTag?: string;
+  headerTitulo?: string;
+  headerDescripcion?: string;
+  seo?: SanitySeoData;
+}
+
+interface ProyectoCMS {
+  _id: string;
+  title: string;
+  slug: { current: string };
+  number?: string;
+  orden?: number;
+  category: ProjectCategory;
+  layoutStyle?: 'card' | 'hero-top' | 'hero-bottom';
+  categoryLabel?: string;
+  metricsLabel?: string;
+  badgeText?: string;
+  coordinatesBadge?: string;
+  subtitle?: string;
+  description: string;
+  image?: any;
+  imageAlt?: string;
+  tieneFichaCompleta?: boolean;
+  viewerProjectParam?: string;
+}
 
 const FILTERS: { id: FilterValue; label: string }[] = [
   { id: 'all', label: 'Todos los proyectos' },
@@ -13,16 +44,70 @@ const FILTERS: { id: FilterValue; label: string }[] = [
   { id: 'surveying', label: 'Solo Topografía' },
 ];
 
+const PROYECTOS_QUERY = `*[_type == "proyecto"] | order(orden asc, number asc)`;
+const PROYECTOS_PAGE_QUERY = `*[_type == "proyectosPage"][0]`;
+
 export function ProjectsPortfolioPage() {
   const [filter, setFilter] = useState<FilterValue>('all');
+  const [cmsProjects, setCmsProjects] = useState<ProyectoCMS[]>([]);
+  const [pageCms, setPageCms] = useState<ProyectosPageCMS | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([
+      sanityClient.fetch<ProyectoCMS[]>(PROYECTOS_QUERY),
+      sanityClient.fetch<ProyectosPageCMS | null>(PROYECTOS_PAGE_QUERY),
+    ])
+      .then(([projectsData, pageData]) => {
+        if (!cancelled) {
+          if (projectsData) setCmsProjects(projectsData);
+          if (pageData) setPageCms(pageData);
+        }
+      })
+      .catch((err) => console.error('Error cargando proyectos desde Sanity:', err));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const normalizedCms = cmsProjects.map((p) => ({
+    id: p.slug?.current || p._id,
+    slug: p.slug?.current || p._id,
+    number: p.number ?? '00',
+    category: p.category,
+    layoutStyle: p.layoutStyle ?? 'card',
+    categoryLabel: p.categoryLabel ?? '',
+    metricsLabel: p.metricsLabel ?? '',
+    badgeText: p.badgeText ?? p.title,
+    coordinatesBadge: p.coordinatesBadge,
+    title: p.title,
+    subtitle: p.subtitle ?? '',
+    description: p.description,
+    image: p.image
+      ? urlFor.image(p.image).width(1400).url()
+      : p.category === 'residential'
+        ? STITCH_IMAGES.vistaVerde
+        : p.category === 'surveying'
+          ? STITCH_IMAGES.surveyingField
+          : STITCH_IMAGES.meridianCampus,
+    imageAlt: p.imageAlt ?? p.title,
+    tieneFichaCompleta: p.tieneFichaCompleta ?? true,
+    viewerProjectParam: p.viewerProjectParam,
+  }));
+
+  const allProjects = normalizedCms;
 
   const visibleProjects =
     filter === 'all'
-      ? PORTFOLIO_PROJECTS
-      : PORTFOLIO_PROJECTS.filter((p) => p.category === filter);
+      ? allProjects
+      : allProjects.filter((p) => p.category === filter);
 
   return (
-    <Layout>
+    <Layout
+      seo={pageCms?.seo}
+      seoTitle="Proyectos — Topografía & Arquitectura QC"
+      seoDescription={pageCms?.headerDescripcion}
+    >
       {/* Page Header & Category Tabs */}
       <section className="relative overflow-hidden bg-light-surface border-b border-light-outline-variant pt-section-md pb-gutter-xl">
         <svg
@@ -38,14 +123,14 @@ export function ProjectsPortfolioPage() {
 
         <div className="relative max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-lg">
           <span className="font-mono text-mono-sm text-light-secondary uppercase">
-            Obra Seleccionada · Más de 200 Proyectos
+            {pageCms?.headerTag ?? 'Obra Seleccionada · Más de 200 Proyectos'}
           </span>
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance max-w-3xl">
-            Portafolio de proyectos y casos de campo
+            {pageCms?.headerTitulo ?? 'Portafolio de proyectos y casos de campo'}
           </h1>
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-            Explore proyectos recientes de infraestructura comercial, logística industrial y
-            arquitectura residencial desarrollados por nuestro equipo de topografía y diseño.
+            {pageCms?.headerDescripcion ??
+              'Explore proyectos recientes de infraestructura comercial, logística industrial y arquitectura residencial desarrollados por nuestro equipo de topografía y diseño.'}
           </p>
 
           <div
@@ -82,8 +167,32 @@ export function ProjectsPortfolioPage() {
         className="relative overflow-hidden bg-light-surface-container-low py-section-md bg-[radial-gradient(ellipse_at_top_right,rgba(14,77,72,0.09),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(184,86,26,0.08),transparent_55%)]"
       >
         <div className="relative max-w-7xl mx-auto px-gutter-lg md:px-page-margin grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl gap-y-section-md items-stretch">
+          {visibleProjects.length === 0 && (
+            <div className="md:col-span-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+              <span className="font-mono text-mono-sm text-light-secondary uppercase">
+                Portafolio en actualización
+              </span>
+              <h2 className="font-headline text-headline-md text-light-on-surface">
+                Aún no hay proyectos publicados en esta categoría
+              </h2>
+              <p className="font-body text-body-md text-light-on-surface-variant max-w-xl">
+                Los casos reales de obra y levantamientos se publican desde Sanity Studio.
+                Mientras tanto, contáctanos para conocer referencias acordes a tu proyecto.
+              </p>
+              <Link
+                to={ROUTES.quote}
+                className="mt-gutter-xs inline-flex items-center gap-gutter-sm rounded bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg hover:bg-light-secondary transition-colors"
+              >
+                <span>Solicitar cotización</span>
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  arrow_forward
+                </span>
+              </Link>
+            </div>
+          )}
+
           {visibleProjects.map((project) => {
-            if (project.id === 'meridian') {
+            if (project.layoutStyle === 'hero-top') {
               return (
                 <article
                   key={project.id}
@@ -127,31 +236,35 @@ export function ProjectsPortfolioPage() {
                       {project.description}
                     </p>
                     <div className="pt-gutter-sm flex flex-wrap items-center gap-gutter-lg">
-                      <Link
-                        to={ROUTES.projectDetail('meridian')}
-                        className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-tertiary transition-colors duration-state-change"
-                      >
-                        <span>Ver caso completo</span>
-                        <span className="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">
-                          arrow_forward
-                        </span>
-                      </Link>
-                      <Link
-                        to={`${ROUTES.viewer3d}?project=meridian`}
-                        className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:text-light-secondary transition-colors duration-state-change"
-                      >
-                        <span>Modelo 3D</span>
-                        <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                          view_in_ar
-                        </span>
-                      </Link>
+                      {project.tieneFichaCompleta && (
+                        <Link
+                          to={ROUTES.projectDetail(project.slug)}
+                          className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-tertiary transition-colors duration-state-change"
+                        >
+                          <span>Ver caso completo</span>
+                          <span className="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">
+                            arrow_forward
+                          </span>
+                        </Link>
+                      )}
+                      {project.viewerProjectParam && (
+                        <Link
+                          to={`${ROUTES.viewer3d}?project=${project.viewerProjectParam}`}
+                          className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:text-light-secondary transition-colors duration-state-change"
+                        >
+                          <span>Modelo 3D</span>
+                          <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                            view_in_ar
+                          </span>
+                        </Link>
+                      )}
                     </div>
                   </div>
                 </article>
               );
             }
 
-            if (project.id === 'alameda') {
+            if (project.layoutStyle === 'hero-bottom') {
               return (
                 <article
                   key={project.id}
@@ -179,16 +292,28 @@ export function ProjectsPortfolioPage() {
                     <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
                       {project.description}
                     </p>
-                    <div className="pt-gutter-sm">
-                      <Link
-                        to={ROUTES.quote}
-                        className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-tertiary transition-colors duration-state-change"
-                      >
-                        <span>Solicitar alcance similar</span>
-                        <span className="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">
-                          arrow_forward
-                        </span>
-                      </Link>
+                    <div className="pt-gutter-sm flex flex-wrap items-center gap-gutter-lg">
+                      {project.tieneFichaCompleta ? (
+                        <Link
+                          to={ROUTES.projectDetail(project.slug)}
+                          className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-tertiary transition-colors duration-state-change"
+                        >
+                          <span>Ver caso completo</span>
+                          <span className="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">
+                            arrow_forward
+                          </span>
+                        </Link>
+                      ) : (
+                        <Link
+                          to={ROUTES.quote}
+                          className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-tertiary transition-colors duration-state-change"
+                        >
+                          <span>Solicitar alcance similar</span>
+                          <span className="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">
+                            arrow_forward
+                          </span>
+                        </Link>
+                      )}
                     </div>
                   </div>
                   <div className="lg:col-span-7 order-1 lg:order-2 relative aspect-[16/9] w-full bg-light-surface-container-lowest overflow-hidden rounded-sm">
@@ -209,14 +334,10 @@ export function ProjectsPortfolioPage() {
               <article
                 key={project.id}
                 id={project.slug}
-                className={`project-card group h-full flex flex-col gap-gutter-md scroll-mt-24 ${
-                  project.id === 'sierra-norte' && filter === 'all' ? 'md:pt-gutter-xl' : ''
-                }`}
+                className="project-card group h-full flex flex-col gap-gutter-md scroll-mt-24"
               >
                 <div
-                  className={`relative ${
-                    project.id === 'vista-verde' ? 'aspect-[4/3]' : 'aspect-[16/10]'
-                  } w-full bg-light-surface-container-lowest overflow-hidden rounded-sm`}
+                  className="relative aspect-[16/10] w-full bg-light-surface-container-lowest overflow-hidden rounded-sm"
                 >
                   <img
                     src={project.image}
@@ -256,7 +377,18 @@ export function ProjectsPortfolioPage() {
                   <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
                     {project.description}
                   </p>
-                  <div className="mt-auto pt-gutter-sm">
+                  <div className="mt-auto pt-gutter-sm flex flex-wrap items-center gap-gutter-lg">
+                    {project.tieneFichaCompleta && (
+                      <Link
+                        to={ROUTES.projectDetail(project.slug)}
+                        className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-tertiary transition-colors duration-state-change"
+                      >
+                        <span>Ver caso completo</span>
+                        <span className="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">
+                          arrow_forward
+                        </span>
+                      </Link>
+                    )}
                     {project.viewerProjectParam ? (
                       <Link
                         to={`${ROUTES.viewer3d}?project=${project.viewerProjectParam}`}
@@ -268,15 +400,17 @@ export function ProjectsPortfolioPage() {
                         </span>
                       </Link>
                     ) : (
-                      <Link
-                        to={ROUTES.quote}
-                        className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-tertiary transition-colors duration-state-change"
-                      >
-                        <span>Solicitar alcance similar</span>
-                        <span className="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">
-                          arrow_forward
-                        </span>
-                      </Link>
+                      !project.tieneFichaCompleta && (
+                        <Link
+                          to={ROUTES.quote}
+                          className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-tertiary transition-colors duration-state-change"
+                        >
+                          <span>Solicitar alcance similar</span>
+                          <span className="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">
+                            arrow_forward
+                          </span>
+                        </Link>
+                      )
                     )}
                   </div>
                 </div>

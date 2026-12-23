@@ -1,10 +1,11 @@
 import { Link, useLocation } from 'react-router-dom';
-import { LOGO_URL } from '../data/assets';
 import { ROUTES } from '../data/navigation';
+import { useSiteSettings } from '../hooks/useSiteSettings';
 
 export function Footer() {
   const location = useLocation();
   const path = location.pathname;
+  const { logoUrl, logoAlt, copyright, socialLinks } = useSiteSettings();
 
   const linkClass = (active: boolean) =>
     active
@@ -16,8 +17,8 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
         <Link to={ROUTES.home} className="flex items-center gap-gutter-md shrink-0">
           <img
-            src={LOGO_URL}
-            alt="Topografía & Arquitectura QC"
+            src={logoUrl}
+            alt={logoAlt}
             className="h-9 w-auto object-contain"
           />
         </Link>
@@ -27,7 +28,7 @@ export function Footer() {
           </Link>
           <Link
             to={ROUTES.services}
-            className={linkClass(path.startsWith('/servicios') || path.startsWith('/disciplinas'))}
+            className={linkClass(path.startsWith('/servicios'))}
           >
             Servicios
           </Link>
@@ -49,8 +50,19 @@ export function Footer() {
           <Link to={ROUTES.terms} className={linkClass(path === ROUTES.terms)}>
             Términos y Condiciones
           </Link>
+          {socialLinks.map((social) => (
+            <a
+              key={social.url}
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-mono-sm uppercase text-light-primary hover:text-light-secondary transition-colors"
+            >
+              {social.plataforma}
+            </a>
+          ))}
           <span className="font-mono text-mono-sm text-light-on-surface-variant">
-            © 2026 TOPOGRAFÍA &amp; ARQUITECTURA QC
+            {copyright}
           </span>
         </div>
       </div>

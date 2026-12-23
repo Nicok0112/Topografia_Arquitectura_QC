@@ -1,6 +1,7 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
+import { SanitySeoData, useSeo } from '../hooks/useSeo';
 import { CookieBanner } from './CookieBanner';
 import { FloatingQuoteCue } from './FloatingQuoteCue';
 import { Footer } from './Footer';
@@ -9,15 +10,32 @@ import { Navbar } from './Navbar';
 interface LayoutProps {
   children: ReactNode;
   hideFloatingCue?: boolean;
+  seo?: SanitySeoData;
+  seoTitle?: string;
+  seoDescription?: string;
+  seoImage?: string;
 }
 
-export function Layout({ children, hideFloatingCue = false }: LayoutProps) {
+export function Layout({
+  children,
+  hideFloatingCue = false,
+  seo,
+  seoTitle,
+  seoDescription,
+  seoImage,
+}: LayoutProps) {
   const location = useLocation();
   const [progressPercent, setProgressPercent] = useState(0);
   const [hasShadow, setHasShadow] = useState(false);
   const [showFloatingCue, setShowFloatingCue] = useState(false);
 
   useRevealOnScroll(location.pathname);
+  useSeo({
+    seo,
+    fallbackTitle: seoTitle,
+    fallbackDescription: seoDescription,
+    fallbackImage: seoImage,
+  });
 
   // Scroll to hash or top on navigation
   useEffect(() => {
