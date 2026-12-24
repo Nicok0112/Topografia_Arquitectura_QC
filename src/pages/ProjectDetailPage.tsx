@@ -196,26 +196,29 @@ function WhatsAppIcon({ className = 'w-5 h-5 shrink-0' }: { className?: string }
 function ProjectDetailSkeleton() {
   return (
     <Layout>
-      <section className="bg-light-surface border-b border-light-outline-variant pt-section-md pb-gutter-xl">
-        <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin animate-pulse flex flex-col gap-gutter-lg">
-          <div className="h-4 w-56 rounded bg-light-surface-container-low" />
-          <div className="flex flex-col gap-gutter-sm max-w-3xl">
-            <div className="h-4 w-36 rounded bg-light-surface-container-low" />
-            <div className="h-12 w-4/5 rounded bg-light-surface-container-low" />
-            <div className="h-6 w-2/3 rounded bg-light-surface-container-low" />
+      <section className="bg-light-primary text-light-on-primary py-section">
+        <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin animate-pulse flex flex-col gap-gutter-xl">
+          <div className="h-4 w-56 bg-light-on-primary/15" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div className="lg:col-span-5 flex flex-col gap-gutter-md">
+              <div className="h-4 w-36 bg-light-on-primary/15" />
+              <div className="h-12 w-4/5 bg-light-on-primary/15" />
+              <div className="h-6 w-2/3 bg-light-on-primary/15" />
+              <div className="h-12 w-56 bg-light-on-primary/15" />
+            </div>
+            <div className="lg:col-span-7 aspect-[16/10] w-full bg-light-on-primary/15" />
           </div>
-          <div className="aspect-[16/9] w-full rounded-lg bg-light-surface-container-low" />
         </div>
       </section>
-      <section className="bg-light-surface-container-low py-section-md">
+      <section className="bg-light-surface-variant/50 py-section">
         <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin animate-pulse grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-            <div className="h-56 rounded-lg bg-light-surface" />
-            <div className="h-56 rounded-lg bg-light-surface" />
-            <div className="h-56 rounded-lg bg-light-surface" />
-            <div className="h-56 rounded-lg bg-light-surface" />
+            <div className="h-56 bg-light-surface" />
+            <div className="h-56 bg-light-surface" />
+            <div className="h-56 bg-light-surface" />
+            <div className="h-56 bg-light-surface" />
           </div>
-          <div className="lg:col-span-5 h-72 rounded-lg bg-light-surface" />
+          <div className="lg:col-span-5 h-72 bg-light-surface" />
         </div>
       </section>
     </Layout>
@@ -295,17 +298,17 @@ export function ProjectDetailPage() {
   if (!cmsProject && !fallback) {
     return (
       <Layout>
-        <section className="bg-light-surface py-section-lg">
+        <section className="bg-light-surface py-section">
           <div className="max-w-3xl mx-auto px-gutter-lg text-center flex flex-col items-center gap-gutter-md">
-            <span className="font-mono text-mono-sm text-light-secondary uppercase">
+            <span className="font-mono text-xs text-light-secondary uppercase">
               404 · Proyecto no encontrado
             </span>
-            <h1 className="font-display text-display-md text-light-on-surface">
+            <h1 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
               No encontramos el proyecto solicitado
             </h1>
             <Link
               to={ROUTES.projects}
-              className="mt-gutter-sm inline-flex items-center gap-gutter-sm rounded bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg"
+              className="mt-gutter-sm inline-flex items-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg"
             >
               <span>Volver al portafolio</span>
             </Link>
@@ -407,125 +410,125 @@ export function ProjectDetailPage() {
       seoDescription={description}
       seoImage={mainImage}
     >
-      {/* 1. Encabezado del Proyecto */}
-      <section className="bg-light-surface border-b border-light-outline-variant pt-section-md pb-gutter-xl">
-        <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-lg">
+      <section className="relative overflow-hidden bg-light-primary text-light-on-primary">
+        <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section flex flex-col gap-gutter-xl">
           <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-gutter-xs font-mono text-mono-sm text-light-on-surface-variant"
+            aria-label="Ruta de navegación"
+            className="flex flex-wrap items-center gap-gutter-sm font-mono text-xs text-light-on-primary/70"
           >
-            <Link to={ROUTES.projects} className="hover:text-light-primary transition-colors">
+            <Link to={ROUTES.projects} className="hover:text-light-on-primary transition-colors">
               Portafolio
             </Link>
-            <span>/</span>
-            <span className="text-light-primary">{title}</span>
+            <span aria-hidden="true">/</span>
+            <span className="text-light-on-primary">{title}</span>
           </nav>
 
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
-            <div className="flex flex-col gap-gutter-sm max-w-3xl">
-              <span className="font-mono text-mono-sm text-light-secondary uppercase">
-                {categoryLabel}
-              </span>
-              <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-                {title}
-              </h1>
-              {subtitle && (
-                <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-                  {subtitle}
-                </p>
-              )}
-            </div>
-
-            <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-gutter-sm shrink-0">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-cta-sheen inline-flex items-center gap-gutter-sm rounded bg-light-secondary text-light-on-secondary hover:bg-light-tertiary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors"
-              >
-                <WhatsAppIcon />
-                <span>Cotizar un proyecto similar</span>
-              </a>
-              <Link
-                to={ROUTES.quote}
-                className="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors"
-              >
-                <span>¿Prefieres por correo? Cotizar aquí</span>
-                <span className="material-symbols-outlined text-base" aria-hidden="true">
-                  arrow_forward
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div className="flex flex-col gap-gutter-md">
+                <span className="font-mono text-xs text-light-on-primary/70 uppercase">
+                  {categoryLabel}
                 </span>
-              </Link>
-            </div>
-          </div>
+                <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">
+                  {title}
+                </h1>
+                {subtitle && (
+                  <p className="font-body text-body-lg leading-relaxed text-light-on-primary/80 text-pretty">
+                    {subtitle}
+                  </p>
+                )}
+              </div>
 
-          <button
-            type="button"
-            onClick={() =>
-              setLightbox({
-                items: [
-                  {
-                    url: mainImage,
-                    alt: cmsProject?.imageAlt ?? title,
-                    caption: subtitle ? `${title} — ${subtitle}` : title,
-                  },
-                ],
-                index: 0,
-              })
-            }
-            aria-label={`Ampliar imagen principal de ${title}`}
-            className="group relative aspect-[16/9] w-full rounded-lg overflow-hidden bg-light-surface-container-low border border-light-outline-variant shadow-sm cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
-          >
-            <img
-              src={mainImage}
-              alt={cmsProject?.imageAlt ?? title}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-            {coordinatesBadge && (
-              <span className="absolute top-gutter-md right-gutter-md glass-dark rounded px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-primary uppercase tabular-nums">
-                {coordinatesBadge}
-              </span>
-            )}
-            <span
-              className="material-symbols-outlined absolute bottom-4 right-4 rounded-full bg-white/90 text-light-primary p-1.5 text-title-md opacity-0 group-hover:opacity-100 transition-opacity"
-              aria-hidden="true"
+              <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-start gap-gutter-md">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-cta-sheen inline-flex items-center justify-center gap-gutter-sm border border-light-secondary bg-light-secondary text-light-on-secondary hover:bg-light-on-primary hover:text-light-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-primary"
+                >
+                  <WhatsAppIcon />
+                  <span>Cotizar un proyecto similar</span>
+                </a>
+                <Link
+                  to={ROUTES.quote}
+                  className="inline-flex items-center gap-gutter-sm text-light-on-primary/75 hover:text-light-on-primary font-body text-body-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary"
+                >
+                  <span>¿Prefieres por correo? Cotizar aquí</span>
+                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                    arrow_forward
+                  </span>
+                </Link>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                setLightbox({
+                  items: [
+                    {
+                      url: mainImage,
+                      alt: cmsProject?.imageAlt ?? title,
+                      caption: subtitle ? `${title} — ${subtitle}` : title,
+                    },
+                  ],
+                  index: 0,
+                })
+              }
+              aria-label={`Ampliar imagen principal de ${title}`}
+              className="group relative lg:col-span-7 aspect-[16/10] w-full overflow-hidden bg-light-surface-variant cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-primary"
             >
-              zoom_in
-            </span>
-          </button>
+              <img
+                src={mainImage}
+                alt={cmsProject?.imageAlt ?? title}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-light-primary/60 via-transparent to-transparent" aria-hidden="true" />
+              {coordinatesBadge && (
+                <span className="absolute top-gutter-md right-gutter-md bg-light-primary/90 px-gutter-md py-gutter-sm font-mono text-xs text-light-on-primary uppercase tabular-nums">
+                  {coordinatesBadge}
+                </span>
+              )}
+              <span
+                className="material-symbols-outlined absolute bottom-gutter-md right-gutter-md bg-light-surface text-light-primary p-gutter-sm text-title-md opacity-100 sm:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity"
+                aria-hidden="true"
+              >
+                zoom_in
+              </span>
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* 2. Resumen, Entregables con imagen y Ficha lateral fija */}
-      <section className="bg-light-surface-container-low py-section-md">
+      <section className="bg-light-surface-variant/50 py-section">
         <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-          <div className="lg:col-span-7 flex flex-col gap-gutter-xl">
-            <div className="flex flex-col gap-gutter-sm">
-              <span className="font-mono text-mono-sm text-light-secondary uppercase">
+          <div className="lg:col-span-7 flex flex-col gap-section">
+            <div className="flex flex-col gap-gutter-md">
+              <span className="font-mono text-xs text-light-secondary uppercase">
                 Resumen del proyecto
               </span>
-              <h2 className="font-headline text-headline-md text-light-on-surface">
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
                 Así resolvimos este proyecto
               </h2>
-              <p className="font-body text-body-md text-light-on-surface-variant whitespace-pre-line leading-relaxed text-pretty">
+              <p className="font-body text-body-lg text-light-on-surface-variant whitespace-pre-line leading-relaxed text-pretty">
                 {cmsProject?.descripcionCompleta ?? description}
               </p>
             </div>
 
-            {/* Entregables visuales en cuadrícula 2×2 */}
-            <div className="flex flex-col gap-gutter-md">
-              <div className="flex flex-col gap-gutter-xs">
-                <span className="font-mono text-mono-sm text-light-secondary uppercase">
+            <div className="flex flex-col gap-gutter-lg">
+              <div className="flex flex-col gap-gutter-md">
+                <span className="font-mono text-xs text-light-secondary uppercase">
                   Resultados y documentación
                 </span>
-                <h2 className="font-headline text-headline-md text-light-on-surface">
+                <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
                   Lo que realizamos y entregamos
                 </h2>
-                <p className="font-body text-body-sm text-light-on-surface-variant">
+                <p className="font-body text-body-md text-light-on-surface-variant">
                   Haz clic en cualquier vista previa para ampliar los detalles.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
                 {entregables.map((item, idx) => {
                   const isOddLast =
                     entregables.length % 2 === 1 && idx === entregables.length - 1;
@@ -534,7 +537,7 @@ export function ProjectDetailPage() {
                   return (
                     <article
                       key={`${item.titulo}-${idx}`}
-                      className={`glass-light rounded-lg overflow-hidden border border-light-outline-variant hover:border-light-primary transition-colors flex flex-col shadow-sm ${
+                      className={`bg-light-surface overflow-hidden border border-light-surface-variant hover:border-light-primary transition-colors flex flex-col ${
                         isOddLast ? 'sm:col-span-2 sm:flex-row' : ''
                       }`}
                     >
@@ -547,10 +550,10 @@ export function ProjectDetailPage() {
                           })
                         }
                         aria-label={`Ampliar entregable: ${item.titulo}`}
-                        className={`group relative overflow-hidden bg-light-surface cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
+                        className={`group relative overflow-hidden bg-light-surface-variant cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                           isOddLast
-                            ? 'aspect-[16/10] w-full border-b sm:aspect-auto sm:w-5/12 sm:min-h-[190px] sm:border-b-0 sm:border-r border-light-outline-variant'
-                            : 'aspect-[16/10] w-full border-b border-light-outline-variant'
+                            ? 'aspect-[16/10] w-full border-b border-light-surface-variant sm:aspect-auto sm:w-5/12 sm:min-h-[190px] sm:border-b-0 sm:border-r'
+                            : 'aspect-[16/10] w-full border-b border-light-surface-variant'
                         }`}
                       >
                         <img
@@ -560,37 +563,37 @@ export function ProjectDetailPage() {
                             isOddLast ? 'sm:absolute sm:inset-0' : ''
                           }`}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity" />
-                        <span className="absolute top-3 left-3 rounded bg-white/90 px-2 py-0.5 font-mono text-xs text-light-primary shadow-sm">
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
+                        <span className="absolute top-3 left-3 bg-light-surface/90 px-gutter-sm py-gutter-xs font-mono text-xs text-light-primary">
                           {numLabel}
                         </span>
                         {item.formato && (
-                          <span className="absolute bottom-3 left-3 rounded bg-light-primary/90 px-2 py-0.5 font-mono text-xs text-light-on-primary">
+                          <span className="absolute bottom-3 left-3 bg-light-primary/90 px-gutter-sm py-gutter-xs font-mono text-xs text-light-on-primary">
                             {item.formato}
                           </span>
                         )}
                         <span
-                          className="material-symbols-outlined absolute bottom-3 right-3 rounded-full bg-white/90 text-light-primary p-1 text-base opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="material-symbols-outlined absolute bottom-3 right-3 bg-light-surface text-light-primary p-gutter-sm text-title-md opacity-100 sm:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity"
                           aria-hidden="true"
                         >
                           zoom_in
                         </span>
                       </button>
 
-                      <div className="p-gutter-md flex flex-col justify-center gap-gutter-xs flex-1">
+                      <div className="p-gutter-lg flex flex-col justify-center gap-gutter-md flex-1">
                         <div className="flex items-start gap-gutter-xs">
                           <span
-                            className="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5"
+                            className="material-symbols-outlined text-title-md text-light-secondary shrink-0 mt-0.5"
                             aria-hidden="true"
                           >
                             check_circle
                           </span>
-                          <h3 className="font-title text-title-md text-light-on-surface text-balance">
+                          <h3 className="font-title text-title-lg text-light-on-surface text-balance">
                             {item.titulo}
                           </h3>
                         </div>
                         {item.descripcion && (
-                          <p className="font-body text-body-sm text-light-on-surface-variant pl-7 text-pretty">
+                          <p className="font-body text-body-md text-light-on-surface-variant pl-7 leading-relaxed text-pretty">
                             {item.descripcion}
                           </p>
                         )}
@@ -602,63 +605,62 @@ export function ProjectDetailPage() {
             </div>
           </div>
 
-          {/* Ficha Lateral compacta con sticky */}
-          <aside className="lg:col-span-5 glass-light rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md shadow-sm lg:sticky lg:top-24">
-            <div className="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-sm">
-              <span className="font-mono text-mono-sm text-light-secondary uppercase">
+          <aside className="lg:col-span-5 bg-light-surface p-gutter-lg md:p-gutter-xl border border-light-surface-variant flex flex-col gap-gutter-lg lg:sticky lg:top-24">
+            <div className="flex flex-col gap-gutter-sm border-b border-light-surface-variant pb-gutter-md">
+              <span className="font-mono text-xs text-light-secondary uppercase">
                 Datos clave del proyecto
               </span>
-              <p className="font-body text-body-sm text-light-on-surface-variant">
+              <p className="font-body text-body-md text-light-on-surface-variant">
                 Resumen rápido de alcance y ubicación.
               </p>
             </div>
 
-            <dl className="flex flex-col divide-y divide-light-outline-variant">
+            <dl className="flex flex-col divide-y divide-light-surface-variant">
               {metricsLabel && (
-                <div className="py-gutter-sm flex justify-between gap-gutter-md">
-                  <dt className="font-body text-body-sm text-light-on-surface-variant">
+                <div className="py-gutter-md flex flex-col sm:flex-row sm:items-start sm:justify-between gap-gutter-xs sm:gap-gutter-md">
+                  <dt className="font-body text-sm text-light-on-surface-variant">
                     Tamaño y alcance
                   </dt>
-                  <dd className="font-mono text-mono-sm text-light-primary text-right">
+                  <dd className="font-mono text-xs text-light-primary sm:text-right sm:max-w-[60%]">
                     {metricsLabel}
                   </dd>
                 </div>
               )}
               {cmsProject?.ubicacion && (
-                <div className="py-gutter-sm flex justify-between gap-gutter-md">
-                  <dt className="font-body text-body-sm text-light-on-surface-variant">
+                <div className="py-gutter-md flex flex-col sm:flex-row sm:items-start sm:justify-between gap-gutter-xs sm:gap-gutter-md">
+                  <dt className="font-body text-sm text-light-on-surface-variant">
                     Ubicación
                   </dt>
-                  <dd className="font-mono text-mono-sm text-light-on-surface text-right">
+                  <dd className="font-mono text-xs text-light-on-surface sm:text-right sm:max-w-[60%]">
                     {cmsProject.ubicacion}
                   </dd>
                 </div>
               )}
               {cmsProject?.cliente && (
-                <div className="py-gutter-sm flex justify-between gap-gutter-md">
-                  <dt className="font-body text-body-sm text-light-on-surface-variant">
+                <div className="py-gutter-md flex flex-col sm:flex-row sm:items-start sm:justify-between gap-gutter-xs sm:gap-gutter-md">
+                  <dt className="font-body text-sm text-light-on-surface-variant">
                     Tipo de cliente
                   </dt>
-                  <dd className="font-mono text-mono-sm text-light-on-surface text-right">
+                  <dd className="font-mono text-xs text-light-on-surface sm:text-right sm:max-w-[60%]">
                     {cmsProject.cliente}
                   </dd>
                 </div>
               )}
               {coordinatesBadge && (
-                <div className="py-gutter-sm flex justify-between gap-gutter-md">
-                  <dt className="font-body text-body-sm text-light-on-surface-variant">
+                <div className="py-gutter-md flex flex-col sm:flex-row sm:items-start sm:justify-between gap-gutter-xs sm:gap-gutter-md">
+                  <dt className="font-body text-sm text-light-on-surface-variant">
                     Referencia GPS
                   </dt>
-                  <dd className="font-mono text-mono-sm text-light-on-surface text-right">
+                  <dd className="font-mono text-xs text-light-on-surface sm:text-right sm:max-w-[60%]">
                     {coordinatesBadge}
                   </dd>
                 </div>
               )}
-              <div className="py-gutter-sm flex justify-between gap-gutter-md">
-                <dt className="font-body text-body-sm text-light-on-surface-variant">
+              <div className="py-gutter-md flex flex-col sm:flex-row sm:items-start sm:justify-between gap-gutter-xs sm:gap-gutter-md">
+                <dt className="font-body text-sm text-light-on-surface-variant">
                   Cotización similar
                 </dt>
-                <dd className="font-mono text-mono-sm text-light-primary text-right">
+                <dd className="font-mono text-xs text-light-primary sm:text-right sm:max-w-[60%]">
                   Sin costo · 48 h
                 </dd>
               </div>
@@ -668,7 +670,7 @@ export function ProjectDetailPage() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-cta-sheen inline-flex items-center justify-center gap-gutter-sm rounded bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg hover:opacity-90 transition-opacity"
+              className="btn-cta-sheen inline-flex items-center justify-center gap-gutter-sm border border-light-secondary bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-label text-label-lg hover:bg-light-primary hover:border-light-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
             >
               <WhatsAppIcon />
               <span>Solicitar proyecto similar</span>
@@ -677,7 +679,7 @@ export function ProjectDetailPage() {
             {viewerParam && (
               <Link
                 to={`${ROUTES.viewer3d}?project=${viewerParam}`}
-                className="inline-flex items-center justify-center gap-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary px-gutter-lg py-gutter-sm font-label text-label-md hover:border-light-primary transition-colors"
+                className="inline-flex items-center justify-center gap-gutter-sm border border-light-primary bg-transparent text-light-primary px-gutter-lg py-gutter-md font-label text-label-lg hover:bg-light-primary hover:text-light-on-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
               >
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                   view_in_ar
@@ -686,10 +688,10 @@ export function ProjectDetailPage() {
               </Link>
             )}
 
-            <div className="flex flex-col items-center gap-1 pt-1 text-center">
+            <div className="flex flex-col items-center gap-gutter-sm pt-gutter-sm text-center">
               <Link
                 to={ROUTES.quote}
-                className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors"
+                className="font-body text-sm text-light-on-surface-variant hover:text-light-primary transition-colors"
               >
                 ¿Prefieres enviarnos correo?{' '}
                 <span className="font-label text-light-primary underline underline-offset-2">
@@ -704,25 +706,24 @@ export function ProjectDetailPage() {
         </div>
       </section>
 
-      {/* 3. Galería del proyecto (Bento Grid) */}
-      <section className="bg-light-surface border-t border-light-outline-variant py-section-md">
+      <section className="bg-light-surface border-t border-light-surface-variant py-section">
         <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-lg">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-sm">
-            <div className="flex flex-col gap-gutter-xs">
-              <span className="font-mono text-mono-sm text-light-secondary uppercase">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div className="flex flex-col gap-gutter-md">
+              <span className="font-mono text-xs text-light-secondary uppercase">
                 Galería fotográfica
               </span>
-              <h2 className="font-headline text-headline-md text-light-on-surface">
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
                 Así quedó este proyecto
               </h2>
             </div>
-            <p className="font-body text-body-sm text-light-on-surface-variant max-w-md md:text-right text-pretty">
+            <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant max-w-md md:text-right text-pretty">
               Selecciona cualquier fotografía para ampliarla y recorrer la galería completa.
             </p>
           </div>
 
           {featuredGallery.length === 1 && (
-            <figure className="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+            <figure className="overflow-hidden border border-light-surface-variant bg-light-surface-variant">
               <button
                 type="button"
                 onClick={() => setLightbox({ items: galeriaFotos, index: 0 })}
@@ -750,11 +751,11 @@ export function ProjectDetailPage() {
           )}
 
           {featuredGallery.length === 2 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
               {featuredGallery.map((foto, idx) => (
                 <figure
                   key={`${foto.url}-${idx}`}
-                  className="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low"
+                className="overflow-hidden border border-light-surface-variant bg-light-surface-variant"
                 >
                   <button
                     type="button"
@@ -767,16 +768,16 @@ export function ProjectDetailPage() {
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
-                    <span className="absolute top-3 left-3 rounded bg-white/90 px-2 py-0.5 font-mono text-xs text-light-primary">
+                    <span className="absolute top-3 left-3 bg-light-surface/90 px-gutter-sm py-gutter-xs font-mono text-xs text-light-primary">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     {foto.caption && (
-                      <span className="absolute bottom-3 left-3 right-12 text-left font-body text-body-sm text-white">
+                      <span className="absolute bottom-3 left-3 right-12 text-left font-body text-body-md text-white">
                         {foto.caption}
                       </span>
                     )}
                     <span
-                      className="material-symbols-outlined absolute bottom-3 right-3 rounded-full bg-white/90 text-light-primary p-1 text-base opacity-0 group-hover:opacity-100 transition-opacity"
+                      className="material-symbols-outlined absolute bottom-3 right-3 rounded-full bg-white/90 text-light-primary p-gutter-xs text-base opacity-0 group-hover:opacity-100 transition-opacity"
                       aria-hidden="true"
                     >
                       zoom_in
@@ -788,8 +789,8 @@ export function ProjectDetailPage() {
           )}
 
           {featuredGallery.length >= 3 && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
-              <figure className="lg:col-span-7 lg:row-span-2 rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+              <figure className="lg:col-span-7 lg:row-span-2 overflow-hidden border border-light-surface-variant bg-light-surface-variant">
                 <button
                   type="button"
                   onClick={() => setLightbox({ items: galeriaFotos, index: 0 })}
@@ -802,11 +803,11 @@ export function ProjectDetailPage() {
                     className="lg:absolute lg:inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-                  <span className="absolute top-4 left-4 rounded bg-white/90 px-2.5 py-0.5 font-mono text-xs text-light-primary shadow-sm">
+                  <span className="absolute top-4 left-4 bg-light-surface/90 px-gutter-sm py-gutter-xs font-mono text-xs text-light-primary">
                     01 · Destacada
                   </span>
                   {featuredGallery[0].caption && (
-                    <span className="absolute bottom-4 left-4 right-14 text-left font-title text-title-md text-white text-balance">
+                    <span className="absolute bottom-4 left-4 right-14 text-left font-title text-title-lg text-white text-balance">
                       {featuredGallery[0].caption}
                     </span>
                   )}
@@ -824,7 +825,7 @@ export function ProjectDetailPage() {
                 return (
                   <figure
                     key={`${foto.url}-${idx}`}
-                    className="lg:col-span-5 rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low"
+                    className="lg:col-span-5 overflow-hidden border border-light-surface-variant bg-light-surface-variant"
                   >
                     <button
                       type="button"
@@ -838,16 +839,16 @@ export function ProjectDetailPage() {
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                      <span className="absolute top-3 left-3 rounded bg-white/90 px-2 py-0.5 font-mono text-xs text-light-primary shadow-sm">
+                      <span className="absolute top-3 left-3 bg-light-surface/90 px-gutter-sm py-gutter-xs font-mono text-xs text-light-primary">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       {foto.caption && (
-                        <span className="absolute bottom-3 left-3 right-12 text-left font-body text-body-sm text-white text-pretty">
+                        <span className="absolute bottom-3 left-3 right-12 text-left font-body text-body-md text-white text-pretty">
                           {foto.caption}
                         </span>
                       )}
                       <span
-                        className="material-symbols-outlined absolute bottom-3 right-3 rounded-full bg-white/90 text-light-primary p-1 text-base opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="material-symbols-outlined absolute bottom-3 right-3 rounded-full bg-white/90 text-light-primary p-gutter-xs text-base opacity-0 group-hover:opacity-100 transition-opacity"
                         aria-hidden="true"
                       >
                         zoom_in
@@ -860,13 +861,13 @@ export function ProjectDetailPage() {
           )}
 
           {extraGallery.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
               {extraGallery.map((foto, offsetIdx) => {
                 const idx = offsetIdx + 3;
                 return (
                   <figure
                     key={`${foto.url}-${idx}`}
-                    className="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low"
+                    className="overflow-hidden border border-light-surface-variant bg-light-surface-variant"
                   >
                     <button
                       type="button"
@@ -880,16 +881,16 @@ export function ProjectDetailPage() {
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-                      <span className="absolute top-3 left-3 rounded bg-white/90 px-2 py-0.5 font-mono text-xs text-light-primary shadow-sm">
+                      <span className="absolute top-3 left-3 bg-light-surface/90 px-gutter-sm py-gutter-xs font-mono text-xs text-light-primary">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       {foto.caption && (
-                        <span className="absolute bottom-3 left-3 right-12 text-left font-body text-body-sm text-white">
+                        <span className="absolute bottom-3 left-3 right-12 text-left font-body text-body-md text-white">
                           {foto.caption}
                         </span>
                       )}
                       <span
-                        className="material-symbols-outlined absolute bottom-3 right-3 rounded-full bg-white/90 text-light-primary p-1 text-base opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="material-symbols-outlined absolute bottom-3 right-3 rounded-full bg-white/90 text-light-primary p-gutter-xs text-base opacity-0 group-hover:opacity-100 transition-opacity"
                         aria-hidden="true"
                       >
                         zoom_in
@@ -903,31 +904,30 @@ export function ProjectDetailPage() {
         </div>
       </section>
 
-      {/* 4. Preguntas frecuentes */}
-      <section className="bg-light-surface-container-low border-t border-light-outline-variant py-section-md">
+      <section className="bg-light-surface-variant border-t border-light-surface-variant py-section">
         <div className="max-w-4xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-lg">
-          <div className="flex flex-col gap-gutter-xs text-center">
-            <span className="font-mono text-mono-sm text-light-secondary uppercase">
+          <div className="flex flex-col gap-gutter-md text-center">
+            <span className="font-mono text-xs text-light-secondary uppercase">
               Resolvemos tus dudas
             </span>
-            <h2 className="font-headline text-headline-md text-light-on-surface">
+            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
               Preguntas frecuentes
             </h2>
           </div>
 
-          <div className="glass-light rounded-lg px-gutter-lg border border-light-outline-variant divide-y divide-light-outline-variant shadow-sm">
+          <div className="bg-light-surface px-gutter-lg md:px-gutter-xl border border-light-surface-variant divide-y divide-light-surface-variant">
             {faqs.map((faq) => (
-              <details key={faq.question} className="group py-gutter-md">
-                <summary className="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface hover:text-light-primary transition-colors">
+              <details key={faq.question} className="group py-gutter-lg">
+                <summary className="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-lg text-light-on-surface hover:text-light-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
                   <span>{faq.question}</span>
                   <span
-                    className="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0 transition-transform duration-200 group-open:rotate-180"
+                    className="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0 transition-transform duration-200 group-open:rotate-180"
                     aria-hidden="true"
                   >
                     expand_more
                   </span>
                 </summary>
-                <p className="mt-gutter-sm font-body text-body-md text-light-on-surface-variant leading-relaxed text-pretty">
+                <p className="mt-gutter-md font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty">
                   {faq.answer}
                 </p>
               </details>
@@ -936,17 +936,16 @@ export function ProjectDetailPage() {
         </div>
       </section>
 
-      {/* 5. Cobertura local */}
-      <section className="bg-light-surface border-t border-light-outline-variant py-gutter-lg">
-        <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-center sm:text-left">
-          <div className="flex items-center gap-gutter-sm">
+      <section className="bg-light-surface border-t border-light-surface-variant py-gutter-xl">
+        <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col sm:flex-row items-start justify-between gap-gutter-lg">
+          <div className="flex items-start gap-gutter-md">
             <span
               className="material-symbols-outlined text-2xl text-light-secondary shrink-0"
               aria-hidden="true"
             >
               location_on
             </span>
-            <p className="font-body text-body-md text-light-on-surface">
+            <p className="font-body text-body-md leading-relaxed text-light-on-surface text-pretty">
               Atención para empresas y particulares en{' '}
               <span className="font-label text-light-primary">
                 Naucalpan, Huixquilucan, Atizapán, Tlalnepantla
@@ -956,7 +955,7 @@ export function ProjectDetailPage() {
           </div>
           <Link
             to={ROUTES.quote}
-            className="shrink-0 inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:text-light-secondary transition-colors"
+            className="shrink-0 inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
           >
             <span>Cotización sin costo</span>
             <span className="material-symbols-outlined text-base" aria-hidden="true">
@@ -966,22 +965,21 @@ export function ProjectDetailPage() {
         </div>
       </section>
 
-      {/* 6. Proyectos relacionados */}
       {relatedProjects.length > 0 && (
-        <section className="bg-light-surface-container-low border-t border-light-outline-variant py-section-md">
+        <section className="bg-light-surface-variant border-t border-light-surface-variant py-section">
           <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-lg">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
-              <div className="flex flex-col gap-gutter-xs">
-                <span className="font-mono text-mono-sm text-light-secondary uppercase">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-lg">
+              <div className="flex flex-col gap-gutter-md">
+                <span className="font-mono text-xs text-light-secondary uppercase">
                   Más trabajo realizado
                 </span>
-                <h2 className="font-headline text-headline-md text-light-on-surface">
+                <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
                   Proyectos relacionados
                 </h2>
               </div>
               <Link
                 to={ROUTES.projects}
-                className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors"
+                className="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
               >
                 <span>Ver portafolio completo</span>
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -990,24 +988,24 @@ export function ProjectDetailPage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
               {relatedProjects.map((rel) => (
                 <Link
                   key={rel.slug}
                   to={`${ROUTES.projects}/${rel.slug}`}
-                  className="glass-light rounded-lg overflow-hidden border border-light-outline-variant hover:border-light-primary transition-colors flex flex-col justify-between group shadow-sm"
+                  className="bg-light-surface overflow-hidden border border-light-surface-variant hover:border-light-primary transition-colors flex flex-col justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
                 >
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-light-surface border-b border-light-outline-variant">
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-light-surface-variant border-b border-light-surface-variant">
                     <img
                       src={rel.image ?? STITCH_IMAGES.meridianCampus}
                       alt={rel.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <div className="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
-                    <div className="flex flex-col gap-gutter-xs">
+                  <div className="p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg flex-1">
+                    <div className="flex flex-col gap-gutter-md">
                       {rel.categoryLabel && (
-                        <span className="font-mono text-mono-sm text-light-secondary uppercase">
+                        <span className="font-mono text-xs text-light-secondary uppercase">
                           {rel.categoryLabel}
                         </span>
                       )}
@@ -1015,12 +1013,12 @@ export function ProjectDetailPage() {
                         {rel.title}
                       </h3>
                       {(rel.subtitle || rel.description) && (
-                        <p className="font-body text-body-sm text-light-on-surface-variant text-pretty line-clamp-2">
+                        <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty line-clamp-2">
                           {rel.subtitle || rel.description}
                         </p>
                       )}
                     </div>
-                    <span className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary">
+                    <span className="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary">
                       <span>Ver proyecto</span>
                       <span className="material-symbols-outlined text-base" aria-hidden="true">
                         arrow_forward
@@ -1041,13 +1039,13 @@ export function ProjectDetailPage() {
           aria-modal="true"
           aria-label={activeLightboxImage.alt}
           onClick={() => setLightbox(null)}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-gutter-md"
         >
           <button
             type="button"
             onClick={() => setLightbox(null)}
             aria-label="Cerrar imagen"
-            className="absolute top-4 right-4 rounded-full bg-white/15 hover:bg-white/25 text-white p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="absolute top-4 right-4 rounded-full bg-white/15 hover:bg-white/25 text-white p-gutter-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <span className="material-symbols-outlined text-2xl" aria-hidden="true">
               close
@@ -1070,7 +1068,7 @@ export function ProjectDetailPage() {
                   );
                 }}
                 aria-label="Imagen anterior"
-                className="absolute left-3 sm:left-6 rounded-full bg-white/15 hover:bg-white/25 text-white p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="absolute left-3 sm:left-6 rounded-full bg-white/15 hover:bg-white/25 text-white p-gutter-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <span className="material-symbols-outlined text-2xl" aria-hidden="true">
                   chevron_left
@@ -1091,7 +1089,7 @@ export function ProjectDetailPage() {
                   );
                 }}
                 aria-label="Siguiente imagen"
-                className="absolute right-3 sm:right-6 rounded-full bg-white/15 hover:bg-white/25 text-white p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="absolute right-3 sm:right-6 rounded-full bg-white/15 hover:bg-white/25 text-white p-gutter-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <span className="material-symbols-outlined text-2xl" aria-hidden="true">
                   chevron_right
@@ -1109,7 +1107,7 @@ export function ProjectDetailPage() {
               alt={activeLightboxImage.alt}
               className="max-h-[80vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
             />
-            <div className="flex flex-col items-center gap-1 text-center">
+            <div className="flex flex-col items-center gap-gutter-xs text-center">
               {activeLightboxImage.caption && (
                 <figcaption className="text-sm text-white/95 max-w-2xl">
                   {activeLightboxImage.caption}

@@ -76,9 +76,9 @@ const PROYECTOS_DESTACADOS_QUERY = `*[_type == "proyecto"] | order(orden asc, nu
   _id, title, slug, categoryLabel, ubicacion, image, imageAlt
 }`;
 
-const eyebrowClass = 'font-mono text-mono-sm text-light-secondary uppercase';
+const eyebrowClass = 'font-mono text-xs text-light-secondary uppercase';
 const h2Class = 'font-display text-display-md-mobile md:text-display-md text-balance';
-const sectionClass = 'border-b border-light-outline-variant py-section-lg';
+const sectionClass = 'border-b border-light-surface-variant py-section';
 const containerClass = 'max-w-7xl mx-auto px-gutter-lg md:px-page-margin';
 
 export function NosotrosPage() {
@@ -118,7 +118,7 @@ export function NosotrosPage() {
       seoDescription={cms?.heroDescripcion}
     >
       {/* 1. HERO */}
-      <section className="relative overflow-hidden bg-light-surface border-b border-light-outline-variant py-section-md lg:py-section-lg">
+      <section className="relative overflow-hidden bg-light-surface border-b border-light-surface-variant py-section">
         <div className={`${containerClass} grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center`}>
           <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
             <span className={eyebrowClass}>{cms?.heroTag}</span>
@@ -131,14 +131,14 @@ export function NosotrosPage() {
             <div className="flex flex-wrap items-center gap-gutter-md">
               <Link
                 to={ROUTES.quote}
-                className="inline-flex items-center gap-gutter-sm rounded bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-label text-label-lg hover:bg-light-tertiary transition-colors"
+                className="inline-flex items-center gap-gutter-sm bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-label text-label-lg hover:bg-light-tertiary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
               >
                 Solicitar cotización
               </Link>
               {cms?.quienesTitulo && (
                 <a
                   href="#quienes-somos"
-                  className="inline-flex items-center rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary px-gutter-lg py-gutter-md font-label text-label-lg hover:border-light-primary transition-colors"
+                  className="inline-flex items-center border border-light-surface-variant bg-light-surface text-light-primary px-gutter-lg py-gutter-md font-label text-label-lg hover:border-light-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
                 >
                   Conocer la firma
                 </a>
@@ -147,10 +147,10 @@ export function NosotrosPage() {
           </div>
 
           {heroImg && (
-            <div className="lg:col-span-7 relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-light-outline-variant">
+            <div className="lg:col-span-7 relative aspect-[16/10] w-full overflow-hidden border border-light-surface-variant">
               <img src={heroImg} alt={cms?.heroTitulo ?? ''} className="w-full h-full object-cover" />
               {cms?.heroBadge && (
-                <span className="absolute bottom-gutter-md left-gutter-md glass-dark rounded px-gutter-md py-gutter-xs font-mono text-mono-sm text-light-on-primary uppercase">
+                <span className="absolute bottom-gutter-md left-gutter-md glass-dark px-gutter-md py-gutter-xs font-mono text-xs text-light-on-primary uppercase">
                   {cms.heroBadge}
                 </span>
               )}
@@ -161,31 +161,33 @@ export function NosotrosPage() {
 
       {/* 2. QUIÉNES SOMOS */}
       {cms?.quienesTitulo && (
-        <section id="quienes-somos" className={`bg-light-surface-container-low scroll-mt-20 ${sectionClass}`}>
+        <section id="quienes-somos" className={`bg-light-surface-variant scroll-mt-20 ${sectionClass}`}>
           <div className={`${containerClass} grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center`}>
             {quienesImg && (
-              <div className="lg:col-span-6 order-2 lg:order-1 aspect-[4/3] w-full overflow-hidden rounded-sm border border-light-outline-variant">
+              <div className="lg:col-span-6 order-2 lg:order-1 aspect-[4/3] w-full overflow-hidden border border-light-surface-variant">
                 <img src={quienesImg} alt={cms.quienesTitulo} className="w-full h-full object-cover" />
               </div>
             )}
-            <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col gap-gutter-md">
+            <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col gap-gutter-lg">
               <span className={eyebrowClass}>{cms.quienesTag}</span>
               <h2 className={`${h2Class} text-light-on-surface`}>{cms.quienesTitulo}</h2>
-              <p className="font-body text-body-lg text-light-on-surface text-pretty max-w-prose">
-                {cms.quienesParrafo1}
-              </p>
-              <p className="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
-                {cms.quienesParrafo2}
-              </p>
-              <p className="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
-                {cms.quienesParrafo3}
-              </p>
+              <div className="flex flex-col gap-gutter-md">
+                <p className="font-body text-body-lg leading-relaxed text-light-on-surface text-pretty max-w-prose">
+                  {cms.quienesParrafo1}
+                </p>
+                <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty max-w-prose">
+                  {cms.quienesParrafo2}
+                </p>
+                <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty max-w-prose">
+                  {cms.quienesParrafo3}
+                </p>
+              </div>
               {perfiles.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg pt-gutter-md border-t border-light-outline-variant">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg pt-gutter-lg border-t border-light-surface-variant">
                   {perfiles.map((p) => (
-                    <div key={p.titulo} className="flex flex-col gap-gutter-xs">
-                      <span className="font-mono text-mono-sm text-light-primary uppercase">{p.titulo}</span>
-                      <p className="font-body text-body-sm text-light-on-surface-variant">{p.texto}</p>
+                    <div key={p.titulo} className="flex flex-col gap-gutter-sm">
+                      <span className="font-mono text-xs text-light-primary uppercase">{p.titulo}</span>
+                      <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant">{p.texto}</p>
                     </div>
                   ))}
                 </div>
@@ -197,25 +199,25 @@ export function NosotrosPage() {
 
       {/* 3. EXPERIENCIA */}
       {metricas.length > 0 && (
-        <section className={`bg-light-primary text-light-on-primary ${sectionClass}`}>
+        <section className="bg-light-primary text-light-on-primary border-b border-light-on-primary/20 py-section">
           <div className={`${containerClass} flex flex-col gap-gutter-xl`}>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg border-b border-light-on-primary/20">
-              <div className="flex flex-col gap-gutter-xs">
-                <span className="font-mono text-mono-sm text-light-secondary-container uppercase">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-xl border-b border-light-on-primary/20">
+              <div className="flex flex-col gap-gutter-md">
+                <span className="font-mono text-xs text-light-on-primary/70 uppercase">
                   {cms?.expTag}
                 </span>
                 <h2 className={`${h2Class} text-light-on-primary`}>{cms?.expTitulo}</h2>
               </div>
-              <p className="font-body text-body-sm text-light-on-primary/80 max-w-md">{cms?.expDescripcion}</p>
+              <p className="font-body text-body-md leading-relaxed text-light-on-primary/80 max-w-md">{cms?.expDescripcion}</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
               {metricas.map((m) => (
-                <div key={m.titulo} className="flex flex-col gap-gutter-sm">
-                  <span className="font-display text-display-lg-mobile md:text-display-lg text-light-secondary-container tabular-nums leading-none">
+                <div key={m.titulo} className="flex flex-col gap-gutter-md">
+                  <span className="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary tabular-nums leading-none">
                     {m.valor}
                   </span>
                   <h3 className="font-headline text-title-lg text-light-on-primary">{m.titulo}</h3>
-                  <p className="font-body text-body-sm text-light-on-primary/75">{m.descripcion}</p>
+                  <p className="font-body text-body-md leading-relaxed text-light-on-primary/75">{m.descripcion}</p>
                 </div>
               ))}
             </div>
@@ -226,8 +228,8 @@ export function NosotrosPage() {
       {/* 4. ESPECIALIDADES */}
       {especialidades.length > 0 && (
         <section className={`bg-light-surface ${sectionClass}`}>
-          <div className={`${containerClass} flex flex-col gap-section-sm`}>
-            <div className="flex flex-col gap-gutter-sm pb-gutter-lg border-b border-light-outline-variant">
+          <div className={`${containerClass} flex flex-col gap-gutter-xl`}>
+            <div className="flex flex-col gap-gutter-md pb-gutter-xl border-b border-light-surface-variant">
               <span className={eyebrowClass}>{cms?.espTag}</span>
               <h2 className={`${h2Class} text-light-on-surface`}>{cms?.espTitulo}</h2>
             </div>
@@ -235,7 +237,7 @@ export function NosotrosPage() {
               <article key={e.titulo ?? idx} className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
                 {e.imagen && (
                   <div
-                    className={`lg:col-span-7 aspect-[16/10] w-full overflow-hidden rounded-sm border border-light-outline-variant ${
+                    className={`lg:col-span-7 aspect-[16/10] w-full overflow-hidden border border-light-surface-variant ${
                       idx % 2 === 1 ? 'lg:order-2' : ''
                     }`}
                   >
@@ -246,10 +248,10 @@ export function NosotrosPage() {
                     />
                   </div>
                 )}
-                <div className="lg:col-span-5 flex flex-col gap-gutter-md">
+                <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
                   <span className={eyebrowClass}>{e.tag}</span>
                   <h3 className="font-headline text-headline-lg text-light-on-surface text-balance">{e.titulo}</h3>
-                  <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty">
                     {e.descripcion}
                   </p>
                   <Link
@@ -267,21 +269,21 @@ export function NosotrosPage() {
 
       {/* 5. METODOLOGÍA */}
       {etapas.length > 0 && (
-        <section className={`bg-light-surface-container-low ${sectionClass}`}>
+        <section className={`bg-light-surface-variant ${sectionClass}`}>
           <div className={`${containerClass} flex flex-col gap-gutter-xl`}>
-            <div className="flex flex-col gap-gutter-sm pb-gutter-lg border-b border-light-outline-variant">
+            <div className="flex flex-col gap-gutter-md pb-gutter-xl border-b border-light-surface-variant">
               <span className={eyebrowClass}>{cms?.metTag}</span>
               <h2 className={`${h2Class} text-light-on-surface`}>{cms?.metTitulo}</h2>
-              <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
+              <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant max-w-prose">
                 {cms?.metDescripcion}
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter-lg">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter-xl">
               {etapas.map((item) => (
-                <div key={item.stage} className="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
-                  <span className="font-mono text-mono-sm text-light-primary">{item.stage}</span>
-                  <h3 className="font-headline text-title-md text-light-on-surface">{item.title}</h3>
-                  <p className="font-body text-body-sm text-light-on-surface-variant">{item.text}</p>
+                <div key={item.stage} className="flex flex-col gap-gutter-md pt-gutter-lg border-t border-light-surface-variant">
+                  <span className="font-mono text-xs text-light-primary">{item.stage}</span>
+                  <h3 className="font-headline text-title-lg text-light-on-surface">{item.title}</h3>
+                  <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant">{item.text}</p>
                 </div>
               ))}
             </div>
@@ -292,27 +294,27 @@ export function NosotrosPage() {
       {/* 6. COBERTURA */}
       <section className={`bg-light-surface ${sectionClass}`}>
         <div className={`${containerClass} grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center`}>
-          <div className="lg:col-span-7 rounded-sm border border-light-outline-variant bg-light-surface-container-low p-gutter-lg">
+          <div className="lg:col-span-7 border border-light-surface-variant bg-light-surface-variant p-gutter-md md:p-gutter-lg">
             <MapaCobertura states={STATES_COVERAGE} active={estadoActivo} onActive={setEstadoActivo} />
           </div>
 
-          <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
-            <div className="flex flex-col gap-gutter-sm">
+          <div className="lg:col-span-5 flex flex-col gap-gutter-xl">
+            <div className="flex flex-col gap-gutter-md">
               <span className={eyebrowClass}>{cms?.coberturaTag}</span>
               <h2 className={`${h2Class} text-light-on-surface`}>{cms?.coberturaTitulo}</h2>
-              <p className="font-body text-body-md text-light-on-surface-variant">{cms?.coberturaDescripcion}</p>
+              <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant">{cms?.coberturaDescripcion}</p>
             </div>
-            <div className="grid grid-cols-2 gap-x-gutter-xl gap-y-gutter-sm pt-gutter-md border-t border-light-outline-variant font-body text-body-sm text-light-on-surface">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-lg gap-y-gutter-sm pt-gutter-lg border-t border-light-surface-variant font-body text-sm leading-relaxed text-light-on-surface">
               {STATES_COVERAGE.map((st) => (
                 <div
                   key={st.name}
                   onPointerEnter={() => setEstadoActivo(st.name)}
                   onPointerLeave={() => setEstadoActivo(null)}
                   onClick={() => setEstadoActivo(st.name)}
-                  className={`flex items-center gap-gutter-xs py-1 border-b cursor-pointer ${
+                  className={`flex items-center gap-gutter-sm py-gutter-sm border-b cursor-pointer ${
                     estadoActivo === st.name
                       ? 'border-light-secondary text-light-secondary'
-                      : 'border-light-outline-variant/60'
+                      : 'border-light-surface-variant'
                   }`}
                 >
                   <span
@@ -331,27 +333,27 @@ export function NosotrosPage() {
 
       {/* 7. PROYECTOS */}
       {featuredProjects.length > 0 && (
-        <section className={`bg-light-surface-container-low ${sectionClass}`}>
+        <section className={`bg-light-surface-variant ${sectionClass}`}>
           <div className={`${containerClass} flex flex-col gap-gutter-xl`}>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
-              <div className="flex flex-col gap-gutter-sm">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-xl border-b border-light-surface-variant">
+              <div className="flex flex-col gap-gutter-md">
                 <span className={eyebrowClass}>{cms?.proyectosTag}</span>
                 <h2 className={`${h2Class} text-light-on-surface`}>{cms?.proyectosTitulo}</h2>
               </div>
               <Link
                 to={ROUTES.projects}
-                className="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors"
+                className="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
               >
                 Explorar todos los proyectos
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
               {featuredProjects.map((proj) => (
-                <article key={proj._id} className="group flex flex-col gap-gutter-sm">
+                <article key={proj._id} className="group flex flex-col gap-gutter-md">
                   {proj.image && (
                     <Link
                       to={proj.slug?.current ? ROUTES.projectDetail(proj.slug.current) : ROUTES.projects}
-                      className="relative block aspect-[4/3] w-full overflow-hidden rounded-sm border border-light-outline-variant"
+                      className="relative block aspect-[4/3] w-full overflow-hidden border border-light-surface-variant"
                     >
                       <img
                         src={urlFor.image(proj.image).width(1200).url()}
@@ -359,7 +361,7 @@ export function NosotrosPage() {
                         className="w-full h-full object-cover editorial-img"
                       />
                       {proj.ubicacion && (
-                        <span className="absolute bottom-gutter-md left-gutter-md glass-dark rounded px-gutter-md py-gutter-xs font-mono text-mono-sm text-light-on-primary uppercase">
+                        <span className="absolute bottom-gutter-md left-gutter-md glass-dark px-gutter-md py-gutter-xs font-mono text-xs text-light-on-primary uppercase">
                           {proj.ubicacion}
                         </span>
                       )}
@@ -367,7 +369,10 @@ export function NosotrosPage() {
                   )}
                   <span className={eyebrowClass}>{proj.categoryLabel}</span>
                   <h3 className="font-headline text-headline-md text-light-on-surface">
-                    <Link to={proj.slug?.current ? ROUTES.projectDetail(proj.slug.current) : ROUTES.projects}>
+                    <Link
+                      className="transition-colors hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                      to={proj.slug?.current ? ROUTES.projectDetail(proj.slug.current) : ROUTES.projects}
+                    >
                       {proj.title}
                     </Link>
                   </h3>

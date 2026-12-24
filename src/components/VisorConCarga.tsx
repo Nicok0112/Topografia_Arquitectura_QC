@@ -71,7 +71,7 @@ export function VisorConCarga({ modelUrls, ...props }: Props) {
 
       {source ? (
         <section className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
-          <div className="flex gap-gutter-sm overflow-x-auto py-1" aria-label="Tipología">
+          <div className="flex gap-gutter-sm overflow-x-auto py-gutter-xs" aria-label="Tipología">
             {MODEL_IDS.map((id) => (
               <button
                 key={id}

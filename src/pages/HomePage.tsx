@@ -1,22 +1,25 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { HeroArchitecturalBackground, HeroForegroundContours } from '../components/HeroArchitecturalSvg';
+import { HeroPrecision } from '../components/HeroPrecision';
 import { Layout } from '../components/Layout';
 import { ROUTES } from '../data/navigation';
 import { sanityClient } from '../lib/sanity';
 import type { SanitySeoData } from '../hooks/useSeo';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
-import { getClientes } from '../data/clients';
-import { ClientsCarousel } from '../components/clients';
 import { getServicios, getMetricas } from '../data/services';
 import { ServicesMetrics } from '../components/services';
 import { FeaturedProjects } from '../components/FeaturedProjects';
 import { getProyectosDestacados } from '../data/proyectosDestacados';
 import type { ServiceOption, N } from '../data/services';
 import { ContactInfo } from '../components/ContactInfo';
+import { AlcanceSection } from '../components/AlcanceSection';
+import { PrecisionMetrics } from '../components/PrecisionMetrics';
+import { Testimonials, type TestimonioItem } from '../components/Testimonios';
 
 type ClientType = 'commercial' | 'residential';
 type ClienteN = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+const quoteInputClass =
+  'w-full rounded-none bg-white border border-light-primary/15 px-gutter-md py-3 font-body text-[14px] text-light-primary placeholder:text-light-primary/40 outline-none transition-colors focus:border-light-secondary focus-visible:ring-2 focus-visible:ring-light-secondary/25';
 
 const WHATSAPP_NUMBER = '525549424337';
 
@@ -74,6 +77,10 @@ export type InicioCMS = {
   cotizacionDescripcion?: string;
   clientesTag?: string;
   clientesTitulo?: string;
+  testimoniosTag?: string;
+  testimoniosTitulo?: string;
+  testimoniosNota?: string;
+  testimonios?: TestimonioItem[];
   seo?: SanitySeoData;
 } & Campos<'track', 'Tag' | 'Titulo' | 'Subtitulo' | 'Descripcion' | 'Cta', 1 | 2, string> &
   Campos<'servicio', 'Tag' | 'Titulo' | 'Descripcion', N, string> &
@@ -159,9 +166,6 @@ function normalizarServicios(data?: InicioCMS): InicioCMS | undefined {
 
   return { ...data, ...mapped } as InicioCMS;
 }
-
-const inputClass =
-  'rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary';
 
 export function HomePage({ cms: initialCms }: HomePageProps) {
   const location = useLocation();
@@ -307,165 +311,25 @@ export function HomePage({ cms: initialCms }: HomePageProps) {
     'Hola, ¿me podría dar más información?'
   )}`;
 
-  const tracks = ([1, 2] as const)
-    .map((n) => ({
-      n,
-      client: (n === 1 ? 'commercial' : 'residential') as ClientType,
-      icon: n === 1 ? 'domain' : 'home_work',
-      tag: cms?.[`track${n}Tag`],
-      titulo: cms?.[`track${n}Titulo`],
-      subtitulo: cms?.[`track${n}Subtitulo`],
-      descripcion: cms?.[`track${n}Descripcion`],
-      cta: cms?.[`track${n}Cta`] ?? 'Solicitar cotización',
-    }))
-    .filter((t) => t.titulo);
-
   const cmsNormalizado = normalizarServicios(cms);
   const servicios = getServicios(cmsNormalizado);
   const metricas = getMetricas(cms);
   const proyectos = getProyectosDestacados(cms, ROUTES.projects);
-  const clientes = getClientes(cms);
 
   return (
     <Layout seo={cms?.seo}>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-light-surface border-b border-light-outline-variant lg:h-[calc(100vh-96px)] lg:min-h-[560px] lg:max-h-[820px] flex flex-col justify-center">
-        <HeroArchitecturalBackground />
-
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-gutter-lg md:px-page-margin pt-6 pb-2 lg:py-10">
-          <div className="w-full max-w-xl lg:max-w-2xl flex flex-col items-start text-left gap-gutter-lg">
-            <h1 className="anim-hero-1 font-display text-[2.5rem] sm:text-[3.25rem] md:text-[3.75rem] lg:text-[4.25rem] xl:text-[4.75rem] leading-[1.02] tracking-tight text-light-on-surface text-balance">
-              {cms?.heroTitulo}
-            </h1>
-
-            <p className="anim-hero-2 font-body text-body-lg text-light-on-surface-variant text-pretty max-w-lg">
-              {cms?.heroSubtitulo}
-            </p>
-
-            <div className="anim-hero-3 flex flex-wrap items-center justify-start gap-gutter-md pt-gutter-sm">
-              <a
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-cta-sheen btn-depth inline-flex items-center justify-center gap-gutter-sm rounded bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:opacity-90"
-              >
-                <WhatsAppIcon className="w-6 h-6 shrink-0" />
-                <span>{cms?.heroBtnPrimario ?? 'Solicitar cotización'}</span>
-              </a>
-
-              {servicios.length > 0 && (
-                <a
-                  href="#services"
-                  className="inline-flex items-center justify-center gap-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest/90 backdrop-blur-sm text-light-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
-                >
-                  <span>{cms?.heroBtnSecundario ?? 'Explorar servicios'}</span>
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-
-        <HeroForegroundContours />
-
-        {cms?.heroScrollTexto && (
-          <div className="hidden lg:flex relative z-20 w-full max-w-7xl mx-auto px-gutter-lg md:px-page-margin pb-gutter-md justify-start">
-            <a
-              href={tracks.length > 0 ? '#audiences' : '#quote'}
-              className="group inline-flex items-center gap-gutter-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-            >
-              <span
-                className="relative w-px h-7 bg-light-outline-variant overflow-hidden"
-                aria-hidden="true"
-              >
-                <span className="scroll-cue-line absolute inset-0 bg-light-secondary" />
-              </span>
-
-              <span className="font-mono text-mono-sm uppercase tracking-wider">
-                {cms.heroScrollTexto}
-              </span>
-            </a>
-          </div>
-        )}
-      </section>
-
-      {/* Audiencias */}
-      {tracks.length > 0 && (
-        <section
-          id="audiences"
-          className="relative overflow-hidden bg-light-surface-container-low border-b border-light-outline-variant py-section-lg"
-        >
-          <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-section-sm items-start">
-            <div className="lg:col-span-4 flex flex-col gap-gutter-md lg:sticky lg:top-24">
-              <span className="font-mono text-mono-sm text-light-secondary uppercase">
-                {cms?.audienciasTag}
-              </span>
-
-              <h2 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
-                {cms?.audienciasTitulo}
-              </h2>
-
-              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                {cms?.audienciasDescripcion}
-              </p>
-            </div>
-
-            <div className="lg:col-span-8 glass-light rounded-lg p-gutter-lg md:p-gutter-xl grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
-              {tracks.map((t) => (
-                <article
-                  key={t.n}
-                  className="group flex flex-col justify-between gap-gutter-lg"
-                >
-                  <div className="flex flex-col gap-gutter-md">
-                    <div className="flex items-center justify-between gap-gutter-sm">
-                      <span className="font-mono text-mono-sm text-light-primary uppercase">
-                        {t.tag}
-                      </span>
-
-                      <span
-                        className="material-symbols-outlined text-title-lg text-light-primary"
-                        aria-hidden="true"
-                      >
-                        {t.icon}
-                      </span>
-                    </div>
-
-                    <div className="flex flex-col gap-gutter-xs">
-                      <h3 className="font-headline text-headline-md text-light-on-surface text-balance">
-                        {t.titulo}
-                      </h3>
-
-                      <p className="font-body text-body-sm text-light-on-surface-variant">
-                        {t.subtitulo}
-                      </p>
-                    </div>
-
-                    <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                      {t.descripcion}
-                    </p>
-                  </div>
-
-                  <div className="pt-gutter-md border-t border-light-outline-variant">
-                    <button
-                      type="button"
-                      onClick={() => scrollToQuoteWith({ client: t.client })}
-                      className="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-secondary hover:text-light-tertiary transition-colors duration-state-change"
-                    >
-                      <span>{t.cta}</span>
-
-                      <span
-                        className="material-symbols-outlined text-title-md arrow-shift"
-                        aria-hidden="true"
-                      >
-                        arrow_forward
-                      </span>
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      <HeroPrecision
+          titulo={cms?.heroTitulo}
+          subtitulo={cms?.heroSubtitulo}
+          btnPrimario={cms?.heroBtnPrimario}
+          btnSecundario={cms?.heroBtnSecundario}
+          whatsappUrl={url}
+          mostrarServicios={servicios.length > 0}
+        />
+      <AlcanceSection
+  cms={cms}
+  onSelect={(client) => scrollToQuoteWith({ client })}
+/>
 
       {/* Servicios y métricas */}
       <ServicesMetrics
@@ -487,113 +351,251 @@ export function HomePage({ cms: initialCms }: HomePageProps) {
         botonLabel={cms?.proyectosBtnPortafolio}
         rutaPortafolio={ROUTES.projects}
       />
-
-      {/* Clientes */}
-      <ClientsCarousel
-        clientes={clientes}
-        tag={cms?.clientesTag}
-        titulo={cms?.clientesTitulo}
-      />
-
-      {/* Cotización */}
+      <PrecisionMetrics
+  tag="05 / PRECISIÓN Y OBRA"
+  titulo="Control milimétrico del terreno al plano ejecutivo"
+  descripcion="Integramos levantamientos con estación total y RTK-GNSS directamente en modelos DWG y BIM para evitar desfases entre el predio real y la estructura proyectada."
+  metricas={metricas}
+/>
+      <Testimonials
+  tag="06 / TESTIMONIOS"
+  titulo="Lo que dicen quienes ya construyeron con nosotros"
+  nota="RESPALDO EN CAMPO Y PROYECTO EJECUTIVO"
+  testimonios={[
+    {
+      _key: 'roberto-mendez',
+      categoria: 'OBRA Y TERRAPLENES',
+      cita: 'Su control topográfico en cortes, niveles de rasante y desplante estructural nos evitó retrabajos desde el primer día. Entregaron los planos As-Built en tiempo récord y con tolerancias exactas.',
+      autor: 'Ing. Roberto Méndez',
+      empresa: 'Estabilizaciones del Bajío',
+      cargo: 'Director de Obra',
+    },
+    {
+      _key: 'sofia-castellanos',
+      categoria: 'ARQUITECTURA Y BIM',
+      cita: 'Trabajar con un solo equipo para el levantamiento del predio y el desarrollo ejecutivo en DWG y Revit agilizó toda nuestra aprobación. La precisión de sus curvas de nivel se notó en la cimentación.',
+      autor: 'Arq. Sofía Castellanos',
+      empresa: 'D&R Diseños & Realización',
+      cargo: 'Socia Directora',
+    },
+    {
+      _key: 'carlos-navarro',
+      categoria: 'NAVE INDUSTRIAL',
+      cita: 'Atención directa con ingeniería y brigada puntual en sitio. Verificaron ejes de anclas y niveles de piso industrial con margen de ±2 mm, dándonos total certeza para el montaje metálico.',
+      autor: 'Ing. Carlos Navarro',
+      empresa: 'CONSYDE GR',
+      cargo: 'Gerencia de Proyectos',
+    },
+  ]}
+/>
+      {/* 07 / Cotización y contacto: papel cálido, panel azul tinta y acentos carmesí */}
       <section
         id="quote"
-        className={`relative overflow-hidden bg-light-surface-container-low py-section-lg transition-shadow duration-500 ${
+        aria-label="Contacto, ubicación y cotización"
+        className={`relative overflow-hidden bg-light-surface-variant text-light-primary transition-shadow duration-500 ${
           pulsing ? 'ring-2 ring-inset ring-light-secondary' : ''
         }`}
+        style={{
+          background: 'linear-gradient(180deg, #EDE3D5 0%, #F4EFE6 100%)',
+        }}
       >
-        <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-start">
-  <div className="order-last lg:order-none min-w-0">
-    <ContactInfo />
-  </div>
-          {submitted ? (
-            <div className="glass-light rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-md border border-light-outline-variant">
-              <h2 className="font-headline text-headline-md text-light-on-surface">
-                Envía tu mensaje en WhatsApp
-              </h2>
+        {/* Curvas de nivel topográficas tenues en el fondo */}
+        <svg
+          className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.12]"
+          viewBox="0 0 1200 620"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M-40 240 C 220 150, 420 290, 680 180 C 890 90, 1060 210, 1260 120"
+            fill="none"
+            stroke="#28547C"
+            strokeWidth="1"
+          />
+          <path
+            d="M-40 380 C 240 290, 450 420, 720 315 C 930 230, 1080 345, 1260 260"
+            fill="none"
+            stroke="#28547C"
+            strokeWidth="0.85"
+          />
+          <path
+            d="M-40 520 C 200 430, 400 570, 650 465 C 870 375, 1040 495, 1260 405"
+            fill="none"
+            stroke="#28547C"
+            strokeWidth="0.75"
+          />
+        </svg>
 
-              <p className="font-body text-body-md text-light-on-surface-variant max-w-lg text-pretty">
-                Preparamos tu solicitud. Para que la recibamos, envía el mensaje en WhatsApp.
-              </p>
+  <div className="relative z-10 max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg md:px-10 py-12 sm:py-section lg:py-24">
+    {/* Cabecera unificada */}
+    <div className="pb-gutter-xl lg:pb-12 border-b border-light-primary/15 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-gutter-lg">
+      <div className="flex flex-col gap-gutter-md max-w-3xl">
+        <div className="flex items-center gap-3">
+          <span className="w-1 h-4 bg-light-secondary shrink-0" aria-hidden="true" />
+          <span className="font-mono text-[10px] sm:text-[11px] font-medium tracking-widest text-light-secondary uppercase">
+            07 / HABLEMOS · ATENCIÓN DIRECTA CON INGENIERÍA
+          </span>
+        </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-gutter-md">
-                <a
-                  href={buildWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-cta-sheen btn-depth inline-flex items-center gap-gutter-sm rounded bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-sm font-label text-label-lg hover:bg-light-tertiary transition-colors"
-                >
-                  <WhatsAppIcon className="w-5 h-5 shrink-0" />
-                  <span>Abrir WhatsApp</span>
-                </a>
+        <h2 className="font-title font-semibold text-display-md-mobile md:text-display-md leading-tight tracking-tight text-light-primary text-balance">
+          ¿Listo para trazar tu proyecto con precisión milimétrica?
+        </h2>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setName('');
-                    setEmail('');
-                    setDetails('');
-                  }}
-                  className="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors"
-                >
-                  Enviar otra solicitud
-                </button>
-              </div>
+        <p className="font-body text-[14px] sm:text-[15px] leading-relaxed text-light-primary/70 max-w-2xl text-pretty">
+          Envíanos la ubicación o los alcances de tu predio para programar levantamiento topográfico, deslinde o proyecto arquitectónico.
+        </p>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-gutter-md shrink-0 w-full sm:w-auto">
+        <a
+          href="https://wa.me/525549424337?text=Hola%2C%20me%20gustar%C3%ADa%20cotizar%20un%20servicio."
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-3 px-gutter-lg py-gutter-md bg-light-secondary text-light-on-secondary font-body text-[14px] font-semibold tracking-wide transition-colors hover:bg-qc-burgundy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface w-full sm:w-auto"
+        >
+          <WhatsAppIcon className="w-4 h-4 shrink-0" />
+          <span>Cotizar por WhatsApp</span>
+          <span className="font-mono text-[15px]" aria-hidden="true">
+            →
+          </span>
+        </a>
+      </div>
+    </div>
+
+    {/* Cuerpo dividido */}
+    <div className="pt-gutter-xl lg:pt-12 relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-start">
+      <span
+        className="hidden lg:block pointer-events-none absolute left-1/2 top-12 -translate-x-1/2 -translate-y-1/2 font-mono text-[14px] text-light-primary/35 select-none"
+        aria-hidden="true"
+      >
+        +
+      </span>
+
+      {/* Contacto, horarios y mapa sobre panel azul tinta */}
+      <div className="order-last lg:order-none lg:col-span-6 lg:pr-12 min-w-0">
+        <div
+          className="relative overflow-hidden border border-light-primary/10 p-gutter-lg sm:p-gutter-xl text-light-surface shadow-[0_24px_48px_-28px_rgba(18,32,51,0.55)]"
+          style={{
+            background: 'linear-gradient(155deg, #122033 0%, #1B3550 55%, #1F3F5E 100%)',
+          }}
+        >
+          <span
+            className="pointer-events-none absolute top-0 left-0 h-1 w-16 bg-light-secondary"
+            aria-hidden="true"
+          />
+          <ContactInfo titleAs="h3" />
+        </div>
+      </div>
+
+      {/* Confirmación o formulario */}
+      <div className="lg:col-span-6 lg:border-l lg:border-light-primary/15 lg:pl-12 min-w-0">
+        {submitted ? (
+          <div className="py-gutter-xl lg:py-10 border-t border-light-primary/15 flex flex-col items-start gap-gutter-lg">
+            <span className="font-mono text-[11px] font-medium tracking-widest text-light-secondary uppercase">
+              SOLICITUD PREPARADA
+            </span>
+
+            <h3 className="font-title font-semibold text-headline-lg-mobile md:text-headline-lg leading-tight tracking-tight text-light-primary text-balance">
+              Envía tu mensaje en WhatsApp
+            </h3>
+
+            <p className="font-body text-[14px] sm:text-[15px] leading-relaxed text-light-primary/75 max-w-lg text-pretty">
+              Preparamos tu solicitud. Para que la recibamos, envía el mensaje en WhatsApp.
+            </p>
+
+            <div className="pt-gutter-sm flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-md sm:gap-gutter-lg w-full sm:w-auto">
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-3 px-gutter-lg py-gutter-md bg-light-secondary text-light-on-secondary font-body text-[14px] font-semibold tracking-wide transition-colors hover:bg-qc-burgundy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface"
+              >
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                <span>Abrir WhatsApp</span>
+                <span className="font-mono text-[15px]" aria-hidden="true">
+                  →
+                </span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setSubmitted(false);
+                  setName('');
+                  setEmail('');
+                  setDetails('');
+                }}
+                className="font-mono text-[11px] font-medium uppercase tracking-widest text-light-primary underline underline-offset-4 transition-colors hover:text-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+              >
+                Enviar otra solicitud
+              </button>
             </div>
-          ) : (
+          </div>
+        ) : (
+          <div className="flex flex-col gap-gutter-lg">
+            <div className="flex flex-col gap-gutter-md">
+              <span className="font-mono text-[10px] sm:text-[11px] font-medium tracking-widest text-light-secondary uppercase">
+                {cms?.cotizacionTag ?? 'RESPUESTA EN 24 H · SIN COMPROMISO'}
+              </span>
+
+              <h3 className="font-title font-semibold text-headline-lg-mobile md:text-headline-lg leading-tight tracking-tight text-light-primary text-balance">
+                {cms?.cotizacionTitulo ??
+                  'Recibe tu presupuesto técnico en menos de 24 horas'}
+              </h3>
+
+              <p className="font-body text-[14px] sm:text-[15px] leading-relaxed text-light-primary/75 text-pretty">
+                {cms?.cotizacionDescripcion ??
+                  'Con base en Naucalpan de Juárez, atendemos tanto proyectos industriales y comerciales como terrenos y casas particulares en todo el Estado de México y el Valle de México. Cuéntanos tu alcance y cotizamos sin compromiso.'}
+              </p>
+            </div>
+
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="glass-light rounded-lg p-gutter-lg md:p-gutter-xl border border-light-outline-variant flex flex-col gap-gutter-lg"
+              className="pt-gutter-lg border-t border-light-primary/15 flex flex-col gap-gutter-lg"
             >
-              <div className="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
-                <span className="font-mono text-mono-sm text-light-secondary uppercase">
-                  {cms?.cotizacionTag}
-                </span>
-
-                <h2 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
-                  {cms?.cotizacionTitulo}
-                </h2>
-
-                <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                  {cms?.cotizacionDescripcion}
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-gutter-xs">
-                <span className="font-mono text-mono-sm text-light-on-surface-variant uppercase">
+              {/* Tipo de solicitante */}
+              <div className="flex flex-col gap-gutter-sm">
+                <span className="font-mono text-[10px] font-medium tracking-widest text-light-primary/70 uppercase">
                   ¿Quién solicita?
                 </span>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <div
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+                  role="group"
+                  aria-label="Tipo de solicitante"
+                >
                   {(
                     [
                       ['commercial', 'Empresa / Comercial'],
                       ['residential', 'Particular / Residencial'],
                     ] as const
-                  ).map(([value, label]) => (
-                    <button
-                      key={value}
-                      type="button"
-                      aria-pressed={clientType === value}
-                      onClick={() => setClientType(value)}
-                      className={`py-gutter-sm px-gutter-md rounded border font-label text-label-lg transition-colors duration-state-change ${
-                        clientType === value
-                          ? 'bg-light-primary text-light-on-primary border-light-primary'
-                          : 'bg-light-surface text-light-on-surface border-light-outline-variant hover:border-light-primary'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
+                  ).map(([value, label]) => {
+                    const isActive = clientType === value;
+                    return (
+                      <button
+                        key={value}
+                        type="button"
+                        aria-pressed={isActive}
+                        onClick={() => setClientType(value)}
+                        className={`px-gutter-md py-3 border font-body text-[13px] tracking-wide text-center transition-colors cursor-pointer ${
+                          isActive
+                            ? 'border-light-primary bg-light-primary text-light-on-primary font-semibold'
+                            : 'border-light-primary/20 bg-white/60 text-light-primary hover:border-light-primary font-medium'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div className="flex flex-col gap-gutter-xs">
+              {/* Servicio */}
+              <div className="flex flex-col gap-gutter-sm">
                 <label
                   htmlFor="serviceOption"
-                  className="font-mono text-mono-sm text-light-on-surface-variant uppercase"
+                  className="font-mono text-[10px] font-medium tracking-widest text-light-primary/70 uppercase"
                 >
                   ¿Qué servicio necesitas?
                 </label>
@@ -602,7 +604,7 @@ export function HomePage({ cms: initialCms }: HomePageProps) {
                   id="serviceOption"
                   value={serviceOption}
                   onChange={(e) => setServiceOption(e.target.value as ServiceOption)}
-                  className={inputClass}
+                  className={quoteInputClass}
                 >
                   <option value="surveying">
                     Medición de terreno y límites (Topografía)
@@ -617,52 +619,97 @@ export function HomePage({ cms: initialCms }: HomePageProps) {
                 </select>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-                <div className="flex flex-col gap-gutter-xs">
-                  <label htmlFor="name" className="font-label text-label-md text-light-on-surface">
+              {/* Nombre y Correo */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div className="flex flex-col gap-gutter-sm">
+                  <label
+                    htmlFor="name"
+                    className="font-mono text-[11px] font-medium text-light-primary"
+                  >
                     Tu nombre o empresa *
                   </label>
 
                   <input
                     id="name"
                     type="text"
+                    required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className={inputClass}
+                    placeholder="Ej. Constructora Valle / Arq. Mendoza"
+                    className={quoteInputClass}
                   />
                 </div>
 
-                <div className="flex flex-col gap-gutter-xs">
-                  <label htmlFor="email" className="font-label text-label-md text-light-on-surface">
+                <div className="flex flex-col gap-gutter-sm">
+                  <label
+                    htmlFor="email"
+                    className="font-mono text-[11px] font-medium text-light-primary"
+                  >
                     Correo electrónico *
                   </label>
 
                   <input
                     id="email"
                     type="email"
+                    required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className={inputClass}
+                    placeholder="correo@empresa.com"
+                    className={quoteInputClass}
                   />
                 </div>
               </div>
 
-              {formError && (
-                <p role="alert" className="font-body text-body-sm text-light-secondary font-medium">
-                  {formError}
-                </p>
-              )}
+              {/* Ubicación o alcance */}
+              <div className="flex flex-col gap-gutter-sm">
+                <label
+                  htmlFor="details"
+                  className="font-mono text-[11px] font-medium text-light-primary"
+                >
+                  Ubicación del predio o alcance (opcional)
+                </label>
 
-              <button
-                type="submit"
-                className="btn-cta-sheen btn-depth self-end inline-flex items-center justify-center gap-gutter-sm rounded bg-light-secondary text-light-on-secondary px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change hover:bg-light-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
-              >
-                Enviar por WhatsApp
-              </button>
+                <input
+                  id="details"
+                  type="text"
+                  value={details}
+                  onChange={(e) => setDetails(e.target.value)}
+                  placeholder="Municipio, superficie aproximada o tipo de entrega (DWG, BIM, deslinde)"
+                  className={quoteInputClass}
+                />
+              </div>
+
+              {/* Error y botón principal */}
+              <div className="pt-gutter-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+                {formError ? (
+                  <p
+                    role="alert"
+                    className="font-mono text-[11px] font-medium text-light-secondary underline underline-offset-4"
+                  >
+                    {formError}
+                  </p>
+                ) : (
+                  <span className="hidden sm:block" aria-hidden="true" />
+                )}
+
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-3 px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary font-body text-[14px] font-semibold tracking-wide transition-colors hover:bg-light-secondary active:opacity-90 cursor-pointer w-full sm:w-auto sm:ml-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface"
+                >
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                  <span>Enviar por WhatsApp</span>
+                  <span className="font-mono text-[15px]" aria-hidden="true">
+                    →
+                  </span>
+                </button>
+              </div>
             </form>
-          )}
-        </div>
-      </section>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
     </Layout>
   );
 }

@@ -14,6 +14,13 @@ const SERVICE_OPTIONS: Record<ServiceOption, string> = {
   combined: 'Proyecto completo (Topografía + Arquitectura)',
 };
 
+const SERVICE_LABELS: Record<ServiceOption, string> = {
+  surveying: 'Topografía y Deslindes',
+  architecture: 'Diseño Arquitectónico y BIM',
+  construction: 'Supervisión Topográfica y Control en Obra',
+  combined: 'Proyecto Integral (Topografía + Arquitectura)',
+};
+
 export type ContactoCMS = {
   tag?: string;
   titulo?: string;
@@ -45,7 +52,7 @@ const socialClass =
 const CONTACTO_QUERY = `*[_type == "contacto"] | order((_id == "contacto") desc, _updatedAt desc)[0]`;
 
 const inputClass =
-  'rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary';
+  'w-full rounded-none bg-white border border-light-primary/15 px-gutter-md py-3 font-body text-[14px] text-light-primary placeholder:text-light-primary/40 outline-none transition-colors focus:border-light-secondary focus-visible:ring-2 focus-visible:ring-light-secondary/25';
 
 const labelClass = 'font-label text-label-md text-light-on-surface';
 
@@ -57,13 +64,11 @@ const whatsAppUrl = (text: string) =>
 
 export function ContactPage({ cms: initialCms }: { cms?: ContactoCMS }) {
   const [cms, setCms] = useState<ContactoCMS | undefined>(initialCms);
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    service: 'surveying' as ServiceOption,
-    message: '',
-  });
+  const [clientType, setClientType] = useState<'commercial' | 'residential'>('commercial');
+  const [serviceOption, setServiceOption] = useState<ServiceOption>('surveying');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [details, setDetails] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [sentUrl, setSentUrl] = useState<string | null>(null);
 
@@ -99,31 +104,32 @@ export function ContactPage({ cms: initialCms }: { cms?: ContactoCMS }) {
     };
   }, [initialCms]);
 
-  const update = (field: keyof typeof form, value: string) =>
-    setForm((prev) => ({ ...prev, [field]: value }));
-
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (!form.name.trim()) {
+    if (!name.trim()) {
       setFormError('Por favor ingresa tu nombre completo o razón social.');
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setFormError('Por favor ingresa un correo electrónico válido.');
       return;
     }
 
     setFormError(null);
 
+    const clientLabel =
+      clientType === 'commercial'
+        ? 'Empresa / Comercial'
+        : 'Particular / Residencial';
     const lines = [
-      'Hola, me pongo en contacto desde el sitio web de Topografía & Arquitectura QC:',
-      `• Nombre / Empresa: ${form.name.trim()}`,
-      `• Correo: ${form.email.trim()}`,
-      form.phone.trim() ? `• Teléfono: ${form.phone.trim()}` : null,
-      `• Servicio: ${SERVICE_OPTIONS[form.service]}`,
-      form.message.trim() ? `• Mensaje: ${form.message.trim()}` : null,
+      'Hola, solicito una cotización desde el sitio web de Topografía & Arquitectura QC:',
+      `• Tipo de cliente: ${clientLabel}`,
+      `• Disciplina: ${SERVICE_LABELS[serviceOption]}`,
+      `• Nombre / Empresa: ${name.trim()}`,
+      `• Correo: ${email.trim()}`,
+      details.trim() ? `• Detalles del proyecto: ${details.trim()}` : null,
     ].filter(Boolean);
 
     const url = whatsAppUrl(lines.join('\n'));
@@ -238,62 +244,136 @@ export function ContactPage({ cms: initialCms }: { cms?: ContactoCMS }) {
                   {cms?.formTitulo ?? 'Cuéntanos sobre tu proyecto'}
                 </h2>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-                  {(
-                    [
-                      ['name', 'Tu nombre o empresa *', 'text', 'name'],
-                      ['email', 'Correo electrónico *', 'email', 'email'],
-                      ['phone', 'Teléfono', 'tel', 'tel'],
-                    ] as const
-                  ).map(([field, label, type, autoComplete]) => (
-                    <div key={field} className="flex flex-col gap-gutter-xs">
-                      <label htmlFor={field} className={labelClass}>{label}</label>
-                      <input
-                        id={field}
-                        type={type}
-                        autoComplete={autoComplete}
-                        value={form[field]}
-                        onChange={(e) => update(field, e.target.value)}
-                        className={inputClass}
-                      />
-                    </div>
-                  ))}
+                <div className="flex flex-col gap-gutter-sm">
+                  <span className="font-mono text-[10px] font-medium tracking-widest text-light-primary/70 uppercase">
+                    ¿Quién solicita?
+                  </span>
+                  <div
+                    className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+                    role="group"
+                    aria-label="Tipo de solicitante"
+                  >
+                    {(
+                      [
+                        ['commercial', 'Empresa / Comercial'],
+                        ['residential', 'Particular / Residencial'],
+                      ] as const
+                    ).map(([value, label]) => {
+                      const isActive = clientType === value;
+                      return (
+                        <button
+                          key={value}
+                          type="button"
+                          aria-pressed={isActive}
+                          onClick={() => setClientType(value)}
+                          className={`px-gutter-md py-3 border font-body text-[13px] tracking-wide text-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 ${
+                            isActive
+                              ? 'border-light-primary bg-light-primary text-light-on-primary font-semibold'
+                              : 'border-light-primary/20 bg-white/60 text-light-primary hover:border-light-primary font-medium'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
-                  <div className="flex flex-col gap-gutter-xs">
-                    <label htmlFor="service" className={labelClass}>Servicio</label>
-                    <select
-                      id="service"
-                      value={form.service}
-                      onChange={(e) => update('service', e.target.value)}
-                      className={inputClass}
+                <div className="flex flex-col gap-gutter-sm">
+                  <label
+                    htmlFor="serviceOption"
+                    className="font-mono text-[10px] font-medium tracking-widest text-light-primary/70 uppercase"
+                  >
+                    ¿Qué servicio necesitas?
+                  </label>
+                  <select
+                    id="serviceOption"
+                    value={serviceOption}
+                    onChange={(e) => setServiceOption(e.target.value as ServiceOption)}
+                    className={inputClass}
+                  >
+                    {Object.entries(SERVICE_OPTIONS).map(([value, label]) => (
+                      <option key={value} value={value}>{label}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div className="flex flex-col gap-gutter-sm">
+                    <label
+                      htmlFor="name"
+                      className="font-mono text-[11px] font-medium text-light-primary"
                     >
-                      {Object.entries(SERVICE_OPTIONS).map(([value, label]) => (
-                        <option key={value} value={value}>{label}</option>
-                      ))}
-                    </select>
+                      Tu nombre o empresa *
+                    </label>
+                    <input
+                      id="name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Ej. Constructora Valle / Arq. Mendoza"
+                      className={inputClass}
+                    />
+                  </div>
+                  <div className="flex flex-col gap-gutter-sm">
+                    <label
+                      htmlFor="email"
+                      className="font-mono text-[11px] font-medium text-light-primary"
+                    >
+                      Correo electrónico *
+                    </label>
+                    <input
+                      id="email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="correo@empresa.com"
+                      className={inputClass}
+                    />
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-gutter-xs">
-                  <label htmlFor="message" className={labelClass}>Mensaje</label>
-                  <textarea
-                    id="message"
-                    rows={5}
-                    value={form.message}
-                    onChange={(e) => update('message', e.target.value)}
+                  <label
+                    htmlFor="details"
+                    className="font-mono text-[11px] font-medium text-light-primary"
+                  >
+                    Ubicación del predio o alcance (opcional)
+                  </label>
+                  <input
+                    id="details"
+                    type="text"
+                    value={details}
+                    onChange={(e) => setDetails(e.target.value)}
+                    placeholder="Municipio, superficie aproximada o tipo de entrega (DWG, BIM, deslinde)"
                     className={inputClass}
                   />
                 </div>
 
-                {formError && (
-                  <p role="alert" className="font-body text-body-sm text-light-secondary font-medium">
-                    {formError}
-                  </p>
-                )}
-
-                <button type="submit" className={`${ctaClass} self-end`}>
-                  Enviar por WhatsApp
-                </button>
+                <div className="pt-gutter-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+                  {formError ? (
+                    <p
+                      role="alert"
+                      className="font-mono text-[11px] font-medium text-light-secondary underline underline-offset-4"
+                    >
+                      {formError}
+                    </p>
+                  ) : (
+                    <span className="hidden sm:block" aria-hidden="true" />
+                  )}
+                  <button
+                    type="submit"
+                    className="inline-flex items-center justify-center gap-3 px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary font-body text-[14px] font-semibold tracking-wide transition-colors hover:bg-light-secondary active:opacity-90 cursor-pointer w-full sm:w-auto sm:ml-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                    <span>Enviar por WhatsApp</span>
+                    <span className="font-mono text-[15px]" aria-hidden="true">
+                      →
+                    </span>
+                  </button>
+                </div>
               </form>
             )}
           </div>

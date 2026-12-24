@@ -219,7 +219,7 @@ export function Visor3D({ model, onModelChange, names, coordinates, details }: P
   return (
     <section className="bg-light-primary text-light-on-primary">
       <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
-        <div className="flex gap-gutter-sm overflow-x-auto py-1" aria-label="Tipología">
+        <div className="flex gap-gutter-sm overflow-x-auto py-gutter-xs" aria-label="Tipología">
           {MODEL_IDS.map((id) => (
             <button key={id} type="button" aria-pressed={model === id} onClick={() => onModelChange(id)} className={chip(model === id)}>
               {names[id]}

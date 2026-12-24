@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { CountUpMetric } from './CountUpMetric';
+import { TopographicBackdrop } from './TopographicBackdrop';
 import type { ServicioItem, MetricaItem, ServiceOption } from '../data/services';
 
 interface ServicesMetricsProps {
@@ -29,103 +30,132 @@ export function ServicesMetrics({
   return (
     <section
       id="services"
-      className="relative overflow-hidden bg-light-primary text-light-on-primary py-section-lg"
+      className="relative overflow-hidden bg-light-primary border-b border-light-on-primary/20 text-light-on-primary"
+      style={{
+        background: 'linear-gradient(135deg, #13293F 0%, #193450 54%, #1F3F5E 100%)',
+      }}
     >
-      <div className="relative max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-xl border-b border-light-on-primary/20">
-          <div className="flex flex-col gap-gutter-sm max-w-2xl">
-            <span className="font-mono text-mono-sm text-light-secondary-container uppercase">
-              {tag}
-            </span>
+      <TopographicBackdrop tone="dark" />
+      <div className="relative z-10 max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg md:px-10 py-section lg:py-24">
+        {/* Encabezado + Franja abierta del Visor 3D (sin tarjeta ni fondo sólido) */}
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl pb-12 border-b border-light-on-primary/15 items-end">
+          <span
+            className="hidden lg:block absolute right-0 -bottom-2.5 font-mono text-[12px] leading-none text-light-secondary-container select-none"
+            aria-hidden="true"
+          >
+            +
+          </span>
 
-            <h2 className="font-display text-display-md-mobile md:text-display-md text-light-on-primary text-balance">
-              {titulo}
-            </h2>
+          <div className="lg:col-span-7 flex flex-col gap-3">
+            {tag && (
+              <div className="inline-flex items-center gap-2.5">
+                <span
+                  className="w-4 h-1 bg-light-secondary-container inline-block shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-[11px] font-medium tracking-widest text-light-secondary-container uppercase">
+                  {tag}
+                </span>
+              </div>
+            )}
 
-            <p className="font-body text-body-md text-light-on-primary/85 text-pretty">
-              {descripcion}
-            </p>
+            {titulo && (
+              <h2 className="font-title font-semibold text-display-md-mobile lg:text-display-md leading-snug tracking-tight text-light-on-primary text-balance">
+                {titulo}
+              </h2>
+            )}
+
+            {descripcion && (
+              <p className="font-body text-[14px] sm:text-[15px] leading-relaxed text-light-on-primary/85 max-w-2xl text-pretty">
+                {descripcion}
+              </p>
+            )}
           </div>
 
-          <Link
-            to={viewerRoute}
-            className="group shrink-0 self-stretch md:self-auto md:max-w-sm flex items-center gap-gutter-md rounded-md bg-light-secondary-container p-gutter-md text-light-primary shadow-lg hover:scale-[1.03] motion-reduce:hover:scale-100 transition-transform focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-light-on-primary"
-          >
-            <span className="relative flex h-14 w-14 shrink-0 items-center justify-center">
-              {/* Anillo animado para llamar la atención */}
-              <span
-                className="absolute inset-1 rounded-full bg-light-primary/30 motion-safe:animate-ping"
-                aria-hidden="true"
-              />
-              <span
-                className="material-symbols-outlined relative !text-[40px]"
-                aria-hidden="true"
-              >
+          <div className="lg:col-span-5 flex flex-col items-start lg:items-end gap-3 lg:border-l lg:border-light-on-primary/15 lg:pl-gutter-xl">
+            <p className="font-display font-semibold text-[13px] sm:text-[14px] leading-snug text-light-on-primary lg:text-right">
+              Te invitamos a ver nuestros modelos en 3D
+            </p>
+            <Link
+              to={viewerRoute}
+              className="group inline-flex items-center gap-2.5 px-5 py-3 border border-light-secondary-container text-light-secondary-container hover:bg-light-secondary-container hover:text-light-primary font-label text-[13px] font-semibold tracking-wide transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary-container focus-visible:ring-offset-2 focus-visible:ring-offset-light-primary"
+            >
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                 view_in_ar
               </span>
-            </span>
-
-            <span className="flex flex-col gap-gutter-xs">
-              <span className="font-headline text-title-lg leading-snug">
-                Te invitamos a ver nuestros modelos en 3D
+              <span>{viewerLabel ?? 'Abrir Visor 3D'}</span>
+              <span
+                className="font-mono text-[14px] transition-transform group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0"
+                aria-hidden="true"
+              >
+                →
               </span>
-              <span className="font-label text-label-lg underline underline-offset-4">
-                {viewerLabel ?? 'Abrir Visor 3D'}
-              </span>
-            </span>
-          </Link>
+            </Link>
+          </div>
         </div>
 
+        {/* Filas de servicios (láminas sin marco con escuadras de registro) */}
         {servicios.map((s, idx) => {
           // Filas pares: imagen a la izquierda. Impares: imagen a la derecha.
           const invertido = idx % 2 === 1;
+          const hasBottomBorder = idx < servicios.length - 1 || metricas.length > 0;
 
           return (
             <button
               key={s.n}
               type="button"
               onClick={() => onServiceSelect(s.option)}
-              className="text-left group grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center py-gutter-lg border-b border-light-on-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary-container"
+              className={`w-full text-left group py-12 lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary-container focus-visible:ring-inset ${
+                hasBottomBorder ? 'border-b border-light-on-primary/15' : ''
+              }`}
             >
               {/* El contenedor se dibuja siempre para conservar la alternancia */}
-              <div
-                className={`md:col-span-5 aspect-[16/10] w-full overflow-hidden rounded-sm bg-light-on-primary/10 ${
-                  invertido ? 'md:order-2' : ''
-                }`}
-              >
-                {s.imagen ? (
-                  <img
-                    src={s.imagen}
-                    alt={s.imagenAlt || s.titulo}
-                    loading="lazy"
-                    className="w-full h-full object-cover editorial-img"
+              <div className={`lg:col-span-5 ${invertido ? 'lg:order-2' : ''}`}>
+                <div className="relative p-1.5">
+                  <span
+                    className="pointer-events-none absolute top-0 left-0 w-3 h-3 border-t border-l border-light-secondary-container"
+                    aria-hidden="true"
                   />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center">
-                    <span
-                      className="material-symbols-outlined text-display-md text-light-on-primary/40"
-                      aria-hidden="true"
-                    >
-                      image
-                    </span>
+                  <span
+                    className="pointer-events-none absolute bottom-0 right-0 w-3 h-3 border-b border-r border-light-secondary-container"
+                    aria-hidden="true"
+                  />
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-light-primary/60">
+                    {s.imagen ? (
+                      <img
+                        src={s.imagen}
+                        alt={s.imagenAlt || s.titulo}
+                        loading="lazy"
+                        className="w-full h-full object-cover editorial-img transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <span
+                          className="material-symbols-outlined text-[40px] text-light-on-primary/35"
+                          aria-hidden="true"
+                        >
+                          image
+                        </span>
+                      </div>
+                    )}
                   </div>
-                )}
+                </div>
               </div>
 
               <div
-                className={`md:col-span-7 flex flex-col gap-gutter-md border-light-secondary-container border-l-2 pl-gutter-lg ${
-                  invertido ? 'md:order-1 md:border-l-0 md:pl-0 md:border-r-2 md:pr-gutter-lg' : ''
+                className={`lg:col-span-7 flex flex-col gap-gutter-md border-l border-light-secondary-container/70 pl-5 sm:pl-gutter-lg ${
+                  invertido ? 'lg:order-1 lg:border-l-0 lg:pl-0 lg:border-r lg:pr-gutter-lg' : ''
                 }`}
               >
-                <div className="flex items-center justify-between gap-gutter-sm">
-                  <span className="font-mono text-mono-sm text-light-secondary-container uppercase">
+                <div className="flex items-center justify-between gap-gutter-md">
+                  <span className="font-mono text-[11px] font-medium tracking-widest text-light-secondary-container uppercase">
                     {s.tag}
                   </span>
 
-                  <span className="font-label text-label-lg text-light-secondary-container inline-flex items-center gap-gutter-xs">
-                    Consultar{' '}
+                  <span className="font-label text-[11px] font-medium tracking-wider uppercase text-light-secondary-container inline-flex items-center gap-1.5 shrink-0">
+                    Consultar
                     <span
-                      className="material-symbols-outlined text-title-md arrow-shift"
+                      className="material-symbols-outlined text-[16px] arrow-shift"
                       aria-hidden="true"
                     >
                       north_east
@@ -133,40 +163,54 @@ export function ServicesMetrics({
                   </span>
                 </div>
 
-                <h3 className="font-headline text-headline-md text-light-on-primary group-hover:text-light-secondary-container transition-colors duration-state-change">
+                <h3 className="font-title font-semibold text-title-lg leading-snug tracking-tight text-light-on-primary group-hover:text-light-secondary-container transition-colors duration-state-change">
                   {s.titulo}
                 </h3>
 
-                <p className="font-body text-body-md text-light-on-primary/85 text-pretty max-w-xl">
+                <p className="font-body text-[14px] sm:text-[15px] leading-relaxed text-light-on-primary/85 text-pretty max-w-xl">
                   {s.descripcion}
                 </p>
 
-                <div className="flex flex-wrap gap-gutter-md pt-gutter-xs font-mono text-mono-sm text-light-on-primary/80">
-                  {s.tags.map((tagItem, i) => (
-                    <Fragment key={tagItem}>
-                      {i > 0 && <span>·</span>}
-                      <span>{tagItem}</span>
-                    </Fragment>
-                  ))}
-                </div>
+                {s.tags.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-gutter-sm font-mono text-[11px] tracking-wide text-light-on-primary/70 uppercase">
+                    {s.tags.map((tagItem, i) => (
+                      <Fragment key={tagItem}>
+                        {i > 0 && (
+                          <span className="text-light-secondary-container" aria-hidden="true">
+                            ·
+                          </span>
+                        )}
+                        <span>{tagItem}</span>
+                      </Fragment>
+                    ))}
+                  </div>
+                )}
               </div>
             </button>
           );
         })}
 
+        {/* Franja de métricas alineada al estilo abierto sin tarjeta glass-dark */}
         {metricas.length > 0 && (
-          <div className="glass-dark rounded-md p-gutter-lg grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <div className="relative pt-12 lg:pt-section grid grid-cols-2 lg:grid-cols-4 gap-gutter-xl lg:gap-10">
+            <span
+              className="hidden lg:block absolute right-0 -top-2 font-mono text-[12px] leading-none text-light-secondary-container select-none"
+              aria-hidden="true"
+            >
+              +
+            </span>
+
             {metricas.map((m) => (
               <div
                 key={m.n}
-                className="flex flex-col gap-gutter-sm border-l-2 border-light-secondary-container pl-gutter-md"
+                className="flex flex-col gap-2.5 border-l border-light-secondary-container/80 pl-5"
               >
                 {m.imagen && (
                   <img
                     src={m.imagen}
                     alt=""
                     aria-hidden="true"
-                    className="w-10 h-10 object-contain"
+                    className="w-9 h-9 object-contain opacity-90"
                   />
                 )}
 
@@ -174,10 +218,9 @@ export function ServicesMetrics({
                   target={m.valor}
                   prefix={m.prefijo}
                   suffix={m.sufijo}
-                  fallbackText={`${m.prefijo}${m.valor}${m.sufijo}`}
                 />
 
-                <span className="font-body text-body-sm text-light-on-primary/85">
+                <span className="font-body text-[13px] leading-snug text-light-on-primary/85">
                   {m.texto}
                 </span>
               </div>

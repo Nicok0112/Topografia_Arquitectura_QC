@@ -4,16 +4,21 @@ interface CountUpMetricProps {
   target: number;
   prefix?: string;
   suffix?: string;
-  fallbackText: string;
+  className?: string;
+  affixClassName?: string;
 }
+
+const DEFAULT_CLASS =
+  'font-mono text-[14px] leading-none text-qc-crimson-light tabular-nums';
 
 export function CountUpMetric({
   target,
   prefix = '',
   suffix = '',
-  fallbackText,
+  className = DEFAULT_CLASS,
+  affixClassName = '',
 }: CountUpMetricProps) {
-  const [displayValue, setDisplayValue] = useState(fallbackText);
+  const [displayNumber, setDisplayNumber] = useState(target);
   const elRef = useRef<HTMLSpanElement>(null);
   const countedRef = useRef(false);
 
@@ -27,38 +32,31 @@ export function CountUpMetric({
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReduced || !('IntersectionObserver' in window)) {
-      setDisplayValue(fallbackText);
+      setDisplayNumber(target);
       return;
     }
-
-    const animate = () => {
-      if (countedRef.current) return;
-      countedRef.current = true;
-      const duration = 700;
-      let start: number | null = null;
-
-      const step = (ts: number) => {
-        if (start === null) start = ts;
-        const progress = Math.min((ts - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const current = Math.round(eased * target);
-        setDisplayValue(`${prefix}${current}${suffix}`);
-        if (progress < 1) {
-          window.requestAnimationFrame(step);
-        } else {
-          setDisplayValue(`${prefix}${target}${suffix}`);
-        }
-      };
-      window.requestAnimationFrame(step);
-    };
 
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            animate();
-            io.disconnect();
-          }
+          if (!entry.isIntersecting || countedRef.current) return;
+          countedRef.current = true;
+          io.disconnect();
+
+          const duration = 900;
+          let start: number | null = null;
+          const step = (ts: number) => {
+            if (start === null) start = ts;
+            const progress = Math.min((ts - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            setDisplayNumber(Math.round(eased * target));
+            if (progress < 1) {
+              window.requestAnimationFrame(step);
+            } else {
+              setDisplayNumber(target);
+            }
+          };
+          window.requestAnimationFrame(step);
         });
       },
       { threshold: 0.2 }
@@ -66,14 +64,13 @@ export function CountUpMetric({
 
     io.observe(el);
     return () => io.disconnect();
-  }, [target, prefix, suffix, fallbackText]);
+  }, [target]);
 
   return (
-    <span
-      ref={elRef}
-      className="font-mono text-mono-sm text-light-secondary-container tabular-nums"
-    >
-      {displayValue}
+    <span ref={elRef} className={className}>
+      {prefix ? <span className={affixClassName}>{prefix}</span> : null}
+      <span className="tabular-nums">{displayNumber}</span>
+      {suffix ? <span className={affixClassName}>{suffix}</span> : null}
     </span>
   );
 }

@@ -19,7 +19,7 @@ export function FloatingQuoteCue({ visible }: FloatingQuoteCueProps) {
       }`}
     >
       <span className="w-2 h-2 rounded-full bg-light-secondary animate-pulse" aria-hidden="true" />
-      <span className="font-label text-label-md whitespace-nowrap">Cotiza tu proyecto en 48 h</span>
+      <span className="font-label text-[13px] whitespace-nowrap">Cotiza tu proyecto en 48 h</span>
       <span
         className="material-symbols-outlined text-title-md text-light-secondary arrow-shift"
         aria-hidden="true"

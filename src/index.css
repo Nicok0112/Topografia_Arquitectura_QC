@@ -1,8 +1,40 @@
+/* stylelint-disable-next-line at-rule-no-unknown */
 @tailwind base;
+/* stylelint-disable-next-line at-rule-no-unknown */
 @tailwind components;
+/* stylelint-disable-next-line at-rule-no-unknown */
 @tailwind utilities;
 
+@font-face {
+  font-family: "Rockstar";
+  src: url("/fonts/Rockstar-ExtraBold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+body {
+  font-family: "Platypi", "Source Sans 3", "Inter", sans-serif;
+}
+
+.font-display {
+  font-family: "Anton", "Rockstar", "Barlow Condensed", "Source Sans 3", "Inter", sans-serif;
+}
+
+.font-sans {
+  font-family: "Platypi", "Source Sans 3", "Inter", sans-serif;
+}
+
+.font-mono {
+  font-family: "IBM Plex Mono", monospace;
+}
+
 @layer base {
+  body {
+    /* stylelint-disable-next-line at-rule-no-unknown */
+    @apply font-body;
+  }
+
   .material-symbols-outlined,
   .material-symbols-rounded,
   .material-symbols-sharp,
@@ -16,17 +48,6 @@
     white-space: nowrap;
     direction: ltr;
     vertical-align: middle;
-  }
-
-  .font-display,
-  .font-headline {
-    font-family: 'Anton', serif !important;
-  }
-
-  .font-title,
-  .font-body,
-  .font-label {
-    font-family: 'Raleway', sans-serif !important;
   }
 }
 
@@ -270,7 +291,8 @@ details[open] .faq-chevron {
   }
   .btn-cta-sheen::after,
   .scroll-cue-line,
-  .quote-form-pulse {
+  .quote-form-pulse,
+  .animate-marquee {
     animation: none !important;
   }
   .arch-svg-root,
@@ -298,13 +320,83 @@ details[open] .faq-chevron {
     transition: none !important;
   }
 }
-
-/* src/index.css, al final del archivo */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
+@keyframes marquee {  
+  0% {
+    transform: translateX(0%);
   }
-  to {
+  100% {
     transform: translateX(-50%);
   }
 }
+
+.material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .hero-atmo-bg {
+      background:
+        radial-gradient(ellipse 46% 52% at 78% 40%, rgba(40, 84, 124, 0.13) 0%, transparent 72%),
+        radial-gradient(ellipse 38% 42% at 62% 68%, rgba(200, 147, 59, 0.11) 0%, transparent 70%),
+        linear-gradient(158deg, #F4EFE6 0%, #F1EAE0 55%, #EAE4DA 100%);
+    }
+    .btn-qc-crimson {
+      background: linear-gradient(135deg, #B51A32 0%, #941529 100%);
+    }
+    .btn-qc-crimson:hover {
+      background: linear-gradient(135deg, #981529 0%, #851226 100%);
+    }
+    .hero-display-h1 {
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .qc-link-anim {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .qc-link-anim::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background-color: #B51A32;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 240ms ease;
+    }
+    .qc-link-anim-light::after {
+      background-color: currentColor;
+    }
+    .qc-link-anim:hover::after {
+      transform: scaleX(1);
+    }
+    .qc-title-bar-3px {
+      border-left: 3px solid #B51A32;
+      padding-left: 1rem;
+    }
+    .qc-escalimetro {
+      background-image: repeating-linear-gradient(
+        to right,
+        rgba(40, 84, 124, 0.38) 0,
+        rgba(40, 84, 124, 0.38) 1px,
+        transparent 1px,
+        transparent 16px
+      );
+    }
+    details[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+    .faq-chevron {
+      transition: transform 200ms ease;
+    }
+    [hidden] { display: none !important; }

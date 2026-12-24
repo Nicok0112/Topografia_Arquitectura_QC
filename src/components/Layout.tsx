@@ -4,6 +4,7 @@ import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import { SanitySeoData, useSeo } from '../hooks/useSeo';
 import { CookieBanner } from './CookieBanner';
 import { FloatingQuoteCue } from './FloatingQuoteCue';
+import { FloatingWhatsApp } from './FloatingWhatsApp';
 import { Footer } from './Footer';
 import { Navbar } from './Navbar';
 
@@ -99,6 +100,7 @@ export function Layout({
         <Footer />
       </div>
       <FloatingQuoteCue visible={showFloatingCue} />
+      <FloatingWhatsApp />
       <CookieBanner />
     </div>
   );

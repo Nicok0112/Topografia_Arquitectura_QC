@@ -115,7 +115,7 @@ function renderSpans(block: PortableTextBlock, keyPrefix: string) {
         node = <em>{node}</em>;
       } else if (mark === 'code') {
         node = (
-          <code className="font-mono text-mono-sm bg-light-surface-container-low px-1 py-0.5 rounded text-light-primary">
+          <code className="font-mono text-mono-sm bg-light-surface-container-low px-gutter-xs py-0.5 rounded text-light-primary">
             {node}
           </code>
         );
@@ -507,8 +507,8 @@ export function BlogArticleDetailPage() {
                     const ListTag = entry.listType === 'number' ? 'ol' : 'ul';
                     const listClass =
                       entry.listType === 'number'
-                        ? 'list-decimal pl-6 flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant leading-relaxed'
-                        : 'list-disc pl-6 flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant leading-relaxed';
+                        ? 'list-decimal pl-gutter-lg flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant leading-relaxed'
+                        : 'list-disc pl-gutter-lg flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant leading-relaxed';
 
                     return (
                       <ListTag key={`list-${groupIdx}`} className={listClass}>

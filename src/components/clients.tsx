@@ -1,82 +1,86 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import type { ClienteItem } from '../data/clients';
 
 interface ClientsCarouselProps {
   clientes: ClienteItem[];
-  tag?: string;
+  tag?: string; // se conserva por compatibilidad; este diseño no lo usa
   titulo?: string;
+  nota?: string; // se conserva por compatibilidad; este diseño no lo usa
+  id?: string;
 }
 
-export function ClientsCarousel({ clientes, tag, titulo }: ClientsCarouselProps) {
-  const [isPaused, setIsPaused] = useState(false);
-  const [reduceMotion, setReduceMotion] = useState(false);
+const EFFECT =
+  'transition-transform duration-300 group-hover:scale-105 group-focus-visible:scale-105';
 
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduceMotion(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setReduceMotion(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, []);
-
-  if (clientes.length === 0) return null;
-
-  const track = [...clientes, ...clientes];
+/** Da a todos los logos un área visual similar. */
+function ClientLogo({ src, alt }: { src: string; alt: string }) {
+  const [ratio, setRatio] = useState(3);
+  const height = Math.min(Math.sqrt(6400 / ratio), 64, 220 / ratio);
 
   return (
-    <section className="bg-light-surface-container-low border-b border-light-outline-variant py-section-lg overflow-hidden">
-      <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
-        <div className="flex flex-col items-center text-center gap-gutter-sm">
-          {tag && (
-            <span className="font-mono text-[14px] tracking-[0.15em] text-light-secondary uppercase">
-              {tag}
-            </span>
-          )}
+    <img
+      src={src}
+      alt={alt}
+      onLoad={(event) => {
+        const { naturalWidth, naturalHeight } = event.currentTarget;
+        if (naturalWidth && naturalHeight) setRatio(naturalWidth / naturalHeight);
+      }}
+      style={{ width: height * ratio, height }}
+      className={`max-w-full object-contain brightness-0 invert ${EFFECT}`}
+    />
+  );
+}
 
-          <h2 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
-            {titulo ?? 'Empresas con las que hemos trabajado'}
-          </h2>
-        </div>
+export function ClientsCarousel({
+  clientes,
+  titulo = 'Empresas que confían en nosotros',
+  id = 'clientes',
+}: ClientsCarouselProps) {
+  if (clientes.length === 0) return null;
 
-        <div
-          className="relative w-full overflow-hidden"
-          style={{
-            maskImage:
-              'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
-            WebkitMaskImage:
-              'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
-          }}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-titulo`}
+      className="border-b border-light-on-primary/15 bg-light-primary px-gutter-lg py-section"
+    >
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-gutter-md">
+        <h2
+          id={`${id}-titulo`}
+          className="text-center font-display text-headline-lg-mobile md:text-headline-lg text-light-on-primary text-balance"
         >
-          <div
-            className="flex w-max gap-gutter-xl"
-            style={{
-              animation: reduceMotion ? 'none' : 'marquee 60s linear infinite',
-              animationPlayState: isPaused ? 'paused' : 'running',
-              willChange: 'transform',
-            }}
-          >
-            {track.map((c, i) => {
-              const isDuplicate = i >= clientes.length;
-              return (
-                <div
-                  key={`${c.n}-${i}`}
-                  title={c.nombre}
-                  aria-hidden={isDuplicate}
-                  className="w-80 h-44 shrink-0 flex items-center justify-center rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-gutter-xl opacity-90 hover:opacity-100 transition-opacity duration-state-change"
-                >
-                  <img
-                    src={c.logo}
-                    alt={isDuplicate ? '' : c.nombre ?? 'Cliente'}
-                    className="max-h-28 max-w-full object-contain"
-                    loading="lazy"
-                  />
-                </div>
-              );
-            })}
-          </div>
-        </div>
+          {titulo}
+        </h2>
+
+        <ul
+          role="list"
+          className="mt-gutter-lg grid w-full grid-cols-2 gap-gutter-md sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 lg:gap-gutter-lg"
+        >
+          {clientes.map((c) => {
+            const marca = c.logo ? (
+              <ClientLogo src={c.logo} alt={c.nombre} />
+            ) : (
+              <span className={`font-title text-2xl font-semibold text-light-on-primary ${EFFECT}`}>
+                {c.nombre}
+              </span>
+            );
+            const logoClass =
+              'group flex min-h-32 h-full items-center justify-center px-gutter-sm py-gutter-lg sm:px-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-primary';
+
+            return (
+              <li key={c.n} className="min-w-0">
+                {c.href ? (
+                  <Link to={c.href} className={logoClass}>
+                    {marca}
+                  </Link>
+                ) : (
+                  <span className={logoClass}>{marca}</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

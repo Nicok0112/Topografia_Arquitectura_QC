@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
+import { TopographicBackdrop } from '../components/TopographicBackdrop';
 import { STITCH_IMAGES } from '../data/assets';
 import { ROUTES } from '../data/navigation';
 import { sanityClient, urlFor } from '../lib/sanity';
@@ -108,80 +109,129 @@ export function ProjectsPortfolioPage() {
       seoTitle="Proyectos — Topografía & Arquitectura QC"
       seoDescription={pageCms?.headerDescripcion}
     >
-      {/* Page Header & Category Tabs */}
-      <section className="relative overflow-hidden bg-light-surface border-b border-light-outline-variant pt-section-md pb-gutter-xl">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 460 220"
-          fill="none"
-          className="pointer-events-none select-none absolute -top-4 -right-8 w-80 md:w-[460px] h-auto text-light-primary opacity-[0.06]"
-        >
-          <path d="M30 25C95 8 165 32 225 68C285 104 350 112 430 85" stroke="currentColor" strokeWidth="1.2" />
-          <path d="M15 62C85 40 160 66 222 104C285 142 355 148 445 120" stroke="currentColor" strokeWidth="1" />
-          <path d="M5 102C78 76 155 104 220 142C285 180 360 186 450 156" stroke="currentColor" strokeWidth="1.2" />
-        </svg>
+      <section className="relative overflow-hidden bg-light-primary text-light-on-primary">
+        <TopographicBackdrop tone="dark" />
+        <div className="relative z-10 max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div className="lg:col-span-6 max-w-4xl flex flex-col gap-gutter-md">
+              <div className="inline-flex items-center gap-gutter-sm">
+                <span className="w-4 h-1 bg-light-secondary" aria-hidden="true" />
+                <span className="font-mono text-mono-sm text-light-secondary uppercase">
+                  {pageCms?.headerTag ?? 'Obra Seleccionada · Más de 200 Proyectos'}
+                </span>
+              </div>
+              <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance max-w-4xl">
+                {pageCms?.headerTitulo ?? 'Portafolio de proyectos y casos de campo'}
+              </h1>
+              <p className="font-body text-body-lg leading-relaxed text-light-on-primary/80 max-w-3xl text-pretty">
+                {pageCms?.headerDescripcion ??
+                  'Explore proyectos recientes de infraestructura comercial, logística industrial y arquitectura residencial desarrollados por nuestro equipo de topografía y diseño.'}
+              </p>
+            </div>
 
-        <div className="relative max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-lg">
-          <span className="font-mono text-mono-sm text-light-secondary uppercase">
-            {pageCms?.headerTag ?? 'Obra Seleccionada · Más de 200 Proyectos'}
-          </span>
-          <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance max-w-3xl">
-            {pageCms?.headerTitulo ?? 'Portafolio de proyectos y casos de campo'}
-          </h1>
-          <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-            {pageCms?.headerDescripcion ??
-              'Explore proyectos recientes de infraestructura comercial, logística industrial y arquitectura residencial desarrollados por nuestro equipo de topografía y diseño.'}
-          </p>
+            <figure className="lg:col-span-6 relative aspect-[4/3] w-full overflow-hidden border border-light-on-primary/20 bg-light-primary">
+              <img
+                src={STITCH_IMAGES.surveyingField}
+                alt="Equipo de topografía realizando mediciones con estación total en una obra."
+                width={1600}
+                height={1200}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-light-primary/45 via-transparent to-transparent"
+                aria-hidden="true"
+              />
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 640 480"
+                fill="none"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute inset-0 w-full h-full"
+              >
+                <path
+                  d="M-20 344C70 308 126 355 218 326C309 298 384 282 473 316C550 346 605 344 670 303"
+                  pathLength="101"
+                  stroke="#F78596"
+                  strokeWidth="1.6"
+                  className="svg-contour-1"
+                />
+                <path
+                  d="M-20 386C76 349 135 396 228 368C320 340 392 324 482 358C556 386 610 386 670 345"
+                  pathLength="101"
+                  stroke="white"
+                  strokeOpacity="0.8"
+                  strokeWidth="1.2"
+                  className="svg-contour-2"
+                />
+                <path
+                  d="M-20 428C82 390 144 438 239 410C331 383 403 366 491 400C566 428 616 428 670 387"
+                  pathLength="101"
+                  stroke="white"
+                  strokeOpacity="0.55"
+                  strokeWidth="1"
+                  className="svg-contour-2"
+                />
+              </svg>
+            </figure>
+          </div>
 
-          <div
-            className="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm"
-            role="tablist"
-            aria-label="Filtrar proyectos por categoría"
-          >
-            {FILTERS.map((f) => {
-              const active = filter === f.id;
-              return (
-                <button
-                  key={f.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setFilter(f.id)}
-                  className={`whitespace-nowrap rounded-md border px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-state-change ${
-                    active
-                      ? 'border-light-primary bg-light-primary text-light-on-primary'
-                      : 'border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:border-light-primary'
-                  }`}
-                >
-                  <span>{f.label}</span>
-                </button>
-              );
-            })}
+          <div className="mt-gutter-xl border-t border-light-on-primary/20 pt-gutter-lg flex flex-col gap-gutter-md">
+            <span className="font-mono text-mono-sm text-light-on-primary/70 uppercase">
+              Explora por categoría
+            </span>
+            <div
+              className="flex flex-wrap items-center gap-gutter-sm"
+              role="tablist"
+              aria-label="Filtrar proyectos por categoría"
+            >
+              {FILTERS.map((f) => {
+                const active = filter === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setFilter(f.id)}
+                    className={`whitespace-nowrap border px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-primary ${
+                      active
+                        ? 'border-light-secondary bg-light-secondary text-light-on-primary'
+                        : 'border-light-on-primary/30 bg-transparent text-light-on-primary hover:bg-light-on-primary/10'
+                    }`}
+                  >
+                    <span>{f.label}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Asymmetric Editorial Portfolio Composition */}
       <section
         data-reveal
-        className="relative overflow-hidden bg-light-surface-container-low py-section-md bg-[radial-gradient(ellipse_at_top_right,rgba(14,77,72,0.09),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(184,86,26,0.08),transparent_55%)]"
+        className="relative overflow-hidden bg-light-surface py-section"
       >
-        <div className="relative max-w-7xl mx-auto px-gutter-lg md:px-page-margin grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl gap-y-section-md items-stretch">
+        <TopographicBackdrop />
+        <div className="relative z-10 max-w-7xl mx-auto px-gutter-lg md:px-page-margin grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-gutter-xl gap-y-section items-stretch">
           {visibleProjects.length === 0 && (
-            <div className="md:col-span-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+            <div className="md:col-span-2 xl:col-span-3 border border-light-surface-variant bg-light-surface-variant/50 px-gutter-lg py-section text-center flex flex-col items-center gap-gutter-md">
+              <span className="material-symbols-outlined text-[40px] text-light-secondary" aria-hidden="true">
+                architecture
+              </span>
               <span className="font-mono text-mono-sm text-light-secondary uppercase">
                 Portafolio en actualización
               </span>
-              <h2 className="font-headline text-headline-md text-light-on-surface">
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
                 Aún no hay proyectos publicados en esta categoría
               </h2>
-              <p className="font-body text-body-md text-light-on-surface-variant max-w-xl">
+              <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant max-w-xl text-pretty">
                 Los casos reales de obra y levantamientos se publican desde Sanity Studio.
                 Mientras tanto, contáctanos para conocer referencias acordes a tu proyecto.
               </p>
               <Link
                 to={ROUTES.quote}
-                className="mt-gutter-xs inline-flex items-center gap-gutter-sm rounded bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg hover:bg-light-secondary transition-colors"
+                className="mt-gutter-sm inline-flex items-center gap-gutter-sm border border-light-primary bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg hover:bg-light-secondary hover:border-light-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
               >
                 <span>Solicitar cotización</span>
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -197,49 +247,27 @@ export function ProjectsPortfolioPage() {
                 <article
                   key={project.id}
                   id={project.slug}
-                  className="project-card group md:col-span-2 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center pb-section-sm border-b border-light-outline-variant"
+                  className="project-card group md:col-span-2 xl:col-span-3 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center pb-section border-b border-light-surface-variant"
                 >
-                  <div className="lg:col-span-7 relative aspect-[16/9] w-full bg-light-surface-container-lowest overflow-hidden rounded-sm">
+                  <div className="lg:col-span-7 group relative aspect-[16/9] w-full bg-light-primary overflow-hidden">
                     <img
                       src={project.image}
                       alt={project.imageAlt}
-                      className="w-full h-full object-cover editorial-img"
+                      className="w-full h-full object-cover editorial-img transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
                     />
-                    <span className="absolute bottom-gutter-sm left-gutter-sm glass-dark rounded px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-primary uppercase tabular-nums">
-                      {project.badgeText}
-                    </span>
-                    {project.coordinatesBadge && (
-                      <span className="hidden sm:inline-block absolute top-gutter-sm right-gutter-sm glass-dark rounded px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-primary uppercase tabular-nums">
-                        {project.coordinatesBadge}
-                      </span>
-                    )}
                   </div>
-                  <div className="lg:col-span-5 flex flex-col gap-gutter-sm">
-                    <div className="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-xs">
-                      <span className="font-display text-display-md text-light-primary/70 leading-none select-none tabular-nums" aria-hidden="true">
-                        {project.number}
-                      </span>
-                      <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums uppercase">
-                        {project.metricsLabel}
-                      </span>
-                    </div>
-                    <span className="font-mono text-mono-sm text-light-primary uppercase pt-gutter-xs">
-                      {project.categoryLabel}
-                    </span>
-                    <h2 className="font-display text-headline-lg text-light-on-surface text-balance">
+                  <div className="lg:col-span-5 flex flex-col gap-gutter-lg lg:px-gutter-lg">
+                    <h2 className="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
                       {project.title}
                     </h2>
-                    <p className="font-body text-body-sm text-light-secondary text-balance">
-                      {project.subtitle}
-                    </p>
-                    <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty line-clamp-3">
                       {project.description}
                     </p>
-                    <div className="pt-gutter-sm flex flex-wrap items-center gap-gutter-lg">
+                    <div className="pt-gutter-md border-t border-light-surface-variant flex flex-wrap items-center gap-gutter-md">
                       {project.tieneFichaCompleta && (
                         <Link
                           to={ROUTES.projectDetail(project.slug)}
-                          className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-tertiary transition-colors duration-state-change"
+                          className="inline-flex items-center gap-gutter-xs border border-light-primary px-gutter-md py-gutter-sm font-label text-label-lg text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
                         >
                           <span>Ver caso completo</span>
                           <span className="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">
@@ -250,7 +278,7 @@ export function ProjectsPortfolioPage() {
                       {project.viewerProjectParam && (
                         <Link
                           to={`${ROUTES.viewer3d}?project=${project.viewerProjectParam}`}
-                          className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:text-light-secondary transition-colors duration-state-change"
+                          className="inline-flex items-center gap-gutter-xs border border-light-primary px-gutter-md py-gutter-sm font-label text-label-md text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
                         >
                           <span>Modelo 3D</span>
                           <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -269,34 +297,20 @@ export function ProjectsPortfolioPage() {
                 <article
                   key={project.id}
                   id={project.slug}
-                  className="project-card group md:col-span-2 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center pt-section-sm border-t border-light-outline-variant"
+                  className="project-card group md:col-span-2 xl:col-span-3 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center pt-section border-t border-light-surface-variant"
                 >
-                  <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col gap-gutter-sm">
-                    <div className="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-xs">
-                      <span className="font-display text-display-md text-light-primary/70 leading-none select-none tabular-nums" aria-hidden="true">
-                        {project.number}
-                      </span>
-                      <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums uppercase">
-                        {project.metricsLabel}
-                      </span>
-                    </div>
-                    <span className="font-mono text-mono-sm text-light-primary uppercase pt-gutter-xs">
-                      {project.categoryLabel}
-                    </span>
-                    <h2 className="font-headline text-headline-md text-light-on-surface text-balance">
+                  <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col gap-gutter-lg lg:pr-gutter-lg">
+                    <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
                       {project.title}
                     </h2>
-                    <p className="font-body text-body-sm text-light-secondary text-balance">
-                      {project.subtitle}
-                    </p>
-                    <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty line-clamp-3">
                       {project.description}
                     </p>
-                    <div className="pt-gutter-sm flex flex-wrap items-center gap-gutter-lg">
+                    <div className="pt-gutter-md border-t border-light-surface-variant flex flex-wrap items-center gap-gutter-md">
                       {project.tieneFichaCompleta ? (
                         <Link
                           to={ROUTES.projectDetail(project.slug)}
-                          className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-tertiary transition-colors duration-state-change"
+                          className="inline-flex items-center gap-gutter-xs border border-light-primary px-gutter-md py-gutter-sm font-label text-label-lg text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
                         >
                           <span>Ver caso completo</span>
                           <span className="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">
@@ -306,7 +320,7 @@ export function ProjectsPortfolioPage() {
                       ) : (
                         <Link
                           to={ROUTES.quote}
-                          className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-tertiary transition-colors duration-state-change"
+                          className="inline-flex items-center gap-gutter-xs border border-light-primary px-gutter-md py-gutter-sm font-label text-label-lg text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
                         >
                           <span>Solicitar alcance similar</span>
                           <span className="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">
@@ -316,15 +330,12 @@ export function ProjectsPortfolioPage() {
                       )}
                     </div>
                   </div>
-                  <div className="lg:col-span-7 order-1 lg:order-2 relative aspect-[16/9] w-full bg-light-surface-container-lowest overflow-hidden rounded-sm">
+                  <div className="lg:col-span-7 order-1 lg:order-2 group relative aspect-[16/9] w-full bg-light-primary overflow-hidden">
                     <img
                       src={project.image}
                       alt={project.imageAlt}
-                      className="w-full h-full object-cover editorial-img"
+                      className="w-full h-full object-cover editorial-img transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
                     />
-                    <span className="absolute bottom-gutter-sm left-gutter-sm glass-dark rounded px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-primary uppercase tabular-nums">
-                      {project.badgeText}
-                    </span>
                   </div>
                 </article>
               );
@@ -334,54 +345,27 @@ export function ProjectsPortfolioPage() {
               <article
                 key={project.id}
                 id={project.slug}
-                className="project-card group h-full flex flex-col gap-gutter-md scroll-mt-24"
+                className="project-card group h-full flex flex-col border border-light-surface-variant bg-white transition-shadow duration-state-change hover:shadow-lg scroll-mt-24"
               >
-                <div
-                  className="relative aspect-[16/10] w-full bg-light-surface-container-lowest overflow-hidden rounded-sm"
-                >
+                <div className="group relative aspect-[4/3] w-full bg-light-primary overflow-hidden">
                   <img
                     src={project.image}
                     alt={project.imageAlt}
-                    className="w-full h-full object-cover editorial-img"
+                    className="w-full h-full object-cover editorial-img transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
                   />
-                  <span className="absolute bottom-gutter-sm left-gutter-sm glass-dark rounded px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-primary uppercase tabular-nums">
-                    {project.badgeText}
-                  </span>
                 </div>
-                <div className="flex-1 flex flex-col gap-gutter-xs pt-gutter-xs">
-                  <div className="flex items-baseline justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-xs">
-                    <div className="flex items-center gap-gutter-sm">
-                      <span className="font-display text-headline-md text-light-primary/70 leading-none select-none tabular-nums" aria-hidden="true">
-                        {project.number}
-                      </span>
-                      <span
-                        className={`font-mono text-mono-sm uppercase ${
-                          project.category === 'residential'
-                            ? 'text-light-secondary'
-                            : 'text-light-primary'
-                        }`}
-                      >
-                        {project.categoryLabel}
-                      </span>
-                    </div>
-                    <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-                      {project.metricsLabel}
-                    </span>
-                  </div>
-                  <h2 className="font-headline text-title-lg text-light-on-surface text-balance pt-gutter-xs">
+                <div className="flex-1 flex flex-col gap-gutter-md px-gutter-lg py-gutter-lg">
+                  <h2 className="font-headline text-title-lg text-light-on-surface text-balance">
                     {project.title}
                   </h2>
-                  <p className="font-body text-body-sm text-light-secondary text-balance">
-                    {project.subtitle}
-                  </p>
-                  <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty line-clamp-3">
                     {project.description}
                   </p>
-                  <div className="mt-auto pt-gutter-sm flex flex-wrap items-center gap-gutter-lg">
+                  <div className="mt-auto pt-gutter-md border-t border-light-surface-variant flex flex-wrap items-center gap-gutter-md">
                     {project.tieneFichaCompleta && (
                       <Link
                         to={ROUTES.projectDetail(project.slug)}
-                        className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-tertiary transition-colors duration-state-change"
+                        className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
                       >
                         <span>Ver caso completo</span>
                         <span className="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">
@@ -392,7 +376,7 @@ export function ProjectsPortfolioPage() {
                     {project.viewerProjectParam ? (
                       <Link
                         to={`${ROUTES.viewer3d}?project=${project.viewerProjectParam}`}
-                        className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change"
+                        className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
                       >
                         <span>Inspeccionar modelo 3D</span>
                         <span className="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">
@@ -403,7 +387,7 @@ export function ProjectsPortfolioPage() {
                       !project.tieneFichaCompleta && (
                         <Link
                           to={ROUTES.quote}
-                          className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-tertiary transition-colors duration-state-change"
+                          className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
                         >
                           <span>Solicitar alcance similar</span>
                           <span className="material-symbols-outlined text-title-md arrow-shift" aria-hidden="true">

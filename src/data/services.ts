@@ -50,7 +50,7 @@ export function getServicios(cms?: Record<string, any>): ServicioItem[] {
       imagen: imagenUrl(cms?.[`servicio${n}Imagen`]),
       imagenAlt: cms?.[`servicio${n}Imagen`]?.alt,
     }))
-    .filter((s): s is ServicioItem => Boolean(s.titulo));
+    .filter((s) => Boolean(s.titulo));
 }
 
 export function getMetricas(cms?: Record<string, any>): MetricaItem[] {
