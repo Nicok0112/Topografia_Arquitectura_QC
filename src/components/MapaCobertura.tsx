@@ -28,12 +28,25 @@ export function MapaCobertura({ states, active, onActive }: Props) {
           d={d}
           strokeWidth={strokeWidth}
           strokeLinejoin="round"
+          role={isCovered ? 'button' : undefined}
+          tabIndex={isCovered ? 0 : undefined}
+          aria-label={isCovered ? `${name}, zona con cobertura` : undefined}
           className={`${fill} ${
-            isCovered ? 'stroke-light-surface cursor-pointer' : 'stroke-light-primary/30'
+            isCovered
+              ? 'stroke-light-surface cursor-pointer focus-visible:outline-none focus-visible:stroke-light-on-surface'
+              : 'stroke-light-primary/30'
           } transition-colors motion-reduce:transition-none`}
           onPointerEnter={() => isCovered && onActive(name)}
           onPointerLeave={() => onActive(null)}
           onClick={() => isCovered && onActive(name)}
+          onFocus={() => isCovered && onActive(name)}
+          onBlur={() => isCovered && onActive(null)}
+          onKeyDown={(event) => {
+            if (isCovered && (event.key === 'Enter' || event.key === ' ')) {
+              event.preventDefault();
+              onActive(name);
+            }
+          }}
         >
           <title>{isCovered ? `${name} (con cobertura)` : name}</title>
         </path>
@@ -45,7 +58,7 @@ export function MapaCobertura({ states, active, onActive }: Props) {
       <svg
         viewBox="0 0 800 520"
         className="w-full h-auto"
-        role="img"
+        role="group"
         aria-label={`Mapa de México con cobertura en ${states.length} estados`}
       >
         {paths(0.8)}

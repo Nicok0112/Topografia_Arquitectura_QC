@@ -31,7 +31,7 @@ const MAPS_EMBED_URL =
 const FACEBOOK_URL = 'https://www.facebook.com/QC.TOPOGRAFIA';
 
 const socialClass =
-  "relative inline-flex items-center gap-1.5 after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-0 after:bg-light-surface after:transition-all after:duration-200 hover:after:w-full hover:text-light-surface transition-colors";
+  "relative inline-flex items-center gap-1.5 after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-0 after:bg-light-surface after:transition-[width] after:duration-200 hover:after:w-full hover:text-light-surface transition-colors";
 
 const CONTACTO_QUERY = `*[_type == "contacto"] | order((_id == "contacto") desc, _updatedAt desc)[0]`;
 

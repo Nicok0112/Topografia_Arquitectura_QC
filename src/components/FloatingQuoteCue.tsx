@@ -12,7 +12,7 @@ export function FloatingQuoteCue({ visible }: FloatingQuoteCueProps) {
       to={ROUTES.quote}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
-      className={`fixed bottom-gutter-md left-gutter-md z-40 glass-light rounded-full px-gutter-md py-gutter-xs border border-light-secondary/40 shadow-lg inline-flex items-center gap-gutter-sm text-light-primary hover:border-light-secondary transition-all duration-300 ${
+      className={`fixed bottom-gutter-md left-gutter-md z-40 glass-light rounded-full px-gutter-md py-gutter-xs border border-light-secondary/40 shadow-lg inline-flex items-center gap-gutter-sm text-light-primary hover:border-light-secondary transition-[opacity,transform,border-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 ${
         visible
           ? 'opacity-100 translate-y-0'
           : 'opacity-0 translate-y-3 pointer-events-none'

@@ -2,8 +2,10 @@ import { FormEvent, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { HeroPrecision } from '../components/HeroPrecision';
 import { Layout } from '../components/Layout';
+import { buildQuoteWhatsAppUrl, buildWhatsAppUrl } from '../data/contact';
 import { ROUTES } from '../data/navigation';
 import { sanityClient } from '../lib/sanity';
+import { getScrollBehavior } from '../lib/motion';
 import type { SanitySeoData } from '../hooks/useSeo';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { getServicios, getMetricas } from '../data/services';
@@ -20,15 +22,6 @@ type ClientType = 'commercial' | 'residential';
 type ClienteN = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 const quoteInputClass =
   'w-full rounded-none bg-white border border-light-primary/15 px-gutter-md py-3 font-body text-[14px] text-light-primary placeholder:text-light-primary/40 outline-none transition-colors focus:border-light-secondary focus-visible:ring-2 focus-visible:ring-light-secondary/25';
-
-const WHATSAPP_NUMBER = '525549424337';
-
-const SERVICE_LABELS: Record<ServiceOption, string> = {
-  surveying: 'Topografía y Deslindes',
-  architecture: 'Diseño Arquitectónico y BIM',
-  construction: 'Supervisión Topográfica y Control en Obra',
-  combined: 'Proyecto Integral (Topografía + Arquitectura)',
-};
 
 const CATEGORIA_LABELS: Record<string, string> = {
   topografia: 'Topografía',
@@ -177,10 +170,13 @@ export function HomePage({ cms: initialCms }: HomePageProps) {
   const [email, setEmail] = useState('');
   const [details, setDetails] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
+  const [formErrorField, setFormErrorField] = useState<'name' | 'email' | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [pulsing, setPulsing] = useState(false);
 
   const pulseTimerRef = useRef<number | null>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
 
   // Carga inicial y escucha de actualizaciones de Sanity.
   useEffect(() => {
@@ -262,54 +258,40 @@ export function HomePage({ cms: initialCms }: HomePageProps) {
 
     document
       .getElementById('quote')
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      ?.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' });
 
     triggerQuotePulse();
   };
 
-  const buildWhatsAppUrl = () => {
-    const clientLabel =
-      clientType === 'commercial'
-        ? 'Empresa / Comercial'
-        : 'Particular / Residencial';
-
-    const lines = [
-      'Hola, solicito una cotización desde el sitio web de Topografía & Arquitectura QC:',
-      `• Tipo de cliente: ${clientLabel}`,
-      `• Disciplina: ${SERVICE_LABELS[serviceOption]}`,
-      `• Nombre / Empresa: ${name.trim()}`,
-      `• Correo: ${email.trim()}`,
-      details.trim() ? `• Detalles del proyecto: ${details.trim()}` : null,
-    ].filter(Boolean);
-
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-      lines.join('\n')
-    )}`;
-  };
+  const quoteUrl = () =>
+    buildQuoteWhatsAppUrl({ clientType, serviceOption, name, email, details });
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!name.trim()) {
       setFormError('Por favor ingresa tu nombre completo o razón social.');
+      setFormErrorField('name');
+      nameInputRef.current?.focus();
       return;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setFormError('Por favor ingresa un correo electrónico válido.');
+      setFormErrorField('email');
+      emailInputRef.current?.focus();
       return;
     }
 
     setFormError(null);
+    setFormErrorField(null);
 
-    window.open(buildWhatsAppUrl(), '_blank', 'noopener,noreferrer');
+    window.open(quoteUrl(), '_blank', 'noopener,noreferrer');
 
     setSubmitted(true);
   };
 
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    'Hola, ¿me podría dar más información?'
-  )}`;
+  const url = buildWhatsAppUrl('Hola, ¿me podría dar más información?');
 
   const cmsNormalizado = normalizarServicios(cms);
   const servicios = getServicios(cmsNormalizado);
@@ -392,7 +374,7 @@ export function HomePage({ cms: initialCms }: HomePageProps) {
       <section
         id="quote"
         aria-label="Contacto, ubicación y cotización"
-        className={`relative overflow-hidden bg-light-surface-variant text-light-primary transition-shadow duration-500 ${
+        className={`scroll-mt-24 relative overflow-hidden bg-light-surface-variant text-light-primary transition-shadow duration-500 ${
           pulsing ? 'ring-2 ring-inset ring-light-secondary' : ''
         }`}
         style={{
@@ -505,7 +487,7 @@ export function HomePage({ cms: initialCms }: HomePageProps) {
 
             <div className="pt-gutter-sm flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-md sm:gap-gutter-lg w-full sm:w-auto">
               <a
-                href={buildWhatsAppUrl()}
+                href={quoteUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-3 px-gutter-lg py-gutter-md bg-light-secondary text-light-on-secondary font-body text-[14px] font-semibold tracking-wide transition-colors hover:bg-qc-burgundy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface"
@@ -602,6 +584,7 @@ export function HomePage({ cms: initialCms }: HomePageProps) {
 
                 <select
                   id="serviceOption"
+                  name="serviceOption"
                   value={serviceOption}
                   onChange={(e) => setServiceOption(e.target.value as ServiceOption)}
                   className={quoteInputClass}
@@ -631,13 +614,29 @@ export function HomePage({ cms: initialCms }: HomePageProps) {
 
                   <input
                     id="name"
+                    name="name"
                     type="text"
                     required
+                    autoComplete="name"
+                    ref={nameInputRef}
+                    aria-invalid={formErrorField === 'name'}
+                    aria-describedby={formErrorField === 'name' ? 'quote-name-error' : undefined}
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Ej. Constructora Valle / Arq. Mendoza"
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      if (formErrorField === 'name') {
+                        setFormError(null);
+                        setFormErrorField(null);
+                      }
+                    }}
+                    placeholder="Ej. Constructora Valle / Arq. Mendoza…"
                     className={quoteInputClass}
                   />
+                  {formErrorField === 'name' && (
+                    <p id="quote-name-error" role="alert" className="font-mono text-[11px] text-light-secondary">
+                      {formError}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex flex-col gap-gutter-sm">
@@ -650,13 +649,30 @@ export function HomePage({ cms: initialCms }: HomePageProps) {
 
                   <input
                     id="email"
+                    name="email"
                     type="email"
                     required
+                    autoComplete="email"
+                    spellCheck={false}
+                    ref={emailInputRef}
+                    aria-invalid={formErrorField === 'email'}
+                    aria-describedby={formErrorField === 'email' ? 'quote-email-error' : undefined}
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="correo@empresa.com"
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (formErrorField === 'email') {
+                        setFormError(null);
+                        setFormErrorField(null);
+                      }
+                    }}
+                    placeholder="Ej. nombre@empresa.com…"
                     className={quoteInputClass}
                   />
+                  {formErrorField === 'email' && (
+                    <p id="quote-email-error" role="alert" className="font-mono text-[11px] text-light-secondary">
+                      {formError}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -671,26 +687,19 @@ export function HomePage({ cms: initialCms }: HomePageProps) {
 
                 <input
                   id="details"
+                  name="details"
                   type="text"
+                  autoComplete="off"
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
-                  placeholder="Municipio, superficie aproximada o tipo de entrega (DWG, BIM, deslinde)"
+                  placeholder="Municipio, superficie aproximada o tipo de entrega (DWG, BIM, deslinde)…"
                   className={quoteInputClass}
                 />
               </div>
 
               {/* Error y botón principal */}
               <div className="pt-gutter-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
-                {formError ? (
-                  <p
-                    role="alert"
-                    className="font-mono text-[11px] font-medium text-light-secondary underline underline-offset-4"
-                  >
-                    {formError}
-                  </p>
-                ) : (
-                  <span className="hidden sm:block" aria-hidden="true" />
-                )}
+                <span className="hidden sm:block" aria-hidden="true" />
 
                 <button
                   type="submit"

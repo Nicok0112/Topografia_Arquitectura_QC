@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
 import { STITCH_IMAGES } from '../data/assets';
@@ -89,9 +89,11 @@ export function BlogJournalPage() {
   const [pageCms, setPageCms] = useState<BlogPageCMS | null>(null);
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
   const [email, setEmail] = useState('');
-  const [subscribedEmail, setSubscribedEmail] = useState<string | null>(null);
+  const [subscriptionNotice, setSubscriptionNotice] = useState<string | null>(null);
   const [emailError, setEmailError] = useState<string | null>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -117,7 +119,7 @@ export function BlogJournalPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [retryCount]);
 
   const allArticles: BlogArticleSummary[] = cmsArticles
     .filter((a) => Boolean(a.slug?.current))
@@ -151,7 +153,7 @@ export function BlogJournalPage() {
     topic === 'all' ? restArticles : restArticles.filter((a) => a.topic === topic);
 
   const totalLabel = loading
-    ? 'Cargando artículos...'
+    ? 'Cargando artículos…'
     : fetchError
       ? 'Error al cargar'
       : `${allArticles.length} ${allArticles.length === 1 ? 'artículo disponible' : 'artículos disponibles'}`;
@@ -161,10 +163,13 @@ export function BlogJournalPage() {
     const trimmed = email.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
       setEmailError('Ingresa un correo electrónico válido.');
+      emailInputRef.current?.focus();
       return;
     }
     setEmailError(null);
-    setSubscribedEmail(trimmed);
+    setSubscriptionNotice(
+      `Se preparó una solicitud para ${trimmed}. Envíala desde tu correo para completar la suscripción.`
+    );
     window.location.href = `mailto:qc.topografia@gmail.com?subject=${encodeURIComponent('Suscripción a Boletín Técnico QC')}&body=${encodeURIComponent(`Hola, deseo recibir sus notas técnicas en el correo: ${trimmed}`)}`;
     setEmail('');
   };
@@ -200,8 +205,8 @@ export function BlogJournalPage() {
           {/* Categorías de Artículos */}
           <div className="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
             <div
-              className="flex flex-wrap items-center gap-gutter-lg"
-              role="tablist"
+              className="flex flex-wrap items-center gap-gutter-sm"
+              role="group"
               aria-label="Filtrar artículos por categoría"
             >
               {TOPIC_TABS.map((t) => {
@@ -210,10 +215,9 @@ export function BlogJournalPage() {
                   <button
                     key={t.id}
                     type="button"
-                    role="tab"
-                    aria-selected={active}
+                    aria-pressed={active}
                     onClick={() => setTopic(t.id)}
-                    className={`whitespace-nowrap font-label text-label-lg border-b-2 pb-gutter-xs transition-colors duration-state-change ${
+                    className={`inline-flex min-h-11 items-center whitespace-nowrap border-b-2 px-gutter-sm font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                       active
                         ? 'text-light-primary border-light-secondary'
                         : 'text-light-on-surface-variant hover:text-light-primary border-transparent'
@@ -235,7 +239,7 @@ export function BlogJournalPage() {
       <section data-reveal className="bg-light-surface pt-section-sm pb-section-lg">
         <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-section-md">
           {loading ? (
-            <div className="flex flex-col gap-section-md animate-pulse">
+            <div role="status" aria-label="Cargando artículos" className="flex flex-col gap-section-md animate-pulse">
               <div className="grid grid-cols-1 lg:grid-cols-12 rounded-sm overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
                 <div className="lg:col-span-5 p-gutter-xl lg:p-page-margin flex flex-col justify-between gap-gutter-lg">
                   <div className="flex flex-col gap-gutter-md">
@@ -275,8 +279,15 @@ export function BlogJournalPage() {
                 No pudimos cargar los artículos
               </h2>
               <p className="font-body text-body-md text-light-on-surface-variant max-w-xl">
-                Revisa la consola del navegador (F12) para ver el detalle de la consulta a Sanity.
+                No están disponibles en este momento. Inténtalo de nuevo en unos instantes.
               </p>
+              <button
+                type="button"
+                onClick={() => setRetryCount((count) => count + 1)}
+                className="inline-flex min-h-11 items-center justify-center border border-light-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-light-primary hover:bg-light-primary hover:text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+              >
+                Intentar de nuevo
+              </button>
             </div>
           ) : (
             <>
@@ -337,6 +348,9 @@ export function BlogJournalPage() {
                     <img
                       src={featured.image}
                       alt={featured.imageAlt}
+                      width={1400}
+                      height={875}
+                      loading="lazy"
                       className="w-full h-full object-cover editorial-img"
                     />
                   </Link>
@@ -386,6 +400,9 @@ export function BlogJournalPage() {
                           <img
                             src={article.image}
                             alt={article.imageAlt}
+                            width={960}
+                            height={600}
+                            loading="lazy"
                             className="w-full h-full object-cover editorial-img"
                           />
                         </Link>
@@ -438,43 +455,51 @@ export function BlogJournalPage() {
           </div>
 
           <div className="lg:col-span-5 flex flex-col gap-gutter-sm">
-            <form onSubmit={handleSubscribe} noValidate className="flex flex-col sm:flex-row gap-gutter-sm">
-              <label htmlFor="newsletter-email" className="sr-only">
-                Correo electrónico
-              </label>
-              <input
-                id="newsletter-email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (emailError) setEmailError(null);
-                }}
-                placeholder="nombre@empresa.com"
-                className="min-w-0 flex-1 rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary"
-              />
+            <form onSubmit={handleSubscribe} noValidate className="flex flex-col sm:flex-row sm:items-start gap-gutter-sm">
+              <div className="min-w-0 flex-1">
+                <label htmlFor="newsletter-email" className="sr-only">
+                  Correo electrónico
+                </label>
+                <input
+                  id="newsletter-email"
+                  name="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  spellCheck={false}
+                  ref={emailInputRef}
+                  aria-invalid={Boolean(emailError)}
+                  aria-describedby={emailError ? 'newsletter-email-error' : undefined}
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (emailError) setEmailError(null);
+                  }}
+                  placeholder="Ej. nombre@empresa.com…"
+                  className="min-h-11 w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus-visible:outline-none"
+                />
+                {emailError && (
+                  <p id="newsletter-email-error" className="mt-gutter-xs font-body text-body-sm text-light-error" role="alert">
+                    {emailError}
+                  </p>
+                )}
+              </div>
               <button
                 type="submit"
-                className="shrink-0 whitespace-nowrap inline-flex items-center justify-center rounded bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg btn-depth hover:bg-brand-navy transition-colors duration-state-change"
+                className="min-h-11 shrink-0 whitespace-nowrap inline-flex items-center justify-center rounded bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg btn-depth hover:bg-brand-navy transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
               >
-                <span>Suscribirse</span>
+                <span>Solicitar por correo</span>
               </button>
             </form>
-            {emailError && (
-              <span className="font-body text-body-sm text-light-error" role="alert">
-                {emailError}
-              </span>
-            )}
             <div className="flex items-center justify-between gap-gutter-md pt-gutter-xs">
               <span
                 className={`font-body text-body-sm ${
-                  subscribedEmail ? 'text-light-primary' : 'text-light-on-surface-variant'
+                  subscriptionNotice ? 'text-light-primary' : 'text-light-on-surface-variant'
                 }`}
                 role="status"
               >
-                {subscribedEmail
-                  ? `Registro confirmado para ${subscribedEmail}.`
+                {subscriptionNotice
+                  ? subscriptionNotice
                   : 'Sin envíos comerciales. Solo notas técnicas.'}
               </span>
               <Link

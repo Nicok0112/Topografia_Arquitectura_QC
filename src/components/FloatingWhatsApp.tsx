@@ -22,7 +22,7 @@ export function FloatingWhatsApp() {
       />
 
       {/* Botón clásico de WhatsApp */}
-      <span className="relative inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_-4px_rgba(18,32,51,0.35),0_0_18px_2px_rgba(37,211,102,0.35)] ring-1 ring-white/25 transition-all duration-200 group-hover:scale-105 group-hover:bg-[#20BD5A] group-active:scale-95 group-focus-visible:ring-2 group-focus-visible:ring-light-primary group-focus-visible:ring-offset-2">
+      <span className="relative inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_-4px_rgba(18,32,51,0.35),0_0_18px_2px_rgba(37,211,102,0.35)] ring-1 ring-white/25 transition-[transform,background-color] duration-200 group-hover:scale-105 group-hover:bg-[#20BD5A] group-active:scale-95 group-focus-visible:ring-2 group-focus-visible:ring-light-primary group-focus-visible:ring-offset-2">
         <WhatsAppIcon className="w-7 h-7 sm:w-8 sm:h-8" />
       </span>
     </a>

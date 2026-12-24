@@ -6,6 +6,7 @@ import { CONTACT, buildWhatsAppUrl } from '../data/contact';
 import { ROUTES } from '../data/navigation';
 import { sanityClient, urlFor } from '../lib/sanity';
 import type { SanitySeoData } from '../hooks/useSeo';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 
 interface PortfolioProject {
   slug: string;
@@ -230,6 +231,7 @@ export function ProjectDetailPage() {
   const [cmsProject, setCmsProject] = useState<ProyectoDetalleCMS | null>(null);
   const [loading, setLoading] = useState(true);
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+  const lightboxRef = useDialogFocus<HTMLDivElement>(Boolean(lightbox));
 
   useEffect(() => {
     if (!slug) {
@@ -481,6 +483,8 @@ export function ProjectDetailPage() {
               <img
                 src={mainImage}
                 alt={cmsProject?.imageAlt ?? title}
+                width={1400}
+                height={875}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-light-primary/60 via-transparent to-transparent" aria-hidden="true" />
@@ -559,6 +563,9 @@ export function ProjectDetailPage() {
                         <img
                           src={item.imagen}
                           alt={item.alt ?? item.titulo}
+                          width={1200}
+                          height={750}
+                          loading="lazy"
                           className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${
                             isOddLast ? 'sm:absolute sm:inset-0' : ''
                           }`}
@@ -732,6 +739,9 @@ export function ProjectDetailPage() {
                 <img
                   src={featuredGallery[0].url}
                   alt={featuredGallery[0].alt}
+                  width={1400}
+                  height={600}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
@@ -765,6 +775,9 @@ export function ProjectDetailPage() {
                     <img
                       src={foto.url}
                       alt={foto.alt}
+                      width={1200}
+                      height={750}
+                      loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
@@ -800,6 +813,9 @@ export function ProjectDetailPage() {
                   <img
                     src={featuredGallery[0].url}
                     alt={featuredGallery[0].alt}
+                    width={1200}
+                    height={750}
+                    loading="lazy"
                     className="lg:absolute lg:inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
@@ -836,6 +852,9 @@ export function ProjectDetailPage() {
                       <img
                         src={foto.url}
                         alt={foto.alt}
+                        width={1200}
+                        height={675}
+                        loading="lazy"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
@@ -878,6 +897,9 @@ export function ProjectDetailPage() {
                       <img
                         src={foto.url}
                         alt={foto.alt}
+                        width={1200}
+                        height={750}
+                        loading="lazy"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
@@ -999,6 +1021,9 @@ export function ProjectDetailPage() {
                     <img
                       src={rel.image ?? STITCH_IMAGES.meridianCampus}
                       alt={rel.title}
+                      width={960}
+                      height={600}
+                      loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
@@ -1035,9 +1060,14 @@ export function ProjectDetailPage() {
       {/* Lightbox con navegación */}
       {activeLightboxImage && lightbox && (
         <div
+          ref={lightboxRef}
           role="dialog"
           aria-modal="true"
           aria-label={activeLightboxImage.alt}
+          tabIndex={-1}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') setLightbox(null);
+          }}
           onClick={() => setLightbox(null)}
           className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-gutter-md"
         >

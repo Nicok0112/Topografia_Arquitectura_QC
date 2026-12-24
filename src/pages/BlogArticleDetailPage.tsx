@@ -157,6 +157,7 @@ export function BlogArticleDetailPage() {
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     if (!slug) {
@@ -192,12 +193,12 @@ export function BlogArticleDetailPage() {
     return () => {
       cancelled = true;
     };
-  }, [slug]);
+  }, [slug, retryCount]);
 
   if (loading) {
     return (
       <Layout>
-        <section className="bg-light-surface pt-section-sm pb-section-lg animate-pulse">
+        <section role="status" aria-label="Cargando artículo" className="bg-light-surface pt-section-sm pb-section-lg animate-pulse">
           <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
             <div className="flex flex-col gap-gutter-md">
               <div className="h-4 w-48 rounded bg-light-surface-container-low" />
@@ -234,11 +235,18 @@ export function BlogArticleDetailPage() {
               No pudimos cargar el artículo
             </h1>
             <p className="font-body text-body-md text-light-on-surface-variant max-w-md">
-              Revisa la consola del navegador (F12) para ver el detalle de la consulta a Sanity.
+              El artículo no está disponible en este momento. Inténtalo de nuevo en unos instantes.
             </p>
+            <button
+              type="button"
+              onClick={() => setRetryCount((count) => count + 1)}
+              className="inline-flex min-h-11 items-center justify-center rounded bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg hover:bg-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+            >
+              Intentar de nuevo
+            </button>
             <Link
               to={ROUTES.blog}
-              className="mt-gutter-sm inline-flex items-center gap-gutter-sm rounded bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg"
+              className="inline-flex min-h-11 items-center gap-gutter-sm rounded border border-light-outline-variant px-gutter-lg py-gutter-sm font-label text-label-lg text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
             >
               <span>Volver al blog técnico</span>
             </Link>
@@ -442,7 +450,13 @@ export function BlogArticleDetailPage() {
         <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
           <figure className="flex flex-col gap-gutter-sm">
             <div className="aspect-[16/9] w-full overflow-hidden rounded-sm bg-light-surface-container-low border border-light-outline-variant">
-              <img src={mainImage} alt={imageAlt} className="w-full h-full object-cover" />
+              <img
+                src={mainImage}
+                alt={imageAlt}
+                width={1400}
+                height={788}
+                className="w-full h-full object-cover"
+              />
             </div>
             <figcaption className="flex flex-wrap items-center justify-between gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant border-b border-light-outline-variant pb-gutter-sm">
               <span>FIG. 01 — {imageAlt.toUpperCase()}</span>
@@ -535,6 +549,9 @@ export function BlogArticleDetailPage() {
                           <img
                             src={urlFor.image(block.asset).width(1200).url()}
                             alt={blockAlt}
+                            width={1200}
+                            height={750}
+                            loading="lazy"
                             className="w-full h-full object-cover"
                           />
                         </div>
@@ -659,6 +676,9 @@ export function BlogArticleDetailPage() {
                     <img
                       src={item.image}
                       alt={item.imageAlt}
+                      width={960}
+                      height={600}
+                      loading="lazy"
                       className="w-full h-full object-cover editorial-img"
                     />
                   </div>

@@ -7,6 +7,7 @@ import { FloatingQuoteCue } from './FloatingQuoteCue';
 import { FloatingWhatsApp } from './FloatingWhatsApp';
 import { Footer } from './Footer';
 import { Navbar } from './Navbar';
+import { getScrollBehavior } from '../lib/motion';
 
 interface LayoutProps {
   children: ReactNode;
@@ -45,7 +46,7 @@ export function Layout({
       const timer = window.setTimeout(() => {
         const el = document.getElementById(targetId);
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          el.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' });
         }
       }, 60);
       return () => window.clearTimeout(timer);
@@ -92,9 +93,15 @@ export function Layout({
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
+      <a
+        href="#top"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-light-surface focus:px-gutter-lg focus:py-gutter-md focus:text-light-primary focus:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+      >
+        Saltar al contenido
+      </a>
       <Navbar progressPercent={progressPercent} hasShadow={hasShadow} />
       <div className="flex-1 flex flex-col min-w-0">
-        <main id="top" className="flex-1">
+        <main id="top" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}
         </main>
         <Footer />

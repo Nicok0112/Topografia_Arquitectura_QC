@@ -6,6 +6,7 @@ const COOKIE_STORAGE_KEY = 'qc_cookie_consent';
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
+  const [storageError, setStorageError] = useState(false);
 
   useEffect(() => {
     try {
@@ -19,11 +20,17 @@ export function CookieBanner() {
 
   if (!visible) return null;
 
-  const handleChoice = (choice: 'essential' | 'accepted') => {
+  const handleAcknowledge = () => {
+    if (storageError) {
+      setVisible(false);
+      return;
+    }
+
     try {
-      localStorage.setItem(COOKIE_STORAGE_KEY, choice);
+      localStorage.setItem(COOKIE_STORAGE_KEY, 'essential');
     } catch {
-      // ignore storage failure
+      setStorageError(true);
+      return;
     }
     setVisible(false);
   };
@@ -31,7 +38,7 @@ export function CookieBanner() {
   return (
     <aside
       id="qc-cookie-banner"
-      role="dialog"
+      role="region"
       aria-label="Aviso sobre uso de cookies"
       className="fixed bottom-gutter-md left-gutter-md right-gutter-md md:left-auto md:right-gutter-lg md:max-w-md z-50 bg-light-surface-container-lowest border border-light-outline-variant border-t-2 border-t-light-primary rounded-sm shadow-xl p-gutter-lg flex flex-col gap-gutter-sm"
     >
@@ -51,20 +58,18 @@ export function CookieBanner() {
         </Link>
         .
       </p>
-      <div className="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-xs">
+      {storageError && (
+        <p className="font-body text-body-sm text-light-error" role="status">
+          No pudimos guardar esta preferencia. Puedes cerrar el aviso; volverá a aparecer al actualizar.
+        </p>
+      )}
+      <div className="flex justify-end pt-gutter-xs">
         <button
           type="button"
-          onClick={() => handleChoice('essential')}
-          className="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-md hover:border-light-primary transition-colors"
+          onClick={handleAcknowledge}
+          className="inline-flex min-h-11 items-center justify-center rounded bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
         >
-          Solo esenciales
-        </button>
-        <button
-          type="button"
-          onClick={() => handleChoice('accepted')}
-          className="rounded bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-secondary transition-colors"
-        >
-          Aceptar
+          {storageError ? 'Cerrar aviso' : 'Entendido'}
         </button>
       </div>
     </aside>

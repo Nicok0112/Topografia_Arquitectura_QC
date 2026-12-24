@@ -5,6 +5,7 @@ import { ROUTES } from '../data/navigation';
 import { sanityClient, urlFor } from '../lib/sanity';
 import type { SanitySeoData } from '../hooks/useSeo';
 import { Visor3D, MODEL_IDS, MODEL_NAMES, type ModelId } from '../components/Visor3D';
+import { getScrollBehavior } from '../lib/motion';
 
 interface Visor3dCMS {
   headerTag?: string;
@@ -59,18 +60,24 @@ export function SpatialViewerPage() {
     () => modelFromParam(searchParams.get('project')) ?? 'ladera'
   );
   const [planIndex, setPlanIndex] = useState(0);
+  const [fetchError, setFetchError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
   useEffect(() => {
     let cancelled = false;
+    setFetchError(false);
     sanityClient
       .fetch<Visor3dCMS | null>(VISOR3D_QUERY)
       .then((data) => {
-        if (!cancelled && data) setCms(data);
+        if (!cancelled) setCms(data ?? null);
       })
-      .catch((err) => console.error('Error cargando Visor 3D desde Sanity:', err));
+      .catch((err) => {
+        console.error('Error cargando Visor 3D desde Sanity:', err);
+        if (!cancelled) setFetchError(true);
+      });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [retryCount]);
 
   useEffect(() => {
     const requested = modelFromParam(searchParams.get('project'));
@@ -98,9 +105,28 @@ export function SpatialViewerPage() {
       <section className="bg-light-surface border-b border-light-outline-variant py-gutter-xl">
         <div className={`${containerClass} flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg`}>
           <div className="flex flex-col gap-gutter-xs max-w-2xl">
-            <span className={eyebrowClass}>{cms?.headerTag}</span>
-            <h1 className={`${h2Class} text-light-on-surface`}>{cms?.headerTitulo}</h1>
-            <p className="font-body text-body-md text-light-on-surface-variant">{cms?.headerDescripcion}</p>
+            <span className={eyebrowClass}>{cms?.headerTag ?? 'Exploración espacial'}</span>
+            <h1 className={`${h2Class} text-light-on-surface`}>
+              {cms?.headerTitulo ?? 'Visualiza el espacio antes de construir'}
+            </h1>
+            <p className="font-body text-body-md text-light-on-surface-variant">
+              {cms?.headerDescripcion ??
+                'Explora modelos y planos para comprender cómo se relacionan el terreno y el diseño.'}
+            </p>
+            {fetchError && (
+              <div className="flex flex-col items-start gap-gutter-sm" role="status">
+                <p className="font-body text-body-sm text-light-error">
+                  El contenido adicional no está disponible en este momento.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setRetryCount((count) => count + 1)}
+                  className="inline-flex min-h-11 items-center border border-light-primary px-gutter-md py-gutter-sm font-label text-label-md text-light-primary hover:bg-light-primary hover:text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                >
+                  Intentar de nuevo
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -152,6 +178,9 @@ export function SpatialViewerPage() {
                   <img
                     src={urlFor.image(plano.imagen).width(1200).url()}
                     alt={plano.titulo ?? plano.etiqueta}
+                    width={1200}
+                    height={900}
+                    loading="lazy"
                     className="w-full h-auto"
                   />
                 )}
@@ -195,6 +224,9 @@ export function SpatialViewerPage() {
                       <img
                         src={urlFor.image(card.imagen).width(1000).url()}
                         alt={card.titulo ?? MODEL_NAMES[card.modelo]}
+                        width={1000}
+                        height={625}
+                        loading="lazy"
                         className="w-full h-full object-cover editorial-img"
                       />
                       {card.badge && (
@@ -211,9 +243,9 @@ export function SpatialViewerPage() {
                       type="button"
                       onClick={() => {
                         setActiveModel(card.modelo);
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        window.scrollTo({ top: 0, behavior: getScrollBehavior() });
                       }}
-                      className="font-label text-label-md text-light-primary hover:text-light-secondary transition-colors"
+                      className="min-h-11 font-label text-label-md text-light-primary hover:text-light-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                     >
                       Cargar en visor 3D
                     </button>

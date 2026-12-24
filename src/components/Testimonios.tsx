@@ -1,5 +1,6 @@
 import { useRef, useState, type UIEvent } from 'react';
 import { TopographicBackdrop } from './TopographicBackdrop';
+import { getScrollBehavior } from '../lib/motion';
 
 export interface TestimonioItem {
   _key?: string;
@@ -47,7 +48,7 @@ export function Testimonials({
     const nextIndex = Math.max(0, Math.min(index, testimonios.length - 1));
     carousel.scrollTo({
       left: nextIndex * carousel.clientWidth,
-      behavior: 'smooth',
+      behavior: getScrollBehavior(),
     });
     setActiveIndex(nextIndex);
   };

@@ -37,7 +37,7 @@ function SurveyingHeroImage() {
       {/* Línea de escaneo láser inicial (pasa una sola vez al cargar) */}
       <div
         aria-hidden="true"
-        className="hero-scan-line pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-light-secondary to-transparent shadow-[0_0_12px_rgba(181,26,50,0.85)]"
+        className="hero-scan-line pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#5BA8E8] to-transparent shadow-[0_0_12px_rgba(91,168,232,0.85)]"
       />
 
       {/* Curvas de nivel que se dibujan progresivamente */}
@@ -46,7 +46,7 @@ function SurveyingHeroImage() {
         viewBox="0 0 640 480"
         fill="none"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 h-full w-full text-light-secondary"
+        className="pointer-events-none absolute inset-0 h-full w-full text-[#5BA8E8]"
       >
         <path
           d="M-20 344C70 308 126 355 218 326C309 298 384 282 473 316C550 346 605 344 670 303"
@@ -79,8 +79,8 @@ function SurveyingHeroImage() {
         className="hero-gps-lock pointer-events-none absolute bottom-4 left-4 flex items-center gap-2 bg-light-primary/80 backdrop-blur-xs px-2.5 py-1 border border-white/20"
       >
         <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-light-secondary opacity-75" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-light-secondary" />
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#5BA8E8] opacity-75" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-[#5BA8E8]" />
         </span>
         <span className="font-mono text-[10px] tracking-widest text-white/90 uppercase">
           19.5043° N · 99.2643° W
@@ -102,7 +102,7 @@ export function HeroPrecision({
   const heroVisual = ilustracion ?? <SurveyingHeroImage />;
 
   return (
-    <section className="relative overflow-hidden bg-light-surface border-b border-light-outline-variant">
+    <section className="relative overflow-hidden bg-light-primary border-b border-white/20">
       {/* Estilos encapsulados de la animación de entrada */}
       <style>{`
         @keyframes heroFadeUp {
@@ -269,9 +269,9 @@ export function HeroPrecision({
           width="290"
           height="230"
           pathLength="101"
-          fill="#28547C"
+          fill="#FFFFFF"
           fillOpacity="0.06"
-          stroke="#28547C"
+          stroke="#FFFFFF"
           strokeOpacity="0.14"
           strokeWidth="1"
           className="hero-blueprint-line"
@@ -282,7 +282,7 @@ export function HeroPrecision({
           x2="790"
           y2="430"
           pathLength="101"
-          stroke="#28547C"
+          stroke="#FFFFFF"
           strokeOpacity="0.18"
           strokeWidth="1"
           className="hero-blueprint-line"
@@ -293,7 +293,7 @@ export function HeroPrecision({
           x2="770"
           y2="42"
           pathLength="101"
-          stroke="#B51A32"
+          stroke="#FFFFFF"
           strokeOpacity="0.45"
           strokeWidth="1.5"
           className="hero-blueprint-line"
@@ -303,7 +303,7 @@ export function HeroPrecision({
           y1="42"
           x2="770"
           y2="120"
-          stroke="#28547C"
+          stroke="#FFFFFF"
           strokeOpacity="0.16"
           strokeWidth="1"
           strokeDasharray="4 4"
@@ -318,7 +318,7 @@ export function HeroPrecision({
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Topografía y Arquitectura QC: calificación de 4.8 de 5 estrellas en Google Maps"
-            className="hero-enter-0 group inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-light-outline-variant bg-white/85 px-3.5 py-1.5 font-mono text-xs text-light-on-surface-variant shadow-xs backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-light-primary hover:bg-white hover:text-light-primary hover:shadow-sm"
+            className="hero-enter-0 group inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-light-outline-variant bg-white/85 px-3.5 py-1.5 font-mono text-xs text-light-on-surface-variant shadow-xs backdrop-blur-xs transition-[transform,border-color,background-color,color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-light-primary hover:bg-white hover:text-light-primary hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
           >
             <svg
               className="h-4 w-4 shrink-0"
@@ -339,7 +339,7 @@ export function HeroPrecision({
               Topografía y Arquitectura QC
             </span>
             <svg
-              className="h-3.5 w-3.5 shrink-0 text-light-on-surface-variant transition-all group-hover:translate-x-0.5 group-hover:text-light-primary"
+              className="h-3.5 w-3.5 shrink-0 text-light-on-surface-variant transition-[transform,color] group-hover:translate-x-0.5 group-hover:text-light-primary"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -354,11 +354,11 @@ export function HeroPrecision({
             </svg>
           </a>
 
-          <h1 className="hero-enter-1 font-title font-bold text-[clamp(2.1rem,4.8vw,3.6rem)] leading-[1.08] tracking-tight text-light-on-surface text-balance">
+          <h1 className="hero-enter-1 font-title font-bold text-[clamp(2.1rem,4.8vw,3.6rem)] leading-[1.08] tracking-tight text-white text-balance">
             {titulo ?? 'Topografía y arquitectura integral para la construcción'}
           </h1>
 
-          <p className="hero-enter-2 font-body text-[15px] leading-relaxed text-light-on-surface-variant max-w-[540px]">
+          <p className="hero-enter-2 font-body text-[15px] leading-relaxed text-white/80 max-w-[540px]">
             {subtitulo ??
               'Levantamientos, deslindes y diseño arquitectónico en Naucalpan y el Valle de México. Equipos calibrados y trato directo.'}
           </p>
@@ -366,7 +366,7 @@ export function HeroPrecision({
           <div className="hero-enter-3 flex flex-wrap items-center gap-3 pt-1">
             <Link
               to={contactoUrl}
-              className="group inline-flex items-center justify-center gap-2.5 h-12 bg-light-secondary text-light-on-secondary px-gutter-lg text-[14px] font-semibold hover:bg-light-tertiary transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
+              className="group inline-flex items-center justify-center gap-2.5 h-12 bg-white text-light-primary px-gutter-lg text-[14px] font-semibold hover:bg-white/90 transition-[transform,background-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2"
             >
               <span>{btnPrimario ?? 'Solicitar cotización'}</span>
               <svg
@@ -383,7 +383,7 @@ export function HeroPrecision({
             {mostrarServicios && (
               <a
                 href="#services"
-                className="inline-flex items-center justify-center h-12 border border-light-primary text-light-primary px-gutter-lg text-[14px] font-semibold hover:bg-light-primary hover:text-light-on-primary transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
+                className="inline-flex items-center justify-center h-12 border border-white text-white px-gutter-lg text-[14px] font-semibold hover:bg-white hover:text-light-primary transition-[transform,background-color,color] duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-light-primary"
               >
                 {btnSecundario ?? 'Explorar servicios'}
               </a>
@@ -396,7 +396,7 @@ export function HeroPrecision({
             {heroVisual}
           </div>
           {heroVisual && (
-            <span className="hero-enter-3 font-mono font-medium text-[11px] tracking-widest text-light-primary uppercase">
+            <span className="hero-enter-3 font-mono font-medium text-[11px] tracking-widest text-white uppercase">
               Levantamiento topográfico en campo
             </span>
           )}
@@ -405,12 +405,12 @@ export function HeroPrecision({
 
       {/* Franja inferior visible completa arriba del pliegue */}
       <div className="hero-enter-footer relative z-10 max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
-        <div className="border-t border-light-outline-variant py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-y-2 gap-x-gutter-lg text-[11px] font-mono font-medium tracking-wider uppercase">
-          <span className="text-light-on-surface">Base en Naucalpan, Edomex · Cotización en 24 h</span>
-          <span className="text-light-on-surface-variant">
+        <div className="border-t border-white/20 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-y-2 gap-x-gutter-lg text-[11px] font-mono font-medium tracking-wider uppercase">
+          <span className="text-white">Base en Naucalpan, Edomex · Cotización en 24 h</span>
+          <span className="text-white/70">
             Naucalpan · Atizapán · Tlalnepantla · Huixquilucan
           </span>
-          <span className="text-light-secondary">
+          <span className="text-[#5BA8E8]">
             Trato directo · Equipos calibrados · Tolerancias garantizadas
           </span>
         </div>

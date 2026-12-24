@@ -1,24 +1,16 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { Layout } from '../components/Layout';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
+import { buildQuoteWhatsAppUrl, buildWhatsAppUrl } from '../data/contact';
 import { sanityClient } from '../lib/sanity';
 import type { SanitySeoData } from '../hooks/useSeo';
 import type { ServiceOption } from '../data/services';
-
-const WHATSAPP_NUMBER = '525549424337';
 
 const SERVICE_OPTIONS: Record<ServiceOption, string> = {
   surveying: 'Medición de terreno y límites (Topografía)',
   architecture: 'Diseño de casa, local o edificio (Arquitectura)',
   construction: 'Control y supervisión en obra',
   combined: 'Proyecto completo (Topografía + Arquitectura)',
-};
-
-const SERVICE_LABELS: Record<ServiceOption, string> = {
-  surveying: 'Topografía y Deslindes',
-  architecture: 'Diseño Arquitectónico y BIM',
-  construction: 'Supervisión Topográfica y Control en Obra',
-  combined: 'Proyecto Integral (Topografía + Arquitectura)',
 };
 
 export type ContactoCMS = {
@@ -47,7 +39,7 @@ const MAPS_EMBED_URL =
 const FACEBOOK_URL = 'https://www.facebook.com/QC.TOPOGRAFIA';
 
 const socialClass =
-  'inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors';
+  'inline-flex min-h-11 items-center gap-gutter-sm font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2';
 
 const CONTACTO_QUERY = `*[_type == "contacto"] | order((_id == "contacto") desc, _updatedAt desc)[0]`;
 
@@ -59,9 +51,6 @@ const labelClass = 'font-label text-label-md text-light-on-surface';
 const ctaClass =
   'btn-cta-sheen btn-depth inline-flex items-center justify-center gap-gutter-sm rounded bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change hover:bg-light-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2';
 
-const whatsAppUrl = (text: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-
 export function ContactPage({ cms: initialCms }: { cms?: ContactoCMS }) {
   const [cms, setCms] = useState<ContactoCMS | undefined>(initialCms);
   const [clientType, setClientType] = useState<'commercial' | 'residential'>('commercial');
@@ -70,7 +59,10 @@ export function ContactPage({ cms: initialCms }: { cms?: ContactoCMS }) {
   const [email, setEmail] = useState('');
   const [details, setDetails] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
+  const [formErrorField, setFormErrorField] = useState<'name' | 'email' | null>(null);
   const [sentUrl, setSentUrl] = useState<string | null>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (initialCms) {
@@ -109,30 +101,22 @@ export function ContactPage({ cms: initialCms }: { cms?: ContactoCMS }) {
 
     if (!name.trim()) {
       setFormError('Por favor ingresa tu nombre completo o razón social.');
+      setFormErrorField('name');
+      nameInputRef.current?.focus();
       return;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setFormError('Por favor ingresa un correo electrónico válido.');
+      setFormErrorField('email');
+      emailInputRef.current?.focus();
       return;
     }
 
     setFormError(null);
+    setFormErrorField(null);
 
-    const clientLabel =
-      clientType === 'commercial'
-        ? 'Empresa / Comercial'
-        : 'Particular / Residencial';
-    const lines = [
-      'Hola, solicito una cotización desde el sitio web de Topografía & Arquitectura QC:',
-      `• Tipo de cliente: ${clientLabel}`,
-      `• Disciplina: ${SERVICE_LABELS[serviceOption]}`,
-      `• Nombre / Empresa: ${name.trim()}`,
-      `• Correo: ${email.trim()}`,
-      details.trim() ? `• Detalles del proyecto: ${details.trim()}` : null,
-    ].filter(Boolean);
-
-    const url = whatsAppUrl(lines.join('\n'));
+    const url = buildQuoteWhatsAppUrl({ clientType, serviceOption, name, email, details });
     window.open(url, '_blank', 'noopener,noreferrer');
     setSentUrl(url);
   };
@@ -176,7 +160,7 @@ export function ContactPage({ cms: initialCms }: { cms?: ContactoCMS }) {
                   <h2 className={labelClass}>{d.titulo}</h2>
                   <p className="font-body text-body-md text-light-on-surface-variant whitespace-pre-line break-words">
                     {d.href ? (
-                      <a href={d.href} className="hover:text-light-primary">{d.valor}</a>
+                      <a href={d.href} className="hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">{d.valor}</a>
                     ) : (
                       d.valor
                     )}
@@ -208,7 +192,7 @@ export function ContactPage({ cms: initialCms }: { cms?: ContactoCMS }) {
             </div>
 
             <div className="flex flex-wrap gap-gutter-lg">
-              <a href={whatsAppUrl('Hola, ¿me podría dar más información?')} target="_blank" rel="noopener noreferrer" className={socialClass}>
+              <a href={buildWhatsAppUrl('Hola, ¿me podría dar más información?')} target="_blank" rel="noopener noreferrer" className={socialClass}>
                 <WhatsAppIcon className="w-5 h-5 shrink-0" />
                 WhatsApp
               </a>
@@ -233,7 +217,7 @@ export function ContactPage({ cms: initialCms }: { cms?: ContactoCMS }) {
                 <button
                   type="button"
                   onClick={() => setSentUrl(null)}
-                  className="font-label text-label-lg text-light-primary hover:text-light-secondary"
+                  className="min-h-11 font-label text-label-lg text-light-primary hover:text-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
                 >
                   Editar mensaje
                 </button>
@@ -288,6 +272,7 @@ export function ContactPage({ cms: initialCms }: { cms?: ContactoCMS }) {
                   </label>
                   <select
                     id="serviceOption"
+                    name="serviceOption"
                     value={serviceOption}
                     onChange={(e) => setServiceOption(e.target.value as ServiceOption)}
                     className={inputClass}
@@ -308,13 +293,29 @@ export function ContactPage({ cms: initialCms }: { cms?: ContactoCMS }) {
                     </label>
                     <input
                       id="name"
+                      name="name"
                       type="text"
                       required
+                      autoComplete="name"
+                      ref={nameInputRef}
+                      aria-invalid={formErrorField === 'name'}
+                      aria-describedby={formErrorField === 'name' ? 'contact-name-error' : undefined}
                       value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Ej. Constructora Valle / Arq. Mendoza"
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        if (formErrorField === 'name') {
+                          setFormError(null);
+                          setFormErrorField(null);
+                        }
+                      }}
+                      placeholder="Ej. Constructora Valle / Arq. Mendoza…"
                       className={inputClass}
                     />
+                    {formErrorField === 'name' && (
+                      <p id="contact-name-error" role="alert" className="font-mono text-[11px] text-light-secondary">
+                        {formError}
+                      </p>
+                    )}
                   </div>
                   <div className="flex flex-col gap-gutter-sm">
                     <label
@@ -325,13 +326,30 @@ export function ContactPage({ cms: initialCms }: { cms?: ContactoCMS }) {
                     </label>
                     <input
                       id="email"
+                      name="email"
                       type="email"
                       required
+                      autoComplete="email"
+                      spellCheck={false}
+                      ref={emailInputRef}
+                      aria-invalid={formErrorField === 'email'}
+                      aria-describedby={formErrorField === 'email' ? 'contact-email-error' : undefined}
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="correo@empresa.com"
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (formErrorField === 'email') {
+                          setFormError(null);
+                          setFormErrorField(null);
+                        }
+                      }}
+                      placeholder="Ej. nombre@empresa.com…"
                       className={inputClass}
                     />
+                    {formErrorField === 'email' && (
+                      <p id="contact-email-error" role="alert" className="font-mono text-[11px] text-light-secondary">
+                        {formError}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -344,25 +362,18 @@ export function ContactPage({ cms: initialCms }: { cms?: ContactoCMS }) {
                   </label>
                   <input
                     id="details"
+                    name="details"
                     type="text"
+                    autoComplete="off"
                     value={details}
                     onChange={(e) => setDetails(e.target.value)}
-                    placeholder="Municipio, superficie aproximada o tipo de entrega (DWG, BIM, deslinde)"
+                    placeholder="Municipio, superficie aproximada o tipo de entrega (DWG, BIM, deslinde)…"
                     className={inputClass}
                   />
                 </div>
 
                 <div className="pt-gutter-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
-                  {formError ? (
-                    <p
-                      role="alert"
-                      className="font-mono text-[11px] font-medium text-light-secondary underline underline-offset-4"
-                    >
-                      {formError}
-                    </p>
-                  ) : (
-                    <span className="hidden sm:block" aria-hidden="true" />
-                  )}
+                  <span className="hidden sm:block" aria-hidden="true" />
                   <button
                     type="submit"
                     className="inline-flex items-center justify-center gap-3 px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary font-body text-[14px] font-semibold tracking-wide transition-colors hover:bg-light-secondary active:opacity-90 cursor-pointer w-full sm:w-auto sm:ml-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface"

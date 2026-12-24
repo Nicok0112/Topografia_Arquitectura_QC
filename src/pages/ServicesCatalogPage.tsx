@@ -161,6 +161,7 @@ export function ServicesCatalogPage() {
   const [services, setServices] = useState<ServicioCardCMS[]>([]);
   const [loadingServices, setLoadingServices] = useState(true);
   const [servicesError, setServicesError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [activeTab, setActiveTab] = useState<ServiceTabId>('surveying');
 
@@ -188,7 +189,7 @@ export function ServicesCatalogPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [retryCount]);
 
   const mergedPanels: TabPanelData[] = TAB_PANELS.map((basePanel) => {
     const override = cms?.tabs?.find((t) => t.id === basePanel.id);
@@ -226,7 +227,7 @@ export function ServicesCatalogPage() {
 
 
   const activePanel = mergedPanels.find((p) => p.id === activeTab) || mergedPanels[0];
-  const deliverables = cms?.entregablesFilas ?? [];
+  const activeTabNumber = String(mergedPanels.findIndex((panel) => panel.id === activeTab) + 1).padStart(2, '0');
 
   const categoryFilters = Array.from(
     new Set(
@@ -267,11 +268,12 @@ export function ServicesCatalogPage() {
       </div>
 
       <h1 className="hero-display-h1 font-display font-semibold text-[clamp(1.45rem,2.6vw,2.15rem)] text-light-primary text-balance">
-        {cms?.headerTitulo}
+        {cms?.headerTitulo ?? 'Servicios de topografía y arquitectura'}
       </h1>
 
       <p className="font-body text-[15px] leading-relaxed text-light-primary/85 max-w-[650px] text-pretty">
-        {cms?.headerDescripcion}
+        {cms?.headerDescripcion ??
+          'Soluciones técnicas para proyectos de topografía, arquitectura y control de obra.'}
       </p>
     </div>
 
@@ -293,12 +295,33 @@ export function ServicesCatalogPage() {
             id={`tab-btn-${num}`}
             aria-selected={isActive}
             aria-controls={`panel-${num}`}
+            tabIndex={isActive ? 0 : -1}
             onClick={() => setActiveTab(tab.id)}
+            onKeyDown={(event) => {
+              const nextIndex =
+                event.key === 'ArrowRight'
+                  ? (index + 1) % mergedPanels.length
+                  : event.key === 'ArrowLeft'
+                    ? (index - 1 + mergedPanels.length) % mergedPanels.length
+                    : event.key === 'Home'
+                      ? 0
+                      : event.key === 'End'
+                        ? mergedPanels.length - 1
+                        : -1;
+              if (nextIndex < 0) return;
+
+              event.preventDefault();
+              setActiveTab(mergedPanels[nextIndex].id);
+              const tabs = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+                '[role="tab"]'
+              );
+              tabs?.[nextIndex]?.focus();
+            }}
             className={`qc-tab-btn flex items-center justify-between gap-gutter-md px-5 py-gutter-md text-left transition-colors cursor-pointer ${
               isActive
                 ? 'bg-light-primary text-light-surface border-b-2 border-light-secondary'
                 : 'bg-transparent text-light-primary hover:bg-light-surface-variant/60 border-b-2 border-transparent'
-            }`}
+            } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-secondary`}
           >
             <div className="flex flex-col gap-0.5">
               <span
@@ -341,7 +364,9 @@ export function ServicesCatalogPage() {
         <div className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg md:px-10">
           <div
             role="tabpanel"
-            id={`panel-${String(mergedPanels.findIndex((p) => p.id === activeTab) + 1).padStart(2, '0')}`}
+            id={`panel-${activeTabNumber}`}
+            aria-labelledby={`tab-btn-${activeTabNumber}`}
+            tabIndex={0}
             className="flex flex-col gap-10"
           >
             {/* Imágenes con retículas de esquina */}
@@ -352,6 +377,9 @@ export function ServicesCatalogPage() {
                     <img
                       src={activePanel.images[0].src}
                       alt={activePanel.images[0].alt}
+                      width={1280}
+                      height={800}
+                      loading="lazy"
                       className="w-full h-full object-cover"
                     />
                   )}
@@ -369,6 +397,9 @@ export function ServicesCatalogPage() {
                     <img
                       src={activePanel.images[1].src}
                       alt={activePanel.images[1].alt}
+                      width={1280}
+                      height={800}
+                      loading="lazy"
                       className="w-full h-full object-cover"
                     />
                   )}
@@ -589,7 +620,7 @@ export function ServicesCatalogPage() {
           </div>
 
           {loadingServices ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 border-t border-light-surface/20 animate-pulse">
+            <div role="status" aria-label="Cargando servicios" className="grid grid-cols-1 md:grid-cols-2 border-t border-light-surface/20 animate-pulse">
               {[0, 1, 2, 3].map((i) => (
                 <div
                   key={i}
@@ -613,8 +644,15 @@ export function ServicesCatalogPage() {
                 No pudimos cargar los servicios
               </h3>
               <p className="font-body text-[14px] text-qc-mist/80 max-w-md">
-                Revisa la consola del navegador (F12) para ver el detalle de la consulta a Sanity.
+                Los servicios no están disponibles en este momento. Inténtalo de nuevo en unos instantes.
               </p>
+              <button
+                type="button"
+                onClick={() => setRetryCount((count) => count + 1)}
+                className="inline-flex min-h-11 items-center justify-center border border-light-surface/50 px-gutter-lg py-gutter-sm font-label text-label-lg text-light-surface hover:bg-light-surface hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary"
+              >
+                Intentar de nuevo
+              </button>
             </div>
           ) : filteredServices.length > 0 ? (
             <div
@@ -635,6 +673,9 @@ export function ServicesCatalogPage() {
                         <img
                           src={srv.imagenUrl}
                           alt={srv.imagenAlt ?? srv.title}
+                          width={1280}
+                          height={800}
+                          loading="lazy"
                           className="w-full h-full object-cover"
                         />
                       ) : (

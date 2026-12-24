@@ -85,24 +85,36 @@ export function NosotrosPage() {
   const [cms, setCms] = useState<NosotrosCMS | null>(null);
   const [featuredProjects, setFeaturedProjects] = useState<ProyectoResumenCMS[]>([]);
   const [estadoActivo, setEstadoActivo] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
+    setLoading(true);
+    setFetchError(false);
     Promise.all([
       sanityClient.fetch<NosotrosCMS | null>(NOSOTROS_QUERY),
       sanityClient.fetch<ProyectoResumenCMS[]>(PROYECTOS_DESTACADOS_QUERY),
     ])
       .then(([nosotrosData, projectsData]) => {
         if (!cancelled) {
-          if (nosotrosData) setCms(nosotrosData);
-          if (projectsData) setFeaturedProjects(projectsData);
+          setCms(nosotrosData ?? null);
+          setFeaturedProjects(projectsData ?? []);
+          setLoading(false);
         }
       })
-      .catch((err) => console.error('Error cargando Nosotros desde Sanity:', err));
+      .catch((err) => {
+        console.error('Error cargando Nosotros desde Sanity:', err);
+        if (!cancelled) {
+          setFetchError(true);
+          setLoading(false);
+        }
+      });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [retryCount]);
 
   const heroImg = cms?.heroImagen ? urlFor.image(cms.heroImagen).width(1400).url() : null;
   const quienesImg = cms?.quienesImagen ? urlFor.image(cms.quienesImagen).width(1200).url() : null;
@@ -121,13 +133,33 @@ export function NosotrosPage() {
       <section className="relative overflow-hidden bg-light-surface border-b border-light-surface-variant py-section">
         <div className={`${containerClass} grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center`}>
           <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
-            <span className={eyebrowClass}>{cms?.heroTag}</span>
+            <span className={eyebrowClass}>{cms?.heroTag ?? 'Topografía y arquitectura QC'}</span>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-              {cms?.heroTitulo}
+              {cms?.heroTitulo ?? 'Precisión técnica para construir con confianza'}
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
-              {cms?.heroDescripcion}
+              {cms?.heroDescripcion ??
+                'Integramos topografía, arquitectura y control de obra para acompañar cada proyecto desde su planeación hasta su ejecución.'}
             </p>
+            {loading && (
+              <span role="status" className="font-body text-body-sm text-light-on-surface-variant">
+                Cargando información adicional…
+              </span>
+            )}
+            {fetchError && (
+              <div className="flex flex-col items-start gap-gutter-sm" role="status">
+                <p className="font-body text-body-sm text-light-error">
+                  Parte del contenido no está disponible. Inténtalo de nuevo más tarde.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setRetryCount((count) => count + 1)}
+                  className="inline-flex min-h-11 items-center border border-light-primary px-gutter-md py-gutter-sm font-label text-label-md text-light-primary hover:bg-light-primary hover:text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                >
+                  Intentar de nuevo
+                </button>
+              </div>
+            )}
             <div className="flex flex-wrap items-center gap-gutter-md">
               <Link
                 to={ROUTES.quote}
@@ -148,7 +180,13 @@ export function NosotrosPage() {
 
           {heroImg && (
             <div className="lg:col-span-7 relative aspect-[16/10] w-full overflow-hidden border border-light-surface-variant">
-              <img src={heroImg} alt={cms?.heroTitulo ?? ''} className="w-full h-full object-cover" />
+              <img
+                src={heroImg}
+                alt={cms?.heroTitulo ?? ''}
+                width={1400}
+                height={875}
+                className="w-full h-full object-cover"
+              />
               {cms?.heroBadge && (
                 <span className="absolute bottom-gutter-md left-gutter-md glass-dark px-gutter-md py-gutter-xs font-mono text-xs text-light-on-primary uppercase">
                   {cms.heroBadge}
@@ -165,7 +203,14 @@ export function NosotrosPage() {
           <div className={`${containerClass} grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center`}>
             {quienesImg && (
               <div className="lg:col-span-6 order-2 lg:order-1 aspect-[4/3] w-full overflow-hidden border border-light-surface-variant">
-                <img src={quienesImg} alt={cms.quienesTitulo} className="w-full h-full object-cover" />
+                <img
+                  src={quienesImg}
+                  alt={cms.quienesTitulo}
+                  width={1200}
+                  height={900}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
               </div>
             )}
             <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col gap-gutter-lg">
@@ -244,6 +289,9 @@ export function NosotrosPage() {
                     <img
                       src={urlFor.image(e.imagen).width(1200).url()}
                       alt={e.titulo ?? ''}
+                      width={1200}
+                      height={750}
+                      loading="lazy"
                       className="w-full h-full object-cover editorial-img"
                     />
                   </div>
@@ -300,18 +348,25 @@ export function NosotrosPage() {
 
           <div className="lg:col-span-5 flex flex-col gap-gutter-xl">
             <div className="flex flex-col gap-gutter-md">
-              <span className={eyebrowClass}>{cms?.coberturaTag}</span>
-              <h2 className={`${h2Class} text-light-on-surface`}>{cms?.coberturaTitulo}</h2>
-              <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant">{cms?.coberturaDescripcion}</p>
+              <span className={eyebrowClass}>{cms?.coberturaTag ?? 'Cobertura'}</span>
+              <h2 className={`${h2Class} text-light-on-surface`}>
+                {cms?.coberturaTitulo ?? 'Trabajamos en distintos puntos de México'}
+              </h2>
+              <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant">
+                {cms?.coberturaDescripcion ??
+                  'Consulta los estados donde actualmente brindamos cobertura.'}
+              </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-lg gap-y-gutter-sm pt-gutter-lg border-t border-light-surface-variant font-body text-sm leading-relaxed text-light-on-surface">
               {STATES_COVERAGE.map((st) => (
-                <div
+                <button
                   key={st.name}
+                  type="button"
+                  aria-pressed={estadoActivo === st.name}
                   onPointerEnter={() => setEstadoActivo(st.name)}
                   onPointerLeave={() => setEstadoActivo(null)}
                   onClick={() => setEstadoActivo(st.name)}
-                  className={`flex items-center gap-gutter-sm py-gutter-sm border-b cursor-pointer ${
+                  className={`w-full flex items-center gap-gutter-sm py-gutter-sm border-b text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary ${
                     estadoActivo === st.name
                       ? 'border-light-secondary text-light-secondary'
                       : 'border-light-surface-variant'
@@ -324,7 +379,7 @@ export function NosotrosPage() {
                     aria-hidden="true"
                   />
                   <span>{st.name}</span>
-                </div>
+                </button>
               ))}
             </div>
           </div>
@@ -358,6 +413,9 @@ export function NosotrosPage() {
                       <img
                         src={urlFor.image(proj.image).width(1200).url()}
                         alt={proj.imageAlt ?? proj.title}
+                        width={1200}
+                        height={900}
+                        loading="lazy"
                         className="w-full h-full object-cover editorial-img"
                       />
                       {proj.ubicacion && (

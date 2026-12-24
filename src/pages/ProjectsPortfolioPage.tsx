@@ -52,24 +52,36 @@ export function ProjectsPortfolioPage() {
   const [filter, setFilter] = useState<FilterValue>('all');
   const [cmsProjects, setCmsProjects] = useState<ProyectoCMS[]>([]);
   const [pageCms, setPageCms] = useState<ProyectosPageCMS | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
+    setLoading(true);
+    setFetchError(false);
     Promise.all([
       sanityClient.fetch<ProyectoCMS[]>(PROYECTOS_QUERY),
       sanityClient.fetch<ProyectosPageCMS | null>(PROYECTOS_PAGE_QUERY),
     ])
       .then(([projectsData, pageData]) => {
         if (!cancelled) {
-          if (projectsData) setCmsProjects(projectsData);
-          if (pageData) setPageCms(pageData);
+          setCmsProjects(projectsData ?? []);
+          setPageCms(pageData ?? null);
+          setLoading(false);
         }
       })
-      .catch((err) => console.error('Error cargando proyectos desde Sanity:', err));
+      .catch((err) => {
+        console.error('Error cargando proyectos desde Sanity:', err);
+        if (!cancelled) {
+          setFetchError(true);
+          setLoading(false);
+        }
+      });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [retryCount]);
 
   const normalizedCms = cmsProjects.map((p) => ({
     id: p.slug?.current || p._id,
@@ -181,7 +193,7 @@ export function ProjectsPortfolioPage() {
             </span>
             <div
               className="flex flex-wrap items-center gap-gutter-sm"
-              role="tablist"
+              role="group"
               aria-label="Filtrar proyectos por categoría"
             >
               {FILTERS.map((f) => {
@@ -190,10 +202,9 @@ export function ProjectsPortfolioPage() {
                   <button
                     key={f.id}
                     type="button"
-                    role="tab"
-                    aria-selected={active}
+                    aria-pressed={active}
                     onClick={() => setFilter(f.id)}
-                    className={`whitespace-nowrap border px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-primary ${
+                    className={`min-h-11 whitespace-nowrap border px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-primary ${
                       active
                         ? 'border-light-secondary bg-light-secondary text-light-on-primary'
                         : 'border-light-on-primary/30 bg-transparent text-light-on-primary hover:bg-light-on-primary/10'
@@ -214,7 +225,41 @@ export function ProjectsPortfolioPage() {
       >
         <TopographicBackdrop />
         <div className="relative z-10 max-w-7xl mx-auto px-gutter-lg md:px-page-margin grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-gutter-xl gap-y-section items-stretch">
-          {visibleProjects.length === 0 && (
+          {loading && (
+            <div role="status" aria-label="Cargando proyectos" className="md:col-span-2 xl:col-span-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-gutter-xl gap-y-section-sm animate-pulse">
+              {[0, 1, 2].map((item) => (
+                <div key={item} className="flex flex-col gap-gutter-md">
+                  <div className="aspect-[4/3] w-full bg-light-surface-variant" />
+                  <div className="h-7 w-3/4 bg-light-surface-variant" />
+                  <div className="h-4 w-full bg-light-surface-variant" />
+                  <div className="h-4 w-5/6 bg-light-surface-variant" />
+                </div>
+              ))}
+            </div>
+          )}
+
+          {!loading && fetchError && (
+            <div className="md:col-span-2 xl:col-span-3 border border-light-surface-variant bg-light-surface-variant/50 px-gutter-lg py-section text-center flex flex-col items-center gap-gutter-md">
+              <span className="material-symbols-outlined text-[40px] text-light-secondary" aria-hidden="true">
+                cloud_off
+              </span>
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+                No pudimos cargar los proyectos
+              </h2>
+              <p className="font-body text-body-md leading-relaxed text-light-on-surface-variant max-w-xl text-pretty">
+                Los proyectos no están disponibles en este momento. Inténtalo de nuevo en unos instantes.
+              </p>
+              <button
+                type="button"
+                onClick={() => setRetryCount((count) => count + 1)}
+                className="inline-flex min-h-11 items-center justify-center border border-light-primary bg-light-primary px-gutter-lg py-gutter-md font-label text-label-lg text-light-on-primary hover:bg-light-secondary hover:border-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+              >
+                Intentar de nuevo
+              </button>
+            </div>
+          )}
+
+          {!loading && !fetchError && visibleProjects.length === 0 && (
             <div className="md:col-span-2 xl:col-span-3 border border-light-surface-variant bg-light-surface-variant/50 px-gutter-lg py-section text-center flex flex-col items-center gap-gutter-md">
               <span className="material-symbols-outlined text-[40px] text-light-secondary" aria-hidden="true">
                 architecture
@@ -241,7 +286,7 @@ export function ProjectsPortfolioPage() {
             </div>
           )}
 
-          {visibleProjects.map((project) => {
+          {!loading && !fetchError && visibleProjects.map((project) => {
             if (project.layoutStyle === 'hero-top') {
               return (
                 <article
@@ -253,6 +298,9 @@ export function ProjectsPortfolioPage() {
                     <img
                       src={project.image}
                       alt={project.imageAlt}
+                      width={1400}
+                      height={788}
+                      loading="lazy"
                       className="w-full h-full object-cover editorial-img transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
                     />
                   </div>
@@ -334,6 +382,9 @@ export function ProjectsPortfolioPage() {
                     <img
                       src={project.image}
                       alt={project.imageAlt}
+                      width={1400}
+                      height={788}
+                      loading="lazy"
                       className="w-full h-full object-cover editorial-img transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
                     />
                   </div>
@@ -351,6 +402,9 @@ export function ProjectsPortfolioPage() {
                   <img
                     src={project.image}
                     alt={project.imageAlt}
+                    width={1400}
+                    height={1050}
+                    loading="lazy"
                     className="w-full h-full object-cover editorial-img transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
                   />
                 </div>
