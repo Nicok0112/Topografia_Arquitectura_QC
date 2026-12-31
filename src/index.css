@@ -410,3 +410,22 @@ details[open] .faq-chevron {
       transition: transform 200ms ease;
     }
     [hidden] { display: none !important; }
+
+    @keyframes clientsMarquee {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .clients-marquee-track {
+      animation: clientsMarquee 60s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .clients-marquee-track {
+        animation: none;
+      }
+    }

@@ -17,6 +17,9 @@ import { ContactInfo } from '../components/ContactInfo';
 import { AlcanceSection } from '../components/AlcanceSection';
 import { PrecisionMetrics } from '../components/PrecisionMetrics';
 import { Testimonials, type TestimonioItem } from '../components/Testimonios';
+import { ClientsCarousel } from '../components/clients';
+import { getClientes } from '../data/clients';
+import { useGoogleBusiness } from '../hooks/useGoogleBusiness';
 
 type ClientType = 'commercial' | 'residential';
 type ClienteN = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
@@ -173,6 +176,7 @@ export function HomePage({ cms: initialCms }: HomePageProps) {
   const [formErrorField, setFormErrorField] = useState<'name' | 'email' | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [pulsing, setPulsing] = useState(false);
+  const googleReviews = useGoogleBusiness();
 
   const pulseTimerRef = useRef<number | null>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
@@ -297,6 +301,7 @@ export function HomePage({ cms: initialCms }: HomePageProps) {
   const servicios = getServicios(cmsNormalizado);
   const metricas = getMetricas(cms);
   const proyectos = getProyectosDestacados(cms, ROUTES.projects);
+  const clientes = getClientes(cms);
 
   return (
     <Layout seo={cms?.seo}>
@@ -339,44 +344,21 @@ export function HomePage({ cms: initialCms }: HomePageProps) {
   descripcion="Integramos levantamientos con estación total y RTK-GNSS directamente en modelos DWG y BIM para evitar desfases entre el predio real y la estructura proyectada."
   metricas={metricas}
 />
-      <Testimonials
-        titulo="Lo que dicen nuestros clientes"
-        ratingPromedio={4.9}
-        totalResenas={128}
-        googleMapsUrl="https://maps.app.goo.gl/tu-enlace"
-        testimonios={[
-          {
-            autor: 'Carlos Mendoza',
-            calificacion: 5,
-            fecha: 'Hace 2 semanas',
-            cita: 'Excelente servicio y atención al cliente.',
-          },
-          {
-            autor: 'Carlos Mendoza',
-            calificacion: 5,
-            fecha: 'Hace 2 semanas',
-            cita: 'Excelente servicio y atención al cliente.',
-          },
-          {
-            autor: 'Carlos Mendoza',
-            calificacion: 5,
-            fecha: 'Hace 2 semanas',
-            cita: 'Excelente servicio y atención al cliente.',
-          },
-          {
-            autor: 'Carlos Mendoza',
-            calificacion: 5,
-            fecha: 'Hace 2 semanas',
-            cita: 'Excelente servicio y atención al cliente.',
-          },
-          {
-            autor: 'Carlos Mendoza',
-            calificacion: 5,
-            fecha: 'Hace 2 semanas',
-            cita: 'Excelente servicio y atención al cliente.',
-          },
-        ]}
+      <ClientsCarousel
+        clientes={clientes}
+        tag={cms?.clientesTag}
+        titulo={cms?.clientesTitulo}
       />
+      {googleReviews.testimonios.length > 0 && (
+        <Testimonials
+          titulo="Lo que dicen nuestros clientes"
+          ratingPromedio={googleReviews.ratingPromedio}
+          totalResenas={googleReviews.totalResenas}
+          googleMapsUrl={googleReviews.googleMapsUrl}
+          fotoNegocioUrl={googleReviews.fotoNegocioUrl}
+          testimonios={googleReviews.testimonios}
+        />
+      )}
 
       {/* 07 / Cotización y contacto: papel cálido, panel azul tinta y acentos carmesí */}
       <section

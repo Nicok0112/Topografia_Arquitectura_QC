@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { STITCH_IMAGES } from '../data/assets';
+import { useGoogleBusiness } from '../hooks/useGoogleBusiness';
 
 interface HeroPrecisionProps {
   titulo?: string;
@@ -99,6 +100,11 @@ export function HeroPrecision({
   mostrarServicios,
   ilustracion,
 }: HeroPrecisionProps) {
+  const google = useGoogleBusiness();
+  const heroMapsUrl = google.googleMapsUrl ?? MAPS_URL;
+  const heroRating = typeof google.ratingPromedio === 'number' ? google.ratingPromedio.toFixed(1) : '4.8';
+  const heroBusinessName = google.name ?? 'Topografía y Arquitectura QC';
+
   const heroVisual = ilustracion ?? <SurveyingHeroImage />;
 
   return (
@@ -314,10 +320,10 @@ export function HeroPrecision({
         <div className="lg:col-span-6 flex flex-col items-start text-left gap-4">
           {/* Enlace compacto a Google Maps envuelto en cápsula (pill) */}
           <a
-            href={MAPS_URL}
+            href={heroMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Topografía y Arquitectura QC: calificación de 4.8 de 5 estrellas en Google Maps"
+            aria-label={`${heroBusinessName}: calificación de ${heroRating} de 5 estrellas en Google Maps`}
             className="hero-enter-0 group inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-light-outline-variant bg-white/85 px-3.5 py-1.5 font-mono text-xs text-light-on-surface-variant shadow-xs backdrop-blur-xs transition-[transform,border-color,background-color,color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-light-primary hover:bg-white hover:text-light-primary hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
           >
             <svg
@@ -330,13 +336,13 @@ export function HeroPrecision({
               <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
               <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
             </svg>
-            <span className="shrink-0 font-display text-sm font-bold text-light-primary">4.8</span>
+            <span className="shrink-0 font-display text-sm font-bold text-light-primary">{heroRating}</span>
             <span className="shrink-0 font-body text-[14px] leading-none tracking-[0.08em] text-[#C8933B]" aria-hidden="true">
               ★★★★★
             </span>
             <span className="hidden sm:inline-block h-3.5 w-px bg-light-outline-variant" aria-hidden="true" />
             <span className="font-medium transition-colors group-hover:text-light-primary">
-              Topografía y Arquitectura QC
+              {heroBusinessName}
             </span>
             <svg
               className="h-3.5 w-3.5 shrink-0 text-light-on-surface-variant transition-[transform,color] group-hover:translate-x-0.5 group-hover:text-light-primary"

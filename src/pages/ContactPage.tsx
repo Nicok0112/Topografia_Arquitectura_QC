@@ -4,6 +4,7 @@ import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { buildQuoteWhatsAppUrl, buildWhatsAppUrl } from '../data/contact';
 import { sanityClient } from '../lib/sanity';
 import type { SanitySeoData } from '../hooks/useSeo';
+import { parseGoogleHours, useGoogleBusiness } from '../hooks/useGoogleBusiness';
 import type { ServiceOption } from '../data/services';
 
 const SERVICE_OPTIONS: Record<ServiceOption, string> = {
@@ -63,6 +64,7 @@ export function ContactPage({ cms: initialCms }: { cms?: ContactoCMS }) {
   const [sentUrl, setSentUrl] = useState<string | null>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
   const emailInputRef = useRef<HTMLInputElement>(null);
+  const google = useGoogleBusiness();
 
   useEffect(() => {
     if (initialCms) {
@@ -121,16 +123,27 @@ export function ContactPage({ cms: initialCms }: { cms?: ContactoCMS }) {
     setSentUrl(url);
   };
 
-  const telefono = cms?.telefono ?? '+52 55 4942 4337';
+  const telefono = google.telefono ?? cms?.telefono ?? '+52 55 4942 4337';
   const correo = cms?.correo ?? 'qc.topografia@gmail.com';
+  const mapsUrl = google.googleMapsUrl ?? MAPS_URL;
+  const horarios =
+    google.horarios.length > 0 ? parseGoogleHours(google.horarios) : HORARIOS;
 
   const datos = [
-    { icon: 'call', titulo: 'Teléfono', valor: telefono, href: `tel:${telefono.replace(/\s/g, '')}` },
+    {
+      icon: 'call',
+      titulo: 'Teléfono',
+      valor: telefono,
+      href: `tel:${telefono.replace(/[^\d+]/g, '')}`,
+    },
     { icon: 'mail', titulo: 'Correo', valor: correo, href: `mailto:${correo}` },
     {
       icon: 'location_on',
       titulo: 'Dirección',
-      valor: cms?.direccion ?? 'Morelos 27, AMPL, San Mateo\n53220 Naucalpan de Juárez, Méx.',
+      valor:
+        google.direccion ??
+        cms?.direccion ??
+        'Morelos 27, AMPL, San Mateo\n53220 Naucalpan de Juárez, Méx.',
     },
   ];
 
@@ -171,7 +184,7 @@ export function ContactPage({ cms: initialCms }: { cms?: ContactoCMS }) {
             <div className="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-lg">
               <h2 className="font-mono text-mono-sm text-light-secondary uppercase">Horarios de atención</h2>
               <dl>
-                {HORARIOS.map(([dia, horas]) => (
+                {horarios.map(([dia, horas]) => (
                   <div key={dia} className="flex justify-between gap-gutter-md py-gutter-sm border-b border-light-outline-variant font-body text-body-sm">
                     <dt className="text-light-on-surface-variant">{dia}</dt>
                     <dd className="text-light-on-surface font-medium">{horas}</dd>
@@ -197,7 +210,7 @@ export function ContactPage({ cms: initialCms }: { cms?: ContactoCMS }) {
                 WhatsApp
               </a>
               <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className={socialClass}>Facebook</a>
-              <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className={socialClass}>Ver en Maps</a>
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={socialClass}>Ver en Maps</a>
             </div>
           </div>
 

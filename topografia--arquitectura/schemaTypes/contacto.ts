@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity';
+import { seoField } from './shared/seoField';
 
 export const contacto = defineType({
   name: 'contacto',
@@ -17,8 +18,7 @@ export const contacto = defineType({
       validation: (rule) => rule.email(),
     }),
     defineField({ name: 'direccion', title: 'Dirección', type: 'text', rows: 3 }),
-    // Usa el mismo tipo "seo" que tu documento "inicio".
-    defineField({ name: 'seo', title: 'SEO', type: 'seo' }),
+    seoField,
   ],
   preview: {
     prepare: () => ({ title: 'Página de contacto' }),

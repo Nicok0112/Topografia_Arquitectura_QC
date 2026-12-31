@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type UIEvent } from 'react';
 export interface TestimonioItem {
   _key?: string;
   autor: string;
+  fotoUrl?: string;
   cita: string;
   categoria?: string;
   empresa?: string;
@@ -38,11 +39,29 @@ function StarRow({ rating, sizeClass }: { rating: number; sizeClass: string }) {
 }
 
 function GoogleMark({ className }: { className?: string }) {
-  // Marcador simple: sustitúyelo por tu icono de Google
   return (
-    <span aria-hidden="true" className={`inline-flex items-center justify-center font-bold text-xs ${className ?? ''}`}>
-      G
-    </span>
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className={className ?? 'h-5 w-5 shrink-0'}
+    >
+      <path
+        fill="#4285F4"
+        d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+      />
+    </svg>
   );
 }
 // ───────────── fin de lo reconstruido (arriba) ─────────────
@@ -58,6 +77,8 @@ export interface TestimonialsProps {
   totalResenas?: number;
   /** URL de tu perfil o enlace directo para dejar reseña en Google Maps */
   googleMapsUrl?: string;
+  /** Foto del negocio obtenida desde Google Maps */
+  fotoNegocioUrl?: string;
   /** Texto del botón hacia Google Maps */
   googleMapsCta?: string;
   /** Intervalo en milisegundos para el movimiento automático del carrusel (0 para desactivar) */
@@ -76,6 +97,7 @@ export function Testimonials({
   ratingPromedio,
   totalResenas,
   googleMapsUrl,
+  fotoNegocioUrl,
   googleMapsCta = 'Ver en Google Maps',
   autoPlayInterval = 5000,
   testimonios,
@@ -168,7 +190,7 @@ export function Testimonials({
         <path d="M0 92C240 132 480 44 720 80S1200 132 1440 76" fill="none" stroke="#28547C" strokeOpacity="0.18" />
       </svg>
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 pb-14 pt-10 lg:grid-cols-3">
+      <div className="relative z-10 mx-auto grid max-w-7xl gap-10 px-6 pb-16 pt-10 lg:grid-cols-3">
         <header className="flex flex-col items-start gap-6">
           <span className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-light-secondary">
             <span aria-hidden="true" className="h-1 w-4 bg-light-secondary" />
@@ -181,22 +203,59 @@ export function Testimonials({
           )}
           {nota && <p className="leading-relaxed text-light-on-surface-variant">{nota}</p>}
           {hasGoogleSummary && (
-            <div className="flex items-center gap-2">
-              <GoogleMark className="w-5 h-5" />
-              {typeof ratingPromedio === 'number' && (
-                <>
-                  <strong>{ratingPromedio.toFixed(1)}</strong>
-                  <StarRow rating={ratingPromedio} sizeClass="w-4 h-4" />
-                </>
-              )}
-              {typeof totalResenas === 'number' && (
-                <span className="text-sm text-light-on-surface-variant">{totalResenas} reseñas</span>
-              )}
+            <div className="flex flex-col gap-2 rounded-sm border border-black/10 bg-white/90 px-4 py-3 shadow-sm">
+              <div className="flex items-center gap-2">
+                <GoogleMark className="h-5 w-5 shrink-0" />
+                <span className="font-mono text-[11px] uppercase tracking-wider text-light-primary font-semibold">
+                  Reseñas verificadas en Google
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {typeof ratingPromedio === 'number' && (
+                  <>
+                    <strong className="text-xl text-light-primary tabular-nums">
+                      {ratingPromedio.toFixed(1)}
+                    </strong>
+                    <StarRow rating={ratingPromedio} sizeClass="w-4 h-4" />
+                  </>
+                )}
+                {typeof totalResenas === 'number' && (
+                  <span className="text-sm text-light-on-surface-variant tabular-nums">
+                    ({totalResenas} opiniones)
+                  </span>
+                )}
+              </div>
             </div>
           )}
           {googleMapsUrl && (
-            <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-light-secondary hover:underline">
-              {googleMapsCta} <span aria-hidden="true">→</span>
+            <a
+              href={googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={googleMapsCta}
+              className="group relative block w-full overflow-hidden rounded-sm border border-black/15 bg-white shadow-sm transition hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              {fotoNegocioUrl ? (
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-light-surface-container-low">
+                  <img
+                    src={fotoNegocioUrl}
+                    alt="Fotografía del negocio en Google Maps"
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-sm bg-white/95 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-light-primary shadow-xs">
+                    <GoogleMark className="h-3.5 w-3.5 shrink-0" />
+                    <span>Google Maps</span>
+                    <span aria-hidden="true">↗</span>
+                  </span>
+                </div>
+              ) : (
+                <span className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-light-secondary">
+                  <GoogleMark className="h-4 w-4 shrink-0" />
+                  <span>{googleMapsCta}</span>
+                  <span aria-hidden="true">→</span>
+                </span>
+              )}
             </a>
           )}
         </header>
@@ -212,7 +271,7 @@ export function Testimonials({
           onTouchStart={() => setIsPaused(true)}
           onTouchEnd={() => setIsPaused(false)}
           onTouchCancel={() => setIsPaused(false)}
-          className={`relative flex overflow-x-auto snap-x snap-mandatory scroll-smooth motion-reduce:scroll-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
+          className="relative flex items-stretch overflow-x-auto snap-x snap-mandatory scroll-smooth motion-reduce:scroll-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {testimonios.map((t, idx) => {
             const numero = String(idx + 1).padStart(2, '0');
@@ -221,29 +280,67 @@ export function Testimonials({
             return (
               <article
                 key={t._key ?? `${t.autor}-${idx}`}
-                className="flex min-w-full shrink-0 snap-start pb-6 pl-2 pr-7 pt-2 sm:min-w-[50%]"
+                className="flex w-full shrink-0 snap-start flex-col pb-6 pl-2 pr-7 pt-2 sm:w-1/2"
               >
-                <div className="relative flex w-full flex-col gap-4 bg-[#F3EEE6] p-6 shadow-[12px_12px_0_rgba(184,22,58,0.25)]">
+                <div className="relative flex flex-1 min-h-[340px] w-full flex-col gap-3.5 bg-[#F3EEE6] p-5 shadow-[12px_12px_0_rgba(184,22,58,0.25)]">
                   <span aria-hidden="true" className="absolute -left-1.5 -top-1.5 h-3.5 w-3.5 border-l border-t border-light-secondary" />
                   <span aria-hidden="true" className="absolute -bottom-1.5 -right-1.5 h-3.5 w-3.5 border-b border-r border-light-secondary" />
 
-                  <div className="flex justify-between gap-3 border-b border-black/10 pb-3 font-mono text-[11px] uppercase tracking-widest">
-                    <span className="text-light-secondary">{numero} · {t.categoria ?? 'Reseña'}</span>
+                  <div className="flex items-center justify-between gap-3 border-b border-black/10 pb-2.5 font-mono text-[11px] uppercase tracking-widest">
+                    <span className="inline-flex items-center gap-2 text-light-secondary">
+                      <GoogleMark className="h-4 w-4 shrink-0" />
+                      <span>{numero} · Google Maps</span>
+                    </span>
                     {t.fecha && <span className="text-light-on-surface-variant">{t.fecha}</span>}
                   </div>
 
-                  <h3 className="font-['Anton',Impact,sans-serif] text-2xl font-normal text-light-primary">{t.autor}</h3>
-                  {subtitulo && <span className="text-[13px] font-medium text-light-secondary">{subtitulo}</span>}
-                  <blockquote className="leading-relaxed text-light-on-surface-variant">“{t.cita}”</blockquote>
+                  <div className="flex items-center gap-3">
+                    {t.fotoUrl ? (
+                      <img
+                        src={t.fotoUrl}
+                        alt={t.autor}
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        className="h-11 w-11 shrink-0 rounded-full border border-black/10 object-cover"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-light-primary font-mono text-sm font-semibold text-light-on-primary"
+                      >
+                        {t.autor.charAt(0).toUpperCase()}
+                      </span>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <h3 className="truncate font-['Anton',Impact,sans-serif] text-xl font-normal text-light-primary">
+                        {t.autor}
+                      </h3>
+                      <div className="mt-0.5 flex flex-wrap items-center gap-2">
+                        <StarRow rating={t.calificacion ?? 5} sizeClass="w-3.5 h-3.5" />
+                        {subtitulo && (
+                          <span className="truncate text-[12px] font-medium text-light-secondary">
+                            {subtitulo}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <blockquote className="whitespace-pre-line break-words text-[14px] leading-relaxed text-light-on-surface-variant">
+                    “{t.cita}”
+                  </blockquote>
 
                   <dl className="mt-auto divide-y divide-black/10 border-y border-black/10 font-mono text-[11px] uppercase tracking-wider">
                     <div className="flex items-center justify-between gap-3 py-2.5">
                       <dt className="text-light-on-surface-variant">Calificación</dt>
-                      <dd><StarRow rating={t.calificacion ?? 5} sizeClass="w-3.5 h-3.5" /></dd>
+                      <dd className="tabular-nums text-light-primary">{(t.calificacion ?? 5).toFixed(1)} / 5.0</dd>
                     </div>
                     <div className="flex items-center justify-between gap-3 py-2.5">
                       <dt className="text-light-on-surface-variant">Fuente</dt>
-                      <dd className="text-light-primary">Google Maps</dd>
+                      <dd className="inline-flex items-center gap-1.5 text-light-primary">
+                        <GoogleMark className="h-3.5 w-3.5 shrink-0" />
+                        <span>Opinión en Google</span>
+                      </dd>
                     </div>
                   </dl>
 

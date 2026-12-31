@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { sanityClient } from '../lib/sanity';
 import type { SanitySeoData } from '../hooks/useSeo';
+import { formatCoordsLabel, parseGoogleHours, useGoogleBusiness } from '../hooks/useGoogleBusiness';
 
 const WHATSAPP_NUMBER = '525549424337';
 
@@ -89,11 +90,16 @@ export function ContactInfo({
   className = '',
 }: ContactInfoProps) {
   const cms = useContacto(initialCms);
+  const google = useGoogleBusiness();
 
-  const telefono = cms?.telefono ?? '+52 55 4942 4337';
+  const telefono = google.telefono ?? cms?.telefono ?? '+52 55 4942 4337';
   const correo = cms?.correo ?? 'qc.topografia@gmail.com';
   const direccion =
-    cms?.direccion ?? 'Morelos 27, AMPL, San Mateo\n53220 Naucalpan de Juárez, Méx.';
+    google.direccion ?? cms?.direccion ?? 'Morelos 27, AMPL, San Mateo\n53220 Naucalpan de Juárez, Méx.';
+  const mapsUrl = google.googleMapsUrl ?? MAPS_URL;
+  const horarios =
+    google.horarios.length > 0 ? parseGoogleHours(google.horarios) : [...HORARIOS];
+  const coordsLabel = formatCoordsLabel(google.location) ?? '19.504° N · 99.264° W';
 
   const datos: {
     icon: string;
@@ -176,8 +182,8 @@ export function ContactInfo({
           Horarios de atención
         </span>
         <dl className="divide-y divide-light-surface/15 border-y border-light-surface/20 font-body text-[13px]">
-          {HORARIOS.map(([dia, horas]) => {
-            const isCerrado = horas === 'Cerrado';
+          {horarios.map(([dia, horas]) => {
+            const isCerrado = horas.toLowerCase().includes('cerrado');
             return (
               <div key={dia} className="py-gutter-sm flex items-center justify-between gap-gutter-md">
                 <dt className="text-light-surface/85">{dia}</dt>
@@ -224,7 +230,7 @@ export function ContactInfo({
           />
 
           <a
-            href={MAPS_URL}
+            href={mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="absolute bottom-3 left-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 bg-light-surface border border-light-primary/30 hover:border-light-secondary text-light-on-surface hover:text-light-secondary font-mono text-[10px] font-medium tracking-wider uppercase transition-colors"
@@ -234,7 +240,7 @@ export function ContactInfo({
           </a>
 
           <div className="pointer-events-none absolute bottom-3 right-3 z-20 px-gutter-sm py-0.5 bg-light-surface/90 border border-light-primary/15 font-mono text-[9px] tracking-widest text-light-on-surface/80 uppercase tabular-nums">
-            19.504° N · 99.264° W · LÁM. 09
+            {coordsLabel} · LÁM. 09
           </div>
         </div>
       </div>
@@ -262,7 +268,7 @@ export function ContactInfo({
         </a>
 
         <a
-          href={MAPS_URL}
+          href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
           className={socialClass}

@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/</loc></url>
-  <url><loc>/servicios</loc></url>
-  <url><loc>/proyectos</loc></url>
-  <url><loc>/visor-3d</loc></url>
-  <url><loc>/nosotros</loc></url>
-  <url><loc>/blog</loc></url>
-  <url><loc>/aviso-privacidad</loc></url>
-  <url><loc>/terminos-condiciones</loc></url>
+  <url><loc>https://topoarqc.mx/</loc></url>
+  <url><loc>https://topoarqc.mx/servicios</loc></url>
+  <url><loc>https://topoarqc.mx/disciplinas/topografia</loc></url>
+  <url><loc>https://topoarqc.mx/disciplinas/arquitectura</loc></url>
+  <url><loc>https://topoarqc.mx/disciplinas/construccion</loc></url>
+  <url><loc>https://topoarqc.mx/proyectos</loc></url>
+  <url><loc>https://topoarqc.mx/visor-3d</loc></url>
+  <url><loc>https://topoarqc.mx/nosotros</loc></url>
+  <url><loc>https://topoarqc.mx/blog</loc></url>
+  <url><loc>https://topoarqc.mx/aviso-privacidad</loc></url>
+  <url><loc>https://topoarqc.mx/terminos-condiciones</loc></url>
 </urlset>

@@ -404,7 +404,7 @@ export const inicioType = defineType({
     { name: 'cliente6Logo', title: 'Cliente 6 - Logo', type: 'image', options: { hotspot: true } },
     { name: 'cliente7Nombre', title: 'Cliente 7 - Nombre', type: 'string' },
     { name: 'cliente7Logo', title: 'Cliente 7 - Logo', type: 'image', options: { hotspot: true } },
-    { name: 'client8Nombre', title: 'Cliente 8 - Nombre', type: 'string' },
+    { name: 'cliente8Nombre', title: 'Cliente 8 - Nombre', type: 'string' },
     { name: 'cliente8Logo', title: 'Cliente 8 - Logo', type: 'image', options: { hotspot: true } },
     { name: 'cliente9Nombre', title: 'Cliente 9 - Nombre', type: 'string' },
     { name: 'cliente9Logo', title: 'Cliente 9 - Logo', type: 'image', options: { hotspot: true } },
