@@ -27,16 +27,14 @@ function ClientLogo({ src, alt }: { src: string; alt: string }) {
         if (naturalWidth && naturalHeight) setRatio(naturalWidth / naturalHeight);
       }}
       style={{ width: height * ratio, height }}
-      className={`max-w-full object-contain ${EFFECT}`}
+      className={`max-w-full object-contain brightness-0 invert opacity-85 group-hover:opacity-100 group-focus-visible:opacity-100 ${EFFECT}`}
     />
   );
 }
 
 function ClientCard({ cliente }: { cliente: ClienteItem }) {
   const marca = cliente.logo ? (
-    <span className="inline-flex items-center justify-center rounded-sm bg-white/95 px-5 py-3 shadow-sm">
-      <ClientLogo src={cliente.logo} alt={cliente.nombre} />
-    </span>
+    <ClientLogo src={cliente.logo} alt={cliente.nombre} />
   ) : (
     <span
       className={`font-title text-xl md:text-2xl font-semibold whitespace-nowrap text-light-on-primary ${EFFECT}`}
