@@ -340,36 +340,44 @@ export function HomePage({ cms: initialCms }: HomePageProps) {
   metricas={metricas}
 />
       <Testimonials
-  tag="06 / TESTIMONIOS"
-  titulo="Lo que dicen quienes ya construyeron con nosotros"
-  nota="RESPALDO EN CAMPO Y PROYECTO EJECUTIVO"
-  testimonios={[
-    {
-      _key: 'roberto-mendez',
-      categoria: 'OBRA Y TERRAPLENES',
-      cita: 'Su control topográfico en cortes, niveles de rasante y desplante estructural nos evitó retrabajos desde el primer día. Entregaron los planos As-Built en tiempo récord y con tolerancias exactas.',
-      autor: 'Ing. Roberto Méndez',
-      empresa: 'Estabilizaciones del Bajío',
-      cargo: 'Director de Obra',
-    },
-    {
-      _key: 'sofia-castellanos',
-      categoria: 'ARQUITECTURA Y BIM',
-      cita: 'Trabajar con un solo equipo para el levantamiento del predio y el desarrollo ejecutivo en DWG y Revit agilizó toda nuestra aprobación. La precisión de sus curvas de nivel se notó en la cimentación.',
-      autor: 'Arq. Sofía Castellanos',
-      empresa: 'D&R Diseños & Realización',
-      cargo: 'Socia Directora',
-    },
-    {
-      _key: 'carlos-navarro',
-      categoria: 'NAVE INDUSTRIAL',
-      cita: 'Atención directa con ingeniería y brigada puntual en sitio. Verificaron ejes de anclas y niveles de piso industrial con margen de ±2 mm, dándonos total certeza para el montaje metálico.',
-      autor: 'Ing. Carlos Navarro',
-      empresa: 'CONSYDE GR',
-      cargo: 'Gerencia de Proyectos',
-    },
-  ]}
-/>
+        titulo="Lo que dicen nuestros clientes"
+        ratingPromedio={4.9}
+        totalResenas={128}
+        googleMapsUrl="https://maps.app.goo.gl/tu-enlace"
+        testimonios={[
+          {
+            autor: 'Carlos Mendoza',
+            calificacion: 5,
+            fecha: 'Hace 2 semanas',
+            cita: 'Excelente servicio y atención al cliente.',
+          },
+          {
+            autor: 'Carlos Mendoza',
+            calificacion: 5,
+            fecha: 'Hace 2 semanas',
+            cita: 'Excelente servicio y atención al cliente.',
+          },
+          {
+            autor: 'Carlos Mendoza',
+            calificacion: 5,
+            fecha: 'Hace 2 semanas',
+            cita: 'Excelente servicio y atención al cliente.',
+          },
+          {
+            autor: 'Carlos Mendoza',
+            calificacion: 5,
+            fecha: 'Hace 2 semanas',
+            cita: 'Excelente servicio y atención al cliente.',
+          },
+          {
+            autor: 'Carlos Mendoza',
+            calificacion: 5,
+            fecha: 'Hace 2 semanas',
+            cita: 'Excelente servicio y atención al cliente.',
+          },
+        ]}
+      />
+
       {/* 07 / Cotización y contacto: papel cálido, panel azul tinta y acentos carmesí */}
       <section
         id="quote"
