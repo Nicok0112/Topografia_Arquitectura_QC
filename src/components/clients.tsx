@@ -16,7 +16,7 @@ const EFFECT =
 /** Da a todos los logos un área visual similar. */
 function ClientLogo({ src, alt }: { src: string; alt: string }) {
   const [ratio, setRatio] = useState(3);
-  const height = Math.min(Math.sqrt(6400 / ratio), 64, 220 / ratio);
+  const height = Math.min(Math.sqrt(12500 / ratio), 96, 300 / ratio);
 
   return (
     <img
@@ -37,14 +37,14 @@ function ClientCard({ cliente }: { cliente: ClienteItem }) {
     <ClientLogo src={cliente.logo} alt={cliente.nombre} />
   ) : (
     <span
-      className={`font-title text-xl md:text-2xl font-semibold whitespace-nowrap text-light-on-primary ${EFFECT}`}
+      className={`font-title text-2xl md:text-3xl font-semibold whitespace-nowrap text-light-on-primary ${EFFECT}`}
     >
       {cliente.nombre}
     </span>
   );
 
   const logoClass =
-    'group flex min-h-24 h-full items-center justify-center px-gutter-lg py-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-primary';
+    'group flex min-h-32 h-full items-center justify-center px-gutter-xl py-gutter-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-primary';
 
   return cliente.href ? (
     <Link to={cliente.href} className={logoClass}>
@@ -57,7 +57,7 @@ function ClientCard({ cliente }: { cliente: ClienteItem }) {
 
 export function ClientsCarousel({
   clientes,
-  tag,
+  tag = 'Alianzas y Clientes',
   titulo = 'Empresas que confían en nosotros',
   nota,
   id = 'clientes',
@@ -68,13 +68,20 @@ export function ClientsCarousel({
     <section
       id={id}
       aria-labelledby={`${id}-titulo`}
-      className="border-b border-light-on-primary/15 bg-light-primary py-section overflow-hidden"
+      className="relative border-b border-light-on-primary/15 bg-light-primary py-section overflow-hidden"
+      style={{
+        background: 'linear-gradient(180deg, #172840 0%, #1B3350 100%)',
+      }}
     >
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-gutter-sm px-gutter-lg">
         {tag && (
-          <span className="font-mono text-mono-sm uppercase tracking-wider text-light-on-primary/70">
-            {tag}
-          </span>
+          <div className="inline-flex items-center gap-2.5">
+            <span aria-hidden="true" className="h-1 w-4 bg-light-secondary" />
+            <span className="font-mono text-[11px] font-medium uppercase tracking-widest text-qc-crimson-light">
+              {tag}
+            </span>
+            <span aria-hidden="true" className="h-1 w-4 bg-light-secondary" />
+          </div>
         )}
         <h2
           id={`${id}-titulo`}
@@ -90,7 +97,7 @@ export function ClientsCarousel({
       </div>
 
       <div
-        className="relative mt-gutter-lg w-full overflow-hidden"
+        className="relative mt-gutter-lg w-full overflow-hidden border-y border-white/10 bg-black/10 py-2"
         role="region"
         aria-roledescription="carrusel"
         aria-label={titulo}
@@ -114,8 +121,9 @@ export function ClientsCarousel({
               className="flex shrink-0 items-center gap-gutter-lg sm:gap-gutter-xl pr-gutter-lg sm:pr-gutter-xl"
             >
               {clientes.map((c) => (
-                <li key={`${dupIndex}-${c.n}`} className="shrink-0">
+                <li key={`${dupIndex}-${c.n}`} className="flex shrink-0 items-center gap-gutter-lg sm:gap-gutter-xl">
                   <ClientCard cliente={c} />
+                  <span aria-hidden="true" className="h-6 w-px bg-white/15" />
                 </li>
               ))}
             </ul>

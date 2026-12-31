@@ -418,12 +418,16 @@ export function HomePage({ cms: initialCms }: HomePageProps) {
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-gutter-md shrink-0 w-full sm:w-auto">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-gutter-md shrink-0 w-full sm:w-auto">
+        <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-widest text-light-primary/70 uppercase">
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#25D366]" />
+          Respuesta en menos de 24 h
+        </span>
         <a
           href="https://wa.me/525549424337?text=Hola%2C%20me%20gustar%C3%ADa%20cotizar%20un%20servicio."
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-3 px-gutter-lg py-gutter-md bg-light-secondary text-light-on-secondary font-body text-[14px] font-semibold tracking-wide transition-colors hover:bg-qc-burgundy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface w-full sm:w-auto"
+          className="btn-cta-sheen inline-flex items-center justify-center gap-3 px-gutter-lg py-gutter-md bg-light-secondary text-light-on-secondary font-body text-[14px] font-semibold tracking-wide transition-colors hover:bg-qc-burgundy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface w-full sm:w-auto shadow-sm"
         >
           <WhatsAppIcon className="w-4 h-4 shrink-0" />
           <span>Cotizar por WhatsApp</span>

@@ -74,17 +74,31 @@ function SurveyingHeroImage() {
         />
       </svg>
 
+      {/* Miras topográficas de esquina */}
+      <span aria-hidden="true" className="pointer-events-none absolute top-3 left-3 h-4 w-4 border-l-2 border-t-2 border-white/45" />
+      <span aria-hidden="true" className="pointer-events-none absolute top-3 right-3 h-4 w-4 border-r-2 border-t-2 border-white/45" />
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-r-2 border-b-2 border-white/45" />
+
       {/* Punto de referencia topográfico pulsante (entra tras el escaneo) */}
       <div
         aria-hidden="true"
-        className="hero-gps-lock pointer-events-none absolute bottom-4 left-4 flex items-center gap-2 bg-light-primary/80 backdrop-blur-xs px-2.5 py-1 border border-white/20"
+        className="hero-gps-lock pointer-events-none absolute bottom-4 left-4 flex items-center gap-2 bg-light-primary/85 backdrop-blur-xs px-2.5 py-1 border border-white/25"
       >
         <span className="relative flex h-2 w-2">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#5BA8E8] opacity-75" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-[#5BA8E8]" />
         </span>
-        <span className="font-mono text-[10px] tracking-widest text-white/90 uppercase">
+        <span className="font-mono text-[10px] tracking-widest text-white/95 uppercase">
           19.5043° N · 99.2643° W
+        </span>
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="hero-gps-lock pointer-events-none hidden sm:flex absolute bottom-4 right-5 items-center gap-1.5 bg-light-secondary/90 px-2.5 py-1 border border-white/20"
+      >
+        <span className="font-mono text-[10px] font-semibold tracking-widest text-white uppercase">
+          PRECISIÓN ±2 MM
         </span>
       </div>
     </figure>
