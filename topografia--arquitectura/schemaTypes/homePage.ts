@@ -11,6 +11,7 @@ export const inicioType = defineType({
     { name: 'servicios', title: 'Servicios' },
     { name: 'metricas', title: 'Métricas' },
     { name: 'proyectos', title: 'Proyectos' },
+    { name: 'clientes', title: 'Clientes' },
     { name: 'cotizacion', title: 'Cotización' },
     { name: 'seo', title: 'SEO' },
   ],
@@ -365,7 +366,6 @@ export const inicioType = defineType({
       group: 'proyectos',
       initialValue: 'Ver portafolio completo',
     }),
-
     defineField({
       name: 'proyectosDestacados',
       title: 'Proyectos destacados',
@@ -379,35 +379,67 @@ export const inicioType = defineType({
     // =========================================================================
     // CLIENTES
     // =========================================================================
-    {
+    defineField({
       name: 'clientesTag',
-      title: 'Clientes - Etiqueta',
+      title: 'Etiqueta de sección',
       type: 'string',
-    },
-    {
+      group: 'clientes',
+      initialValue: 'Alianzas y Clientes',
+    }),
+    defineField({
       name: 'clientesTitulo',
-      title: 'Clientes - Título',
+      title: 'Título',
       type: 'string',
+      group: 'clientes',
       initialValue: 'Empresas con las que hemos trabajado',
-    },
-    { name: 'cliente1Nombre', title: 'Cliente 1 - Nombre', type: 'string' },
-    { name: 'cliente1Logo', title: 'Cliente 1 - Logo', type: 'image', options: { hotspot: true } },
-    { name: 'cliente2Nombre', title: 'Cliente 2 - Nombre', type: 'string' },
-    { name: 'cliente2Logo', title: 'Cliente 2 - Logo', type: 'image', options: { hotspot: true } },
-    { name: 'cliente3Nombre', title: 'Cliente 3 - Nombre', type: 'string' },
-    { name: 'cliente3Logo', title: 'Cliente 3 - Logo', type: 'image', options: { hotspot: true } },
-    { name: 'cliente4Nombre', title: 'Cliente 4 - Nombre', type: 'string' },
-    { name: 'cliente4Logo', title: 'Cliente 4 - Logo', type: 'image', options: { hotspot: true } },
-    { name: 'cliente5Nombre', title: 'Cliente 5 - Nombre', type: 'string' },
-    { name: 'cliente5Logo', title: 'Cliente 5 - Logo', type: 'image', options: { hotspot: true } },
-    { name: 'cliente6Nombre', title: 'Cliente 6 - Nombre', type: 'string' },
-    { name: 'cliente6Logo', title: 'Cliente 6 - Logo', type: 'image', options: { hotspot: true } },
-    { name: 'cliente7Nombre', title: 'Cliente 7 - Nombre', type: 'string' },
-    { name: 'cliente7Logo', title: 'Cliente 7 - Logo', type: 'image', options: { hotspot: true } },
-    { name: 'cliente8Nombre', title: 'Cliente 8 - Nombre', type: 'string' },
-    { name: 'cliente8Logo', title: 'Cliente 8 - Logo', type: 'image', options: { hotspot: true } },
-    { name: 'cliente9Nombre', title: 'Cliente 9 - Nombre', type: 'string' },
-    { name: 'cliente9Logo', title: 'Cliente 9 - Logo', type: 'image', options: { hotspot: true } },
+    }),
+    defineField({
+      name: 'clientesNota',
+      title: 'Nota opcional',
+      type: 'text',
+      rows: 2,
+      group: 'clientes',
+    }),
+    defineField({
+      name: 'clientesLista',
+      title: 'Lista de clientes',
+      description: 'Agrega y arrastra para ordenar los logos que aparecen en el carrusel.',
+      type: 'array',
+      group: 'clientes',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'clienteItem',
+          title: 'Cliente',
+          fields: [
+            defineField({
+              name: 'nombre',
+              title: 'Nombre',
+              type: 'string',
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: 'logo',
+              title: 'Logo',
+              type: 'image',
+              options: { hotspot: true },
+            }),
+            defineField({
+              name: 'href',
+              title: 'Enlace opcional',
+              type: 'string',
+              description: 'Ruta interna (ej. /proyectos/mi-obra) o déjalo vacío.',
+            }),
+          ],
+          preview: {
+            select: {
+              title: 'nombre',
+              media: 'logo',
+            },
+          },
+        }),
+      ],
+    }),
 
     // =========================================================================
     // COTIZACIÓN

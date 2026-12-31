@@ -13,41 +13,60 @@ interface ClientsCarouselProps {
 const EFFECT =
   'transition-transform duration-300 group-hover:scale-105 group-focus-visible:scale-105';
 
-/** Da a todos los logos un área visual similar. */
+/** Da a todos los logos un área visual similar, pero con límites responsivos para móvil. */
 function ClientLogo({ src, alt }: { src: string; alt: string }) {
   const [ratio, setRatio] = useState(3);
-  const height = Math.min(Math.sqrt(12500 / ratio), 96, 300 / ratio);
+  // Área objetivo más equilibrada y con un tope menor en caso de logos muy anchos
+  const height = Math.min(Math.sqrt(10000 / ratio), 80, 240 / ratio);
 
   return (
     <img
       src={src}
       alt={alt}
+      loading="eager"
       onLoad={(event) => {
         const { naturalWidth, naturalHeight } = event.currentTarget;
-        if (naturalWidth && naturalHeight) setRatio(naturalWidth / naturalHeight);
+        if (naturalWidth && naturalHeight) {
+          setRatio(naturalWidth / naturalHeight);
+        }
       }}
-      style={{ width: height * ratio, height }}
-      className={`max-w-full object-contain brightness-0 invert opacity-85 group-hover:opacity-100 group-focus-visible:opacity-100 ${EFFECT}`}
+      style={{
+        // En móvil se limita el ancho a 160px / alto a 56px; en desktop sube al cálculo normal
+        width: `min(100%, ${height * ratio}px)`,
+        height: 'auto',
+      }}
+      className={`max-h-14 max-w-[160px] sm:max-h-20 sm:max-w-[220px] md:max-h-24 md:max-w-[260px] object-contain brightness-0 invert opacity-85 group-hover:opacity-100 group-focus-visible:opacity-100 ${EFFECT}`}
     />
   );
 }
 
-function ClientCard({ cliente }: { cliente: ClienteItem }) {
+function ClientCard({
+  cliente,
+  isDuplicate,
+}: {
+  cliente: ClienteItem;
+  isDuplicate?: boolean;
+}) {
   const marca = cliente.logo ? (
     <ClientLogo src={cliente.logo} alt={cliente.nombre} />
   ) : (
     <span
-      className={`font-title text-2xl md:text-3xl font-semibold whitespace-nowrap text-light-on-primary ${EFFECT}`}
+      className={`font-title text-xl sm:text-2xl md:text-3xl font-semibold whitespace-nowrap text-light-on-primary ${EFFECT}`}
     >
       {cliente.nombre}
     </span>
   );
 
+  // Menos padding y altura mínima en móvil para que quepan bien en pantalla
   const logoClass =
-    'group flex min-h-32 h-full items-center justify-center px-gutter-xl py-gutter-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-primary';
+    'group flex min-h-20 sm:min-h-28 md:min-h-32 h-full items-center justify-center px-4 py-4 sm:px-gutter-lg md:px-gutter-xl sm:py-gutter-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-primary';
 
   return cliente.href ? (
-    <Link to={cliente.href} className={logoClass}>
+    <Link
+      to={cliente.href}
+      tabIndex={isDuplicate ? -1 : undefined}
+      className={logoClass}
+    >
       {marca}
     </Link>
   ) : (
@@ -101,29 +120,29 @@ export function ClientsCarousel({
         role="region"
         aria-roledescription="carrusel"
         aria-label={titulo}
+        style={{
+          // Difuminado más corto en móvil usando mask-image (sin cortes de color)
+          maskImage:
+            'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+          WebkitMaskImage:
+            'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+        }}
       >
-        {/* Degradados laterales para suavizar los bordes */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-24 bg-gradient-to-r from-light-primary to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-24 bg-gradient-to-l from-light-primary to-transparent"
-        />
-
         <div className="clients-marquee-track flex w-max items-center">
           {[0, 1].map((dupIndex) => (
             <ul
               key={dupIndex}
               role="list"
               aria-hidden={dupIndex === 1 || undefined}
-              className="flex shrink-0 items-center gap-gutter-lg sm:gap-gutter-xl pr-gutter-lg sm:pr-gutter-xl"
+              className="flex shrink-0 items-center gap-4 sm:gap-gutter-lg md:gap-gutter-xl pr-4 sm:pr-gutter-lg md:pr-gutter-xl"
             >
               {clientes.map((c) => (
-                <li key={`${dupIndex}-${c.n}`} className="flex shrink-0 items-center gap-gutter-lg sm:gap-gutter-xl">
-                  <ClientCard cliente={c} />
-                  <span aria-hidden="true" className="h-6 w-px bg-white/15" />
+                <li
+                  key={`${dupIndex}-${c.nombre}`}
+                  className="flex shrink-0 items-center gap-4 sm:gap-gutter-lg md:gap-gutter-xl"
+                >
+                  <ClientCard cliente={c} isDuplicate={dupIndex === 1} />
+                  <span aria-hidden="true" className="h-5 sm:h-6 w-px bg-white/15" />
                 </li>
               ))}
             </ul>
